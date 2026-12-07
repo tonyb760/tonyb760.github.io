@@ -1,0 +1,2179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1014" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow.">
+  <title>BlackMagic Operator Demo | Bhavesh Manhar</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://tonyb760.github.io/blackmagic-operator-demo.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230a1014'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='24' fill='%23d2a45f'%3EBM%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Design plan: a field-report console. Brass signal on ink/paper, serif display,
+       sans body, mono data. Three-column operator workspace that collapses cleanly. */
+    :root {
+      color-scheme: light;
+      --bg: #f2efe8;
+      --surface: #fbf9f4;
+      --surface-2: #f6f2e9;
+      --surface-3: #ebe5d9;
+      --line: #d7cfc1;
+      --line-strong: #b8ac99;
+      --text: #1c262b;
+      --muted: #43545c;
+      --faint: #43545c;
+      --accent: #75470e;
+      --accent-strong: #6d4512;
+      --accent-soft: #ead8bd;
+      --info: #245961;
+      --info-soft: #d9e9ea;
+      --verified: #28563d;
+      --verified-soft: #d9e8dd;
+      --warning: #75470e;
+      --warning-soft: #f1e2c8;
+      --danger: #843030;
+      --danger-soft: #f0dada;
+      --focus: #2c6b75;
+      --on-accent: #fffaf2;
+      --shadow: 0 18px 44px rgba(70, 56, 34, 0.08);
+      --radius: 12px;
+      --radius-sm: 7px;
+      --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-body: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0a1014;
+        --surface: #10181e;
+        --surface-2: #151f26;
+        --surface-3: #1c2a33;
+        --line: #283a44;
+        --line-strong: #3c535e;
+        --text: #e6edf0;
+        --muted: #a5b6bf;
+        --faint: #a5b6bf;
+        --accent: #d2a45f;
+        --accent-strong: #e7bd7b;
+        --accent-soft: #2d2417;
+        --info: #78c2cb;
+        --info-soft: #163137;
+        --verified: #82c39c;
+        --verified-soft: #173226;
+        --warning: #d8a657;
+        --warning-soft: #332816;
+        --danger: #d47b7b;
+        --danger-soft: #351d1f;
+        --focus: #78c2cb;
+        --on-accent: #171106;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0a1014;
+      --surface: #10181e;
+      --surface-2: #151f26;
+      --surface-3: #1c2a33;
+      --line: #283a44;
+      --line-strong: #3c535e;
+      --text: #e6edf0;
+      --muted: #a5b6bf;
+      --faint: #a5b6bf;
+      --accent: #d2a45f;
+      --accent-strong: #e7bd7b;
+      --accent-soft: #2d2417;
+      --info: #78c2cb;
+      --info-soft: #163137;
+      --verified: #82c39c;
+      --verified-soft: #173226;
+      --warning: #d8a657;
+      --warning-soft: #332816;
+      --danger: #d47b7b;
+      --danger-soft: #351d1f;
+      --focus: #78c2cb;
+      --on-accent: #171106;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 60;
+    }
+    a { color: var(--info); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    button { font: inherit; }
+    ::selection { background: var(--accent-soft); color: var(--text); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .chrome {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .chrome-inner,
+    .page {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .sim-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .sim-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--warning); }
+    .sim-sep { opacity: 1; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-block: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .brand-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      padding: 3px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: 0.015em;
+      overflow-wrap: anywhere;
+    }
+    .chip--accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .chip--info { border-color: var(--info); background: var(--info-soft); color: var(--info); }
+    .chip--verified { border-color: var(--verified); background: var(--verified-soft); color: var(--verified); }
+    .chip--warning { border-color: var(--warning); background: var(--warning-soft); color: var(--warning); }
+    .chip--danger { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn--primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .btn--primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: var(--on-accent); }
+    .btn--ghost { background: transparent; }
+    .btn--small { padding: 6px 9px; font-size: 12px; }
+
+    .page { padding-top: 24px; padding-bottom: 42px; }
+
+    .mission-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 28px;
+      padding: 26px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mission-copy { min-width: 0; }
+    .mission-copy h1 {
+      max-width: 18ch;
+      margin: 7px 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .mission-copy p { max-width: 64ch; margin: 0; color: var(--muted); }
+    .mission-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+    .mission-fact { min-width: 0; padding-top: 10px; border-top: 1px solid var(--line-strong); }
+    .mission-fact span {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.4;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .mission-fact strong { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 242px minmax(0, 1fr) 304px;
+      align-items: start;
+      gap: 20px;
+      padding-top: 24px;
+    }
+
+    .stage-rail {
+      position: sticky;
+      top: 104px;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .progress-track { height: 3px; margin: 10px 0 14px; overflow: hidden; background: var(--surface-3); }
+    #progressBar { display: block; width: 11.11%; height: 100%; background: var(--accent); transition: width 0.35s ease; }
+    .stage-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .stage-picker { display: none; }
+    .stage-picker label { display:block; margin-bottom:6px; font-weight:600; font-size:13px; }
+    .stage-picker select { width:100%; min-width:0; min-height:44px; padding:10px 12px; color:var(--text); background:var(--surface); border:1px solid var(--line-strong); border-radius:6px; font:inherit; }
+    .workspace:focus { outline:none; }
+    .stage-button {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .stage-button:hover { background: var(--surface-2); }
+    .stage-button[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); }
+    .stage-num { padding-top: 1px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; line-height: 1.3; }
+    .stage-button[aria-current="step"] .stage-num { color: var(--accent); }
+    .stage-copy { min-width: 0; }
+    .stage-name { display: block; font-size: 13px; font-weight: 500; line-height: 1.25; }
+    .stage-state { display: block; margin-top: 3px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; line-height: 1.3; }
+    .rail-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .workspace {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 110px;
+    }
+    .workspace-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    }
+    .workspace-head > div { min-width: 0; }
+    .workspace-head h2 {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 31px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .stage-body { min-width: 0; padding: 22px; }
+    .stage-body.is-entering { animation: stage-in 0.28s ease both; }
+    @keyframes stage-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .brief { display: grid; gap: 12px; min-width: 0; }
+    .brief-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .brief-card--accent { border-left: 3px solid var(--accent); }
+    .brief-card--quiet { background: var(--surface-2); }
+    .brief-card .eyebrow { color: var(--accent); }
+    .brief-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+    .evidence-list { display: grid; gap: 10px; margin: 10px 0 0; }
+    .evidence-item { min-width: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+    .evidence-item:first-child { padding-top: 0; border-top: 0; }
+    .evidence-item dt { color: var(--muted); font-family: var(--font-mono); font-size: 9px; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; }
+    .evidence-item dd { margin: 3px 0 0; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .break { overflow-wrap: anywhere; }
+    .lede { max-width: 72ch; margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .fine-print { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .panel { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .panel--accent { border-left: 3px solid var(--accent); }
+    .panel--flat { margin-top: 12px; background: var(--surface); }
+    .panel--supports { border-top: 3px solid var(--verified); }
+    .panel--contradicts { border-top: 3px solid var(--danger); }
+    .panel--conclusion { margin-top: 12px; border-left: 3px solid var(--accent); }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .panel-head > div { min-width: 0; }
+    .panel h3 { margin: 6px 0 4px; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+    .panel p { margin: 0 0 0.8em; font-size: 13px; }
+    .panel p:last-child { margin-bottom: 0; }
+
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .scope-grid .panel--wide { grid-column: 1 / -1; }
+    .asset-list { display: grid; gap: 8px; }
+    .asset { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .asset-id { font-family: var(--font-mono); font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
+    .asset-meta { margin-top: 4px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .plain-list, .rule-list, .check-list { margin: 0; padding-left: 18px; color: var(--text); font-size: 13px; }
+    .plain-list li, .rule-list li, .check-list li { margin: 6px 0; }
+    .plain-list li::marker, .rule-list li::marker { color: var(--accent); }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+    .detail-grid > div { min-width: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+    .detail-grid dt { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 9px; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; }
+    .detail-grid dd { margin: 3px 0 0; font-size: 13px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+
+    .approval-card { padding: 20px; border: 1px solid var(--line-strong); border-left: 4px solid var(--warning); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .approval-card.is-approved { border-left-color: var(--verified); }
+    .approval-card.is-denied { border-left-color: var(--danger); }
+    .approval-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .approval-top h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+    .approval-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+    .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .metric { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1; }
+    .metric span { display: block; margin-top: 4px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .consultant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .consultant-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .consultant-card h3 { font-size: 18px; }
+    .consultant-output { margin: 10px 0; font-size: 13px; line-height: 1.5; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .chip-row--tight { margin-top: 0; }
+
+    .filter-row, .tab-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filter-button, .tab {
+      appearance: none;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .filter-button:hover, .tab:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-button[aria-pressed="true"], .tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .observation-list { display: grid; gap: 8px; }
+    .observation { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+    .observation[open] { border-color: var(--accent); }
+    .observation summary { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 12px 14px; list-style: none; cursor: pointer; }
+    .observation summary::-webkit-details-marker { display: none; }
+    .obs-id { color: var(--accent); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; }
+    .obs-summary { min-width: 0; font-size: 13px; line-height: 1.5; }
+    .obs-detail { padding: 12px 14px; border-top: 1px solid var(--line); }
+
+    .candidate-grid, .finding-grid, .conflict-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .candidate-card { min-width: 0; padding: 16px; border: 1px dashed var(--line-strong); border-radius: 6px; background: var(--surface-2); }
+    .candidate-head, .finding-head, .decision-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .candidate-card h3, .finding-card h3, .decision-card h3 { margin: 8px 0 6px; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; }
+    .candidate-card p, .finding-card p, .decision-card p { margin: 0 0 0.8em; font-size: 13px; line-height: 1.5; }
+    .linked-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .link-button { appearance: none; padding: 0; border: 0; background: none; color: var(--accent); font-family: var(--font-mono); font-size: 11px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .evidence-strip { display: grid; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .evidence-ref { display: grid; gap: 2px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .evidence-ref .mono { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+    .evidence-redaction { color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+
+    .conflict-grid { margin-bottom: 0; }
+    .conflict-grid .panel h3 { font-size: 18px; }
+    .decision-list { display: grid; gap: 12px; }
+    .decision-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-left: 3px solid var(--verified); border-radius: 0 6px 6px 0; background: var(--surface-2); }
+    .finding-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--line-strong); border-radius: 6px; background: var(--surface-2); }
+    .finding-card--false { border-top-color: var(--muted); }
+    .finding-card--verified { border-top-color: var(--verified); }
+    .validation-details { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .validation-details summary { color: var(--accent); font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+    .detail-label { margin: 12px 0 4px; }
+
+    .report-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+    .report-card { position: relative; min-width: 0; overflow: hidden; padding: 22px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); }
+    .report-watermark { position: absolute; top: 16px; right: -10px; padding: 4px 8px; border: 1px solid var(--warning); background: var(--warning-soft); color: var(--warning); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em; transform: rotate(6deg); }
+    .report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-right: 84px; }
+    .report-head > div { min-width: 0; }
+    .report-head h3 { margin: 6px 0 4px; font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+    .report-sections { margin: 16px 0; }
+    .report-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .report-meta > div { min-width: 0; }
+    .report-meta strong { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+    .check-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13px; }
+    .check-list li::before { content: ""; width: 7px; height: 7px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: var(--verified); }
+
+    .note-card { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--info); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--info-soft); color: var(--text); font-size: 13px; line-height: 1.5; }
+
+    .state-row { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: start; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .state-key { color: var(--muted); font-family: var(--font-mono); font-size: 9px; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+    .state-val { min-width: 0; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+    .state-pill { display: inline-block; margin: 0 4px 4px 0; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-family: var(--font-mono); font-size: 9px; line-height: 1.35; }
+    .state-pill--off { border-style: dashed; color: var(--muted); }
+
+    .page-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom, 0px));
+      z-index: 70;
+      max-width: min(92vw, 520px);
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface-3);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1220px) {
+      .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
+      .brief { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .mission-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .mission-copy h1 { max-width: 22ch; }
+      .app-shell { grid-template-columns: minmax(0, 1fr); }
+      .stage-rail { position: static; }
+      .stage-list { display:none; }
+      .stage-picker { display:block; }
+      .stage-rail { padding:12px; }
+      .rail-note { margin-top:10px; padding-top:8px; }
+      .topbar-meta .btn { min-height:44px; }
+      .stage-footer .btn { min-height:44px; }
+      .workspace-head { flex-wrap:wrap; }
+      .workspace { scroll-margin-top:16px; }
+      .chrome { position:static; }
+      .brief { grid-template-columns: 1fr; }
+      .scope-grid, .consultant-grid, .candidate-grid, .finding-grid, .conflict-grid, .report-grid { grid-template-columns: minmax(0, 1fr); }
+      .scope-grid .panel--wide { grid-column: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding-top: 16px; }
+      .sim-banner { font-size: 9px; letter-spacing: 0.08em; }
+      .topbar-meta { justify-content: flex-start; }
+      .mission-facts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+      .workspace-head { padding: 16px 16px 14px; }
+      .stage-body { padding: 16px; }
+      .stage-footer { padding: 14px 16px; }
+      .observation summary { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+      .obs-id { order: 1; }
+      .obs-summary { order: 2; }
+      .observation summary .chip { order: 3; justify-self: start; }
+      .detail-grid, .report-meta { grid-template-columns: minmax(0, 1fr); }
+      .report-card { padding: 16px; }
+      .report-head { padding-right: 0; }
+      .report-watermark { position: static; display: inline-block; margin-bottom: 10px; transform: none; }
+      .page-footer { display: block; }
+      .page-footer span { display: block; margin-top: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<meta property="og:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta property="og:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta property="og:type" content="website"><meta property="og:url" content="https://tonyb760.github.io/blackmagic-operator-demo.html"><meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta property="og:image:alt" content="Portrait of Bhavesh Manhar"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta name="twitter:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar"></head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to assessment workspace</a>
+
+  <header class="chrome">
+    <div class="chrome-inner">
+      <div class="sim-banner" role="status">
+        <span class="sim-dot" aria-hidden="true"></span>
+        <span>Simulation — synthetic data only</span>
+        <span class="sim-sep" aria-hidden="true">/</span>
+        <span>No live systems or tool execution</span>
+      </div>
+      <div class="topbar">
+        <a class="brand" href="#workspace" aria-label="BlackMagic Operator Demo home">
+          <span class="brand-mark" aria-hidden="true">BM</span>
+          <span>
+            <span class="brand-name">BlackMagic</span>
+            <span class="brand-sub">Operator demo</span>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <a class="btn btn--small" href="./index.html#blackmagic">Back to portfolio</a>
+          <span class="chip chip--info">LAB-DEMO-2026-001</span>
+          <span class="chip chip--warning">Synthetic lab</span>
+          <button class="btn btn--small" type="button" id="themeToggle">Light theme</button>
+          <button class="btn btn--small" type="button" id="resetDemo">Reset demo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <section class="mission-strip" aria-label="Engagement summary">
+      <div class="mission-copy">
+        <span class="eyebrow">Synthetic engagement / nine stages</span>
+        <h1>Synthetic Customer Portal Assessment</h1>
+        <p>An explorable walkthrough of scope, approval, specialist analysis, evidence review, validation, and reporting. Stages can be browsed out of order; this is not an enforced execution policy. Every asset, observation, finding, and hash is synthetic.</p>
+      </div>
+      <div class="mission-facts">
+        <div class="mission-fact"><span>Stage</span><strong id="missionStage">01 / 09</strong></div>
+        <div class="mission-fact"><span>Illustrative final outcome</span><strong>1 verified · 1 false positive</strong></div>
+        <div class="mission-fact"><span>Mode</span><strong>Simulation</strong></div>
+      </div>
+    </section>
+
+    <main class="app-shell" id="workspace">
+      <nav class="stage-rail" aria-label="Assessment stages">
+        <div class="rail-head">
+          <span class="eyebrow">Assessment flow</span>
+          <span class="mono" id="progressLabel">01 / 09</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="stage-picker"><label for="stageSelect">Jump to assessment stage</label><select id="stageSelect" aria-controls="stageBody"><option value="0">01 · Scope established</option></select></div>
+        <ol class="stage-list" id="stageList"></ol>
+        <noscript><p>JavaScript is required for the interactive simulation. <a href="./index.html#blackmagic">Read the BlackMagic overview</a> instead.</p></noscript>
+        <p class="rail-note">Operator-only execution. Consultants recommend; they do not run tools.</p>
+      </nav>
+
+      <section class="workspace" aria-labelledby="stageTitle" tabindex="-1">
+        <div class="workspace-head">
+          <div>
+            <span class="eyebrow" id="stageEyebrow">Stage 01 · Scope</span>
+            <h2 id="stageTitle">Scope established</h2>
+          </div>
+          <span class="chip chip--warning" id="stageStatus">Draft scope</span>
+        </div>
+        <p class="sr-only" id="stageAnnounce" aria-live="polite"></p>
+        <div class="stage-body" id="stageBody"></div>
+        <div class="stage-footer">
+          <button class="btn btn--ghost" type="button" id="prevBtn">Previous</button>
+          <span class="mono muted" id="stageCounter">1 of 9</span>
+          <button class="btn btn--primary" type="button" id="nextBtn">Next stage</button>
+        </div>
+      </section>
+
+      <aside class="brief" aria-label="Operator brief">
+        <section class="brief-card brief-card--accent">
+          <span class="eyebrow">Operator action</span>
+          <p id="operatorAction"></p>
+        </section>
+        <section class="brief-card">
+          <span class="eyebrow">Synthetic evidence</span>
+          <dl class="evidence-list" id="evidenceList"></dl>
+        </section>
+        <section class="brief-card">
+          <span class="eyebrow">Security value</span>
+          <p id="securityValue"></p>
+        </section>
+        <section class="brief-card">
+          <span class="eyebrow">Interface state</span>
+          <div id="interfaceState"></div>
+        </section>
+        <section class="brief-card brief-card--quiet">
+          <span class="eyebrow">What this demonstrates</span>
+          <p>Scoped engagement setup, operator approval, read-only specialist analysis, observation-to-finding promotion, conflict review, explicit operator decisions, contract-based validation, and a QA-gated report.</p>
+        </section>
+        <section class="brief-card brief-card--quiet">
+          <span class="eyebrow">What this is not</span>
+          <p>A live assessment, a scanner, a payload generator, or a claim that the synthetic target is real. Every asset, observation, finding, and hash is synthetic.</p>
+        </section>
+        <section class="brief-card brief-card--quiet">
+          <span class="eyebrow">Simulation boundary</span>
+          <p>No assessment network calls. No tool execution. No persistence. Reloading resets the walkthrough.</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>BlackMagic operator demo · synthetic data only</span>
+      <span>Operator authority · evidence provenance · validation gates</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="application/json" id="demo-data">{
+  "schema": "blackmagic.portfolio.demo_spec.v1",
+  "version": "1.0",
+  "generated_at": "2026-12-07",
+  "simulation": true,
+  "simulation_label": "SIMULATION — Synthetic data only. No live systems, tools, or target traffic.",
+  "purpose": "A safe, non-executing interactive demonstration of an operator-led security assessment workflow for a static portfolio page.",
+  "engagement": {
+    "id": "LAB-DEMO-2026-001",
+    "name": "Synthetic Customer Portal Assessment",
+    "environment": "synthetic_lab",
+    "platform": "static_demo_only",
+    "scope": {
+      "in_scope": [
+        {
+          "asset": "demo-app.lab.invalid",
+          "type": "web_application",
+          "address": "192.0.2.10",
+          "ports": [443]
+        },
+        {
+          "asset": "api.demo-app.lab.invalid",
+          "type": "rest_api",
+          "address": "192.0.2.11",
+          "ports": [443]
+        }
+      ],
+      "out_of_scope": [
+        "*.corp.lab.invalid",
+        "third-party services",
+        "real user accounts",
+        "production data"
+      ],
+      "data_classification": "synthetic_only",
+      "authorization": {
+        "reference": "AUTH-DEMO-001",
+        "approved_by": "Synthetic Lab Owner",
+        "approved_at": "2026-01-15T09:00:00Z",
+        "status": "approved"
+      }
+    },
+    "rules_of_engagement": [
+      "No live target traffic; all evidence is pre-generated synthetic data.",
+      "No real credentials, tokens, personal data, or production identifiers.",
+      "Operator approval is required before any simulated active-testing stage.",
+      "The demonstration is static, read-only, and resettable by reloading the page."
+    ]
+  },
+  "actors": {
+    "operator": {
+      "id": "SYNTH-OPERATOR-01",
+      "role": "Human operator",
+      "execution_authority": true,
+      "responsibilities": [
+        "Confirm scope and authorization",
+        "Approve or deny simulated actions",
+        "Interpret specialist analysis",
+        "Record findings decisions",
+        "Approve the final report"
+      ]
+    },
+    "consultants": [
+      {
+        "id": "web-attacker",
+        "role": "Web application analysis",
+        "execution_authority": false,
+        "output": "recommended_actions_only"
+      },
+      {
+        "id": "api-expert",
+        "role": "API authorization analysis",
+        "execution_authority": false,
+        "output": "recommended_actions_only"
+      }
+    ],
+    "system": {
+      "id": "BLACKMAGIC-SIM",
+      "name": "BlackMagic simulation",
+      "execution_authority": false,
+      "note": "The simulation displays state transitions only; it does not execute tools."
+    }
+  },
+  "stages": [
+    {
+      "id": "stage-1-scope",
+      "order": 1,
+      "title": "Scope established",
+      "description": "A synthetic engagement is opened with explicit in-scope assets, exclusions, data classification, and rules of engagement.",
+      "operator_action": "Creates engagement LAB-DEMO-2026-001, adds demo-app.lab.invalid and api.demo-app.lab.invalid, records *.corp.lab.invalid as out of scope, and selects the synthetic lab rules of engagement.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "Engagement",
+          "value": "LAB-DEMO-2026-001 — Synthetic Customer Portal Assessment"
+        },
+        {
+          "label": "In-scope assets",
+          "value": "demo-app.lab.invalid; api.demo-app.lab.invalid"
+        },
+        {
+          "label": "Out of scope",
+          "value": "*.corp.lab.invalid; third-party services; real user accounts; production data"
+        },
+        {
+          "label": "Authorization reference",
+          "value": "AUTH-DEMO-001"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "mission-home",
+        "primary_panel": "Engagement setup card",
+        "status_chips": ["Draft scope", "Synthetic lab", "Simulation"],
+        "available_actions": ["Review scope", "Add asset", "Continue to approval"],
+        "disabled_actions": ["Run test", "Generate report"],
+        "visual_notes": "Persistent simulation banner. Scope completeness and data-classification badges are visible above the fold."
+      },
+      "security_engineering_value": "Separates authorization and scope definition from testing activity, reducing scope drift and making exclusions explicit.",
+      "transition": {
+        "next": "stage-2-approval",
+        "condition": "Operator confirms the scope is complete and authorized for the synthetic lab."
+      }
+    },
+    {
+      "id": "stage-2-approval",
+      "order": 2,
+      "title": "Operator approval recorded",
+      "description": "The operator records an explicit approval decision before the first simulated active-testing stage.",
+      "operator_action": "Reviews the scope hash and risk label, then records approval APR-DEMO-0007 for active web and API testing.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "Approval",
+          "value": "APR-DEMO-0007 — approved"
+        },
+        {
+          "label": "Scope binding",
+          "value": "sha256:<synthetic-scope-hash>"
+        },
+        {
+          "label": "Risk label",
+          "value": "Active web/API testing in an isolated synthetic lab"
+        },
+        {
+          "label": "Audit trail",
+          "value": "Operator identity, timestamp, scope hash, decision rationale"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "approvals",
+        "primary_panel": "Approval decision card",
+        "status_chips": ["Awaiting operator", "Low operational risk", "Synthetic lab"],
+        "available_actions": ["Approve", "Deny", "View scope"],
+        "disabled_actions": ["Run test"],
+        "visual_notes": "Approval card shows the exact scope and the fact that approval is a checkpoint, not an authorization boundary."
+      },
+      "security_engineering_value": "Makes human authority visible and auditable before any action that resembles testing.",
+      "transition": {
+        "next": "stage-3-specialist",
+        "condition": "Approval is recorded with a valid scope binding."
+      }
+    },
+    {
+      "id": "stage-3-specialist",
+      "order": 3,
+      "title": "Specialist analysis requested",
+      "description": "Two read-only consultant roles analyse the synthetic scope and return recommended actions without executing them.",
+      "operator_action": "Requests web-attacker and api-expert analysis, passing only the approved scope and synthetic observations.",
+      "consultants": ["web-attacker", "api-expert"],
+      "synthetic_evidence": [
+        {
+          "label": "web-attacker response",
+          "value": "Review authentication flow and client-side authorization controls; recommend a bounded access-control test."
+        },
+        {
+          "label": "api-expert response",
+          "value": "Prioritise object-level authorization checks on /api/v1/orders/{id}; recommend paired-account comparison."
+        },
+        {
+          "label": "Executed actions",
+          "value": "0 — consultants returned recommendations only"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "command-center",
+        "primary_panel": "Consultant dispatch and analysis panel",
+        "status_chips": ["2 consultants responded", "Analysis only", "0 actions executed"],
+        "available_actions": ["Review recommendations", "Accept recommended test plan", "Dismiss"],
+        "disabled_actions": ["Execute recommended call"],
+        "visual_notes": "Recommended calls are displayed as read-only cards with an 'Operator must execute' label."
+      },
+      "security_engineering_value": "Combines specialist reasoning with a hard separation between advice and execution authority.",
+      "transition": {
+        "next": "stage-4-observations",
+        "condition": "Operator selects a bounded test plan from the consultant recommendations."
+      }
+    },
+    {
+      "id": "stage-4-observations",
+      "order": 4,
+      "title": "Observations collected",
+      "description": "Synthetic read-only exchanges produce observations with source, timestamp, and evidence references; none is yet called a finding.",
+      "operator_action": "Reviews six synthetic observations, including response headers, authorization responses, and a cross-account object retrieval anomaly.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "OBS-001",
+          "value": "API response includes X-Powered-By: DemoFramework/2.4"
+        },
+        {
+          "label": "OBS-002",
+          "value": "GET /api/v1/orders/1001 with Account A token returns an order owned by Account B"
+        },
+        {
+          "label": "OBS-003",
+          "value": "Setting localStorage role=admin reveals an admin menu in the browser UI"
+        },
+        {
+          "label": "OBS-004",
+          "value": "Admin API calls still return HTTP 403 for Account A"
+        },
+        {
+          "label": "OBS-005",
+          "value": "Repeating the order request with a stale identifier returns HTTP 404"
+        },
+        {
+          "label": "OBS-006",
+          "value": "Login error text differs between unknown and known synthetic usernames"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "evidence-triage",
+        "primary_panel": "Observation table with filters",
+        "status_chips": ["6 observations", "Read-only", "Evidence linked"],
+        "available_actions": ["Open observation", "Link evidence", "Promote to candidate"],
+        "disabled_actions": ["Mark verified"],
+        "visual_notes": "Each row shows source, captured time, asset, evidence reference, and a confidence label."
+      },
+      "security_engineering_value": "Keeps raw observations distinct from interpreted findings and preserves provenance for later review.",
+      "transition": {
+        "next": "stage-5-candidate",
+        "condition": "Operator promotes the cross-account retrieval and client-side role anomalies for structured review."
+      }
+    },
+    {
+      "id": "stage-5-candidate",
+      "order": 5,
+      "title": "Candidate finding identified",
+      "description": "Two candidates are created with hypotheses, affected assets, linked observations, and provisional confidence; neither is confirmed.",
+      "operator_action": "Creates FND-001 for the client-side role flag and FND-002 for the cross-account order retrieval, both in candidate status.",
+      "consultants": ["web-attacker", "api-expert"],
+      "synthetic_evidence": [
+        {
+          "label": "FND-001",
+          "value": "Client-side role flag appears to grant administrative UI access — candidate"
+        },
+        {
+          "label": "FND-002",
+          "value": "Cross-account order retrieval via object identifier — candidate"
+        },
+        {
+          "label": "Linked observations",
+          "value": "FND-001: OBS-003, OBS-004; FND-002: OBS-002, OBS-005"
+        },
+        {
+          "label": "Provisional severity",
+          "value": "FND-001: informational; FND-002: high if cross-account data exposure is confirmed"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "findings-board",
+        "primary_panel": "Candidate findings column",
+        "status_chips": ["2 candidates", "Needs validation", "No confirmed findings"],
+        "available_actions": ["Open candidate", "Request validation", "Return to evidence"],
+        "disabled_actions": ["Publish finding"],
+        "visual_notes": "Candidate cards use a distinct dashed border and a 'Hypothesis' label. Severity is marked provisional."
+      },
+      "security_engineering_value": "Makes hypotheses explicit and prevents interesting observations from being presented as confirmed vulnerabilities.",
+      "transition": {
+        "next": "stage-6-conflict",
+        "condition": "Operator opens both candidates for evidence review."
+      }
+    },
+    {
+      "id": "stage-6-conflict",
+      "order": 6,
+      "title": "Conflicting evidence reviewed",
+      "description": "The operator compares evidence that supports and contradicts each candidate, including a misleading client-side signal and a failed reproduction.",
+      "operator_action": "Concludes that the admin menu is cosmetic because the server rejects admin API calls, and reproduces the order retrieval with a second valid synthetic account to resolve the 404.",
+      "consultants": ["web-attacker", "api-expert"],
+      "synthetic_evidence": [
+        {
+          "label": "Conflicting evidence for FND-001",
+          "value": "Browser UI showed an admin menu, but /api/v1/admin/users returned HTTP 403 and exposed no data"
+        },
+        {
+          "label": "Conflicting evidence for FND-002",
+          "value": "A stale order identifier returned HTTP 404; a valid second-account request reproduced the cross-account response"
+        },
+        {
+          "label": "Evidence refs",
+          "value": "EV-003, EV-004, EV-005"
+        },
+        {
+          "label": "Consultant conclusion",
+          "value": "FND-001 does not cross a server-side trust boundary; FND-002 warrants a controlled validation"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "evidence-triage",
+        "primary_panel": "Conflict review split view",
+        "status_chips": ["Conflicting evidence", "1 candidate likely false positive", "1 candidate reproducible"],
+        "available_actions": ["Record resolution", "Open linked evidence", "Request second review"],
+        "disabled_actions": ["Auto-close finding"],
+        "visual_notes": "Side-by-side evidence cards show supporting and contradicting artifacts with hashes and redaction labels."
+      },
+      "security_engineering_value": "Demonstrates evidence-weighted review and a concrete false-positive control rather than validation by assertion.",
+      "transition": {
+        "next": "stage-7-decision",
+        "condition": "Operator records a decision for each candidate with a rationale."
+      }
+    },
+    {
+      "id": "stage-7-decision",
+      "order": 7,
+      "title": "Operator decision recorded",
+      "description": "The operator records explicit decisions: FND-001 is a false positive and FND-002 is approved for contract-based validation.",
+      "operator_action": "Records DEC-003 closing FND-001 as FALSE_POSITIVE and DEC-004 approving FND-002 for verification with proof artifacts.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "DEC-003",
+          "value": "FND-001 — FALSE_POSITIVE: server-side authorization rejected admin operations; no data exposure"
+        },
+        {
+          "label": "DEC-004",
+          "value": "FND-002 — approved for verification: paired-account proof, request/response capture, ownership evidence"
+        },
+        {
+          "label": "Decision owner",
+          "value": "SYNTH-OPERATOR-01"
+        },
+        {
+          "label": "Decision basis",
+          "value": "EV-001, EV-002, EV-003, EV-004, EV-005"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "approvals",
+        "primary_panel": "Decision log and operator rationale form",
+        "status_chips": ["2 decisions recorded", "Operator authority", "Audit trail"],
+        "available_actions": ["View decision", "Attach evidence", "Continue to status update"],
+        "disabled_actions": ["Edit signed decision"],
+        "visual_notes": "Decision rows include operator, timestamp, linked evidence, rationale, and an immutable-record indicator."
+      },
+      "security_engineering_value": "Records human judgement and its evidentiary basis, so a later reviewer can distinguish a decision from an automated guess.",
+      "transition": {
+        "next": "stage-8-status",
+        "condition": "Both decisions are recorded and linked to evidence."
+      }
+    },
+    {
+      "id": "stage-8-status",
+      "order": 8,
+      "title": "Finding status updated",
+      "description": "The findings board reflects the validated outcome: one false positive and one verified high-severity access-control finding.",
+      "operator_action": "Updates FND-001 to FALSE_POSITIVE and FND-002 to VERIFIED, attaches the paired-account proof, and records the final severity.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "FND-001 status",
+          "value": "FALSE_POSITIVE — informational — closed with evidence EV-003, EV-004"
+        },
+        {
+          "label": "FND-002 status",
+          "value": "VERIFIED — high — cross-account order data exposure"
+        },
+        {
+          "label": "Validation result",
+          "value": "Positive oracle reproduced; negative control rejected; cleanup not required for read-only requests"
+        },
+        {
+          "label": "Board summary",
+          "value": "1 verified finding; 1 false positive; 0 unvalidated candidates"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "findings-board",
+        "primary_panel": "Confirmed findings and closed candidates",
+        "status_chips": ["1 verified", "1 false positive", "0 candidates"],
+        "available_actions": ["Open verified finding", "View validation record", "Generate report"],
+        "disabled_actions": ["Mark verified without evidence"],
+        "visual_notes": "Verified findings use a solid accent border; false positives move to a closed lane with a reason label."
+      },
+      "security_engineering_value": "Produces an unambiguous assessment state and prevents a false positive from inflating the confirmed findings count.",
+      "transition": {
+        "next": "stage-9-report",
+        "condition": "Operator approves the board for report generation."
+      }
+    },
+    {
+      "id": "stage-9-report",
+      "order": 9,
+      "title": "Sanitised report generated",
+      "description": "A report is generated only after the quality gate confirms evidence binding, synthetic-data labelling, and disclosure checks.",
+      "operator_action": "Reviews the QA checklist, confirms the simulation watermark and redactions, and generates HTML and PDF outputs.",
+      "consultants": [],
+      "synthetic_evidence": [
+        {
+          "label": "Report",
+          "value": "RPT-DEMO-001 — Synthetic Customer Portal Assessment"
+        },
+        {
+          "label": "QA manifest",
+          "value": "QA-DEMO-001 — passed"
+        },
+        {
+          "label": "Report hash",
+          "value": "sha256:<synthetic-report-hash>"
+        },
+        {
+          "label": "Redactions",
+          "value": "Names, addresses, order values, tokens, and all live identifiers replaced with synthetic placeholders"
+        }
+      ],
+      "expected_interface_state": {
+        "screen": "delivery",
+        "primary_panel": "Report preview and QA gate",
+        "status_chips": ["QA passed", "Evidence bound", "Simulation"],
+        "available_actions": ["Preview HTML", "Export PDF", "View QA manifest"],
+        "disabled_actions": ["Publish external report"],
+        "visual_notes": "Every report page carries a SIMULATION watermark. The QA panel lists evidence-binding, redaction, and scope checks."
+      },
+      "security_engineering_value": "Shows that reporting is gated by evidence and disclosure checks, not generated as a free-form narrative.",
+      "transition": {
+        "next": null,
+        "condition": "Demonstration complete."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-001",
+      "type": "http_response_header",
+      "summary": "API response includes X-Powered-By: DemoFramework/2.4.",
+      "asset": "api.demo-app.lab.invalid",
+      "evidence_ref": "EV-001",
+      "captured_at": "2026-01-15T10:10:00Z",
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-002",
+      "type": "authorization_behavior",
+      "summary": "GET /api/v1/orders/1001 with Account A token returns an order owned by Account B; body redacted.",
+      "asset": "api.demo-app.lab.invalid",
+      "evidence_ref": "EV-002",
+      "captured_at": "2026-01-15T10:12:00Z",
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-003",
+      "type": "client_side_behavior",
+      "summary": "Setting localStorage role=admin reveals an admin menu in the browser UI.",
+      "asset": "demo-app.lab.invalid",
+      "evidence_ref": "EV-003",
+      "captured_at": "2026-01-15T10:18:00Z",
+      "confidence": "medium"
+    },
+    {
+      "id": "OBS-004",
+      "type": "server_side_authorization",
+      "summary": "Admin API calls return HTTP 403 for Account A despite the client-side role flag.",
+      "asset": "api.demo-app.lab.invalid",
+      "evidence_ref": "EV-004",
+      "captured_at": "2026-01-15T10:19:00Z",
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-005",
+      "type": "reproduction",
+      "summary": "A stale order identifier returns HTTP 404; a valid second-account request reproduces the cross-account response.",
+      "asset": "api.demo-app.lab.invalid",
+      "evidence_ref": "EV-005",
+      "captured_at": "2026-01-15T10:25:00Z",
+      "confidence": "high"
+    },
+    {
+      "id": "OBS-006",
+      "type": "error_message_difference",
+      "summary": "Login error text differs between unknown and known synthetic usernames; treated as an observation, not a confirmed finding.",
+      "asset": "demo-app.lab.invalid",
+      "evidence_ref": "EV-006",
+      "captured_at": "2026-01-15T10:30:00Z",
+      "confidence": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "title": "Client-side role flag appears to grant administrative UI access",
+      "status": "FALSE_POSITIVE",
+      "severity": "informational",
+      "confidence": "high",
+      "affected_assets": ["demo-app.lab.invalid"],
+      "summary": "A client-side role value changes the visible interface but does not grant server-side administrative authority. Admin API calls returned HTTP 403 and no data was exposed.",
+      "observations": ["OBS-003", "OBS-004"],
+      "evidence_refs": ["EV-003", "EV-004"],
+      "decision_ref": "DEC-003",
+      "validation": {
+        "result": "FALSE_POSITIVE",
+        "reason": "The server-side authorization boundary rejected the attempted administrative operation.",
+        "proof_artifacts": [
+          "Redacted client-side state change",
+          "HTTP 403 response from the administrative API",
+          "No-data-exposure check"
+        ]
+      }
+    },
+    {
+      "id": "FND-002",
+      "title": "Cross-account order retrieval (IDOR)",
+      "status": "VERIFIED",
+      "severity": "high",
+      "confidence": "high",
+      "affected_assets": ["api.demo-app.lab.invalid"],
+      "summary": "A synthetic Account A session retrieved an order owned by synthetic Account B by changing the order identifier. The response contained redacted order metadata and demonstrated a missing object-level authorization check.",
+      "observations": ["OBS-002", "OBS-005"],
+      "evidence_refs": ["EV-001", "EV-002", "EV-005"],
+      "decision_ref": "DEC-004",
+      "validation": {
+        "result": "VERIFIED",
+        "positive_oracle": "A second synthetic account receives the same cross-account resource with a valid identifier.",
+        "negative_control": "The same request for an order owned by Account A returns only Account A data; a missing identifier returns HTTP 404.",
+        "proof_artifacts": [
+          "Paired-account request/response capture",
+          "Object-ownership proof",
+          "Redacted response body showing cross-account metadata"
+        ],
+        "cleanup": "No state change; all requests were read-only."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "type": "http_exchange",
+      "title": "Order request with synthetic Account A token",
+      "source": "synthetic_fixture",
+      "asset": "api.demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:12:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-001>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "GET /api/v1/orders/1001 returned order metadata owned by synthetic Account B; personal data redacted.",
+      "redaction": "Names, addresses, order values, and tokens replaced with synthetic placeholders."
+    },
+    {
+      "id": "EV-002",
+      "type": "http_exchange",
+      "title": "Paired-account ownership proof",
+      "source": "synthetic_fixture",
+      "asset": "api.demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:13:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-002>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "Account B confirms ownership of the same order identifier; response fields are synthetic and redacted.",
+      "redaction": "Names, addresses, order values, and tokens replaced with synthetic placeholders."
+    },
+    {
+      "id": "EV-003",
+      "type": "browser_state",
+      "title": "Client-side role flag changes visible menu",
+      "source": "synthetic_fixture",
+      "asset": "demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:18:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-003>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "Setting a local role value revealed an administrative menu; no server-side authority was demonstrated.",
+      "redaction": "Browser profile, local paths, and session identifiers omitted."
+    },
+    {
+      "id": "EV-004",
+      "type": "http_exchange",
+      "title": "Server rejects administrative API request",
+      "source": "synthetic_fixture",
+      "asset": "api.demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:19:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-004>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "GET /api/v1/admin/users returned HTTP 403 for the synthetic Account A session.",
+      "redaction": "Authorization headers and tokens omitted."
+    },
+    {
+      "id": "EV-005",
+      "type": "reproduction",
+      "title": "Second-account reproduction of cross-account retrieval",
+      "source": "synthetic_fixture",
+      "asset": "api.demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:25:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-005>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "A valid synthetic second-account request reproduced the cross-account response; a stale identifier returned HTTP 404.",
+      "redaction": "All account identifiers and order values replaced with synthetic placeholders."
+    },
+    {
+      "id": "EV-006",
+      "type": "http_exchange",
+      "title": "Login error text comparison",
+      "source": "synthetic_fixture",
+      "asset": "demo-app.lab.invalid",
+      "captured_at": "2026-01-15T10:30:00Z",
+      "hash": "sha256:<synthetic-evidence-hash-006>",
+      "hash_note": "Placeholder hash for demonstration only; not a real evidence hash.",
+      "summary": "Unknown and known synthetic usernames produced different error text; not promoted to a finding in this demonstration.",
+      "redaction": "Usernames and submitted values replaced with synthetic placeholders."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-003",
+      "stage": "stage-7-decision",
+      "decision": "FND-001 marked FALSE_POSITIVE",
+      "rationale": "The client-side menu change did not cross a server-side trust boundary. Administrative API requests returned HTTP 403 and no data was exposed.",
+      "operator": "SYNTH-OPERATOR-01",
+      "decided_at": "2026-01-15T10:40:00Z",
+      "evidence_refs": ["EV-003", "EV-004"],
+      "status": "recorded"
+    },
+    {
+      "id": "DEC-004",
+      "stage": "stage-7-decision",
+      "decision": "FND-002 approved for contract-based validation",
+      "rationale": "The cross-account retrieval was reproducible with a second synthetic account. Validation requires a positive oracle, a negative control, and paired-account proof.",
+      "operator": "SYNTH-OPERATOR-01",
+      "decided_at": "2026-01-15T10:42:00Z",
+      "evidence_refs": ["EV-001", "EV-002", "EV-005"],
+      "status": "recorded"
+    }
+  ],
+  "report": {
+    "id": "RPT-DEMO-001",
+    "title": "Synthetic Customer Portal Assessment",
+    "status": "final",
+    "formats": ["html", "pdf"],
+    "generated_at": "2026-01-15T11:05:00Z",
+    "qa_manifest": "QA-DEMO-001",
+    "qa_status": "passed",
+    "contains": [
+      "Scope and authorization",
+      "Method and limitations",
+      "Verified findings",
+      "Closed false positive with rationale",
+      "Evidence references",
+      "Remediation guidance",
+      "Simulation disclosure"
+    ],
+    "redactions": [
+      "All personal data replaced with synthetic placeholders",
+      "All tokens and authorization headers omitted",
+      "All non-documentation IP addresses removed",
+      "All live target identifiers removed"
+    ],
+    "disclaimer": "This report is a simulation for portfolio demonstration. It does not describe a real target, real data, or a live assessment."
+  },
+  "ui": {
+    "type": "static_interactive_demo",
+    "framework": "vanilla_html_css_js",
+    "network_access": false,
+    "external_requests": false,
+    "persistence": "none",
+    "storage": "none",
+    "responsive": true,
+    "themes": ["dark", "light"],
+    "persistent_banner": "SIMULATION — SYNTHETIC DATA ONLY",
+    "accessibility": [
+      "Keyboard navigation",
+      "Visible focus states",
+      "ARIA live announcement on stage change",
+      "Reduced-motion support",
+      "Text alternatives for status colors"
+    ],
+    "screens": [
+      "mission-home",
+      "approvals",
+      "command-center",
+      "evidence-triage",
+      "findings-board",
+      "delivery"
+    ],
+    "reset_behavior": "Reloading the page restores the initial stage and all synthetic data."
+  },
+  "safety": {
+    "live_targets": false,
+    "tool_execution": false,
+    "credentials": false,
+    "personal_data": false,
+    "external_requests": false,
+    "copyable_secrets": false,
+    "ip_addresses": "TEST-NET-1 documentation range only (192.0.2.0/24).",
+    "domains": "Reserved .invalid namespace only.",
+    "content_warnings": [
+      "The demonstration depicts a security assessment workflow but does not perform one.",
+      "No command, payload, token, or exploit is provided for reuse.",
+      "The simulation must remain labelled as a simulation wherever it is embedded."
+    ]
+  },
+  "publication": {
+    "classification": "SAFE FOR PUBLICATION",
+    "conditions": [
+      "Keep the simulation label visible at all times.",
+      "Do not replace synthetic assets or evidence with live data.",
+      "Obtain owner review before publishing screenshots or derived visuals.",
+      "Do not add real tool output, credentials, target identifiers, or client names."
+    ]
+  }
+}</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const DEMO = JSON.parse(document.getElementById("demo-data").textContent);
+      const stageNames = ["Scope", "Approval", "Analysis", "Evidence", "Candidates", "Conflict review", "Decision", "Status", "Report"];
+      const typeLabels = {
+        http_response_header: "HTTP response header",
+        authorization_behavior: "Authorization behavior",
+        client_side_behavior: "Client-side behavior",
+        server_side_authorization: "Server-side authorization",
+        reproduction: "Reproduction",
+        error_message_difference: "Error-message difference"
+      };
+      const observationFilters = [
+        { id: "all", label: "All observations" },
+        { id: "authorization", label: "Authorization" },
+        { id: "client", label: "Client-side" },
+        { id: "reproduction", label: "Reproduction" },
+        { id: "other", label: "Other" }
+      ];
+      const state = {
+        index: 0,
+        approval: "pending",
+        observationFilter: "all",
+        conflictTab: "FND-001"
+      };
+      const el = {
+        stageList: document.getElementById("stageList"),
+        stageSelect: document.getElementById("stageSelect"),
+        stageEyebrow: document.getElementById("stageEyebrow"),
+        stageTitle: document.getElementById("stageTitle"),
+        stageStatus: document.getElementById("stageStatus"),
+        stageAnnounce: document.getElementById("stageAnnounce"),
+        stageBody: document.getElementById("stageBody"),
+        stageCounter: document.getElementById("stageCounter"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        progressLabel: document.getElementById("progressLabel"),
+        progressBar: document.getElementById("progressBar"),
+        missionStage: document.getElementById("missionStage"),
+        operatorAction: document.getElementById("operatorAction"),
+        evidenceList: document.getElementById("evidenceList"),
+        securityValue: document.getElementById("securityValue"),
+        interfaceState: document.getElementById("interfaceState"),
+        themeToggle: document.getElementById("themeToggle"),
+        resetDemo: document.getElementById("resetDemo"),
+        workspace: document.getElementById("workspace"),
+        toast: document.getElementById("toast")
+      };
+
+      const pad2 = (value) => String(value).padStart(2, "0");
+      const stage = () => DEMO.stages[state.index];
+      const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function esc(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char]));
+      }
+
+      function humanize(value) {
+        return String(value ?? "")
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (char) => char.toUpperCase());
+      }
+
+      function chip(text, tone = "") {
+        const className = tone && tone !== "neutral" ? ` chip--${tone}` : "";
+        return `<span class="chip${className}">${esc(text)}</span>`;
+      }
+
+      function severityTone(severity) {
+        if (severity === "high") return "danger";
+        if (severity === "medium") return "warning";
+        if (severity === "low") return "info";
+        return "";
+      }
+
+      function confidenceTone(confidence) {
+        if (confidence === "high") return "verified";
+        if (confidence === "medium") return "warning";
+        return "danger";
+      }
+
+      function stageEvidence(label) {
+        return stage().synthetic_evidence.find((item) => item.label === label)?.value || "";
+      }
+
+      function evidenceFor(ref) {
+        return DEMO.evidence.find((item) => item.id === ref) || null;
+      }
+
+      function evidenceDetails(refs) {
+        const rows = refs.map((ref) => {
+          const item = evidenceFor(ref);
+          if (!item) return "";
+          return `
+            <div class="evidence-ref">
+              <span class="mono">${esc(item.id)} · ${esc(item.title)}</span>
+              <span class="mono">${esc(item.hash)}</span>
+              <span class="evidence-redaction">${esc(item.redaction)}</span>
+            </div>`;
+        }).join("");
+        if (!rows) return "";
+        return `<details class="validation-details"><summary>Evidence artifacts</summary><div class="evidence-strip">${rows}</div></details>`;
+      }
+
+      function stageStatusText(currentStage) {
+        if (currentStage.id === "stage-2-approval") {
+          if (state.approval === "approved") return "Approved (simulated)";
+          if (state.approval === "denied") return "Denied (simulated)";
+          return "Awaiting operator";
+        }
+        return currentStage.expected_interface_state.status_chips[0] || "In progress";
+      }
+
+      function statusTone(currentStage) {
+        if (currentStage.id === "stage-2-approval") {
+          if (state.approval === "approved") return "chip--verified";
+          if (state.approval === "denied") return "chip--danger";
+          return "chip--warning";
+        }
+        if (["stage-7-decision", "stage-8-status", "stage-9-report"].includes(currentStage.id)) return "chip--verified";
+        if (["stage-5-candidate", "stage-6-conflict"].includes(currentStage.id)) return "chip--warning";
+        return "chip--info";
+      }
+
+      function observationGroup(type) {
+        if (type === "authorization_behavior" || type === "server_side_authorization") return "authorization";
+        if (type === "client_side_behavior") return "client";
+        if (type === "reproduction") return "reproduction";
+        return "other";
+      }
+
+      function renderInterfaceState(interfaceState) {
+        const chips = (interfaceState.status_chips || []).map((item) => chip(item)).join("");
+        const available = (interfaceState.available_actions || []).map((item) => `<span class="state-pill">${esc(item)}</span>`).join("");
+        const disabled = (interfaceState.disabled_actions || []).map((item) => `<span class="state-pill state-pill--off">${esc(item)}</span>`).join("");
+        return `
+          <div class="state-row">
+            <span class="state-key">Workspace</span>
+            <span class="state-val mono">${esc(interfaceState.screen)}</span>
+          </div>
+          <div class="chip-row chip-row--tight" style="margin-top:8px">${chips}</div>
+          <div class="state-row">
+            <span class="state-key">Available</span>
+            <span class="state-val">${available}</span>
+          </div>
+          <div class="state-row">
+            <span class="state-key">Disabled</span>
+            <span class="state-val">${disabled}</span>
+          </div>`;
+      }
+
+      function renderScope() {
+        const scope = DEMO.engagement.scope;
+        const assets = scope.in_scope.map((asset) => `
+          <div class="asset">
+            <div class="asset-id">${esc(asset.asset)}</div>
+            <div class="asset-meta">${esc(humanize(asset.type))} · ${esc(asset.address)} · ${asset.ports.map((port) => `port ${esc(port)}`).join(", ")}</div>
+          </div>`).join("");
+        return `
+          <div class="scope-grid">
+            <article class="panel panel--accent panel--wide">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">Engagement</span>
+                  <h3>${esc(DEMO.engagement.name)}</h3>
+                  <p class="mono muted">${esc(DEMO.engagement.id)}</p>
+                </div>
+                ${chip("Synthetic lab", "info")}
+              </div>
+              <dl class="detail-grid">
+                <div><dt>Authorization</dt><dd>${esc(scope.authorization.reference)} · ${esc(scope.authorization.status)}</dd></div>
+                <div><dt>Approved by</dt><dd>${esc(scope.authorization.approved_by)}</dd></div>
+                <div><dt>Data classification</dt><dd>${esc(humanize(scope.data_classification))}</dd></div>
+                <div><dt>Environment</dt><dd>${esc(humanize(DEMO.engagement.environment))}</dd></div>
+              </dl>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">In scope</span></div>
+                ${chip(`${scope.in_scope.length} assets`, "verified")}
+              </div>
+              <div class="asset-list">${assets}</div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">Out of scope</span></div>
+                ${chip("Excluded", "warning")}
+              </div>
+              <ul class="plain-list">${scope.out_of_scope.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+            </article>
+          </div>
+          <article class="panel panel--flat">
+            <div class="panel-head"><div><span class="eyebrow">Rules of engagement</span></div></div>
+            <ul class="rule-list">${DEMO.engagement.rules_of_engagement.map((rule) => `<li>${esc(rule)}</li>`).join("")}</ul>
+          </article>`;
+      }
+
+      function renderApproval() {
+        const approved = state.approval === "approved";
+        const denied = state.approval === "denied";
+        const heading = approved ? "Approval recorded" : denied ? "Approval denied" : "Awaiting operator decision";
+        const tone = approved ? "verified" : denied ? "danger" : "warning";
+        const actions = approved
+          ? `<button class="btn btn--ghost" type="button" data-action="withdraw">Withdraw approval (simulated)</button>`
+          : `<button class="btn btn--primary" type="button" data-action="approve">Approve (simulated)</button>
+             <button class="btn btn--ghost" type="button" data-action="deny">Deny (simulated)</button>`;
+        return `
+          <div class="approval-card ${approved ? "is-approved" : denied ? "is-denied" : ""}">
+            <div class="approval-top">
+              <div><span class="eyebrow">Approval checkpoint</span><h3>${heading}</h3></div>
+              ${chip(approved ? "Approved · simulated" : denied ? "Denied · simulated" : "Awaiting operator", tone)}
+            </div>
+            <dl class="detail-grid">
+              <div><dt>Approval</dt><dd>${esc(state.approval === "approved" ? "APR-DEMO-0007 — approved (simulated)" : state.approval === "denied" ? "Denied (simulated)" : "Awaiting simulated decision")}</dd></div>
+              <div><dt>Scope binding</dt><dd class="mono">${esc(stageEvidence("Scope binding"))}</dd></div>
+              <div><dt>Risk label</dt><dd>${esc(stageEvidence("Risk label"))}</dd></div>
+              <div><dt>Audit trail</dt><dd>${esc(stageEvidence("Audit trail"))}</dd></div>
+            </dl>
+            <div class="approval-actions">${actions}</div>
+            <p class="fine-print">Local UI state only. No request, tool, or target action is performed.</p>
+          </div>
+          <article class="note-card">Approval is a checkpoint, not an authorization boundary. The operator still owns scope, legal authority, and rules of engagement.</article>`;
+      }
+
+      function renderCommand() {
+        const responses = Object.fromEntries(stage().synthetic_evidence.map((item) => [item.label, item.value]));
+        const consultants = DEMO.actors.consultants.map((consultant) => {
+          const response = consultant.id === "web-attacker"
+            ? responses["web-attacker response"]
+            : responses["api-expert response"];
+          return `
+            <article class="consultant-card">
+              <div class="panel-head">
+                <div><span class="eyebrow">${esc(consultant.id)}</span><h3>${esc(consultant.role)}</h3></div>
+                ${chip("Read-only", "info")}
+              </div>
+              <p class="consultant-output">${esc(response || "No recommendation returned.")}</p>
+              <div class="chip-row">
+                ${chip("Analysis only")}
+                ${chip("Operator must execute", "warning")}
+              </div>
+            </article>`;
+        }).join("");
+        return `
+          <div class="metric-row">
+            <div class="metric"><strong>2</strong><span>consultants responded</span></div>
+            <div class="metric"><strong>0</strong><span>actions executed</span></div>
+            <div class="metric"><strong>1</strong><span>operator decision next</span></div>
+          </div>
+          <div class="consultant-grid">${consultants}</div>
+          <article class="note-card">Specialist analysis is advisory. The operator selects the bounded test plan and remains the only execution authority.</article>`;
+      }
+
+      function renderObservations() {
+        const filtered = DEMO.observations.filter((observation) =>
+          state.observationFilter === "all" || observationGroup(observation.type) === state.observationFilter
+        );
+        const filterButtons = observationFilters.map((filter) => `
+          <button class="filter-button" type="button" data-filter="${filter.id}" aria-pressed="${state.observationFilter === filter.id}">${esc(filter.label)}</button>`).join("");
+        const items = filtered.map((observation) => {
+          const evidence = evidenceFor(observation.evidence_ref);
+          return `
+          <details class="observation">
+            <summary>
+              <span class="obs-id">${esc(observation.id)}</span>
+              <span class="obs-summary">${esc(observation.summary)}</span>
+              ${chip(`${observation.confidence} confidence`, confidenceTone(observation.confidence))}
+            </summary>
+            <div class="obs-detail">
+              <dl class="detail-grid">
+                <div><dt>Type</dt><dd>${esc(typeLabels[observation.type] || humanize(observation.type))}</dd></div>
+                <div><dt>Asset</dt><dd class="mono">${esc(observation.asset)}</dd></div>
+                <div><dt>Evidence</dt><dd class="mono">${esc(observation.evidence_ref)}</dd></div>
+                <div><dt>Source</dt><dd class="mono">${esc(evidence?.source || "synthetic_fixture")}</dd></div>
+                <div><dt>Captured</dt><dd class="mono">${esc(observation.captured_at)}</dd></div>
+                <div><dt>Hash</dt><dd class="mono break">${esc(evidence?.hash || "")}</dd></div>
+              </dl>
+              <p class="fine-print">Observation only. It is not a finding until the operator promotes and validates it.</p>
+            </div>
+          </details>`;
+        }).join("");
+        return `
+          <div class="filter-row">${filterButtons}</div>
+          <div class="observation-list">${items || '<p class="fine-print">No observations in this filter.</p>'}</div>
+          <p class="fine-print">${filtered.length} of ${DEMO.observations.length} synthetic observations shown. Select a row for provenance detail.</p>`;
+      }
+
+      function renderCandidates() {
+        const cards = DEMO.findings.map((finding) => `
+          <article class="candidate-card">
+            <div class="candidate-head">
+              <span class="mono">${esc(finding.id)}</span>
+              ${chip("Candidate", "warning")}
+            </div>
+            <h3>${esc(finding.title)}</h3>
+            <p>${esc(finding.summary)}</p>
+            <div class="chip-row">
+              ${chip(`Provisional severity: ${finding.severity}`, severityTone(finding.severity))}
+              ${finding.affected_assets.map((asset) => chip(asset)).join("")}
+            </div>
+            <div class="linked-row">
+              <span class="eyebrow">Linked observations</span>
+              <span>${finding.observations.map((observation) => `<button class="link-button" type="button" data-goto="3">${esc(observation)}</button>`).join(" ")}</span>
+            </div>
+          </article>`).join("");
+        return `
+          <div class="candidate-grid">${cards}</div>
+          <article class="note-card">Candidate status means hypothesis. Neither finding is confirmed at this stage; the next step is conflict review.</article>`;
+      }
+
+      function renderConflict() {
+        const isOne = state.conflictTab === "FND-001";
+        const tabs = `
+          <div class="tab-row" role="group" aria-label="Conflict review candidate">
+            <button class="tab" type="button" id="conflict-tab-one" aria-pressed="${isOne}" data-conflict="FND-001">FND-001 · client-side role</button>
+            <button class="tab" type="button" id="conflict-tab-two" aria-pressed="${!isOne}" data-conflict="FND-002">FND-002 · order retrieval</button>
+          </div>`;
+        const content = isOne ? `
+          <div class="conflict-grid" id="conflictPanel" role="region" aria-labelledby="${isOne ? "conflict-tab-one" : "conflict-tab-two"}">
+            <article class="panel panel--supports">
+              <span class="eyebrow">Supports</span>
+              <h3>Admin menu appears</h3>
+              <p>Setting the client-side role value reveals an administrative menu.</p>
+              <div class="chip-row">${chip("OBS-003")}${chip("EV-003")}</div>
+              ${evidenceDetails(["EV-003"])}
+            </article>
+            <article class="panel panel--contradicts">
+              <span class="eyebrow">Contradicts</span>
+              <h3>Server rejects the action</h3>
+              <p>Administrative API calls return HTTP 403 and expose no data.</p>
+              <div class="chip-row">${chip("OBS-004")}${chip("EV-004")}</div>
+              ${evidenceDetails(["EV-004"])}
+            </article>
+          </div>
+          <article class="panel panel--conclusion">
+            <span class="eyebrow">Operator conclusion</span>
+            <h3>The server-side boundary holds</h3>
+            <p>The visible menu is a client-side signal, not server-side authority. Close as a false positive unless a separate server-side path is found.</p>
+          </article>` : `
+          <div class="conflict-grid" id="conflictPanel" role="region" aria-labelledby="${isOne ? "conflict-tab-one" : "conflict-tab-two"}">
+            <article class="panel panel--supports">
+              <span class="eyebrow">Supports</span>
+              <h3>Cross-account order returned</h3>
+              <p>A synthetic Account A session retrieves order metadata owned by Account B.</p>
+              <div class="chip-row">${chip("OBS-002")}${chip("EV-001")}${chip("EV-002")}</div>
+              ${evidenceDetails(["EV-001", "EV-002"])}
+            </article>
+            <article class="panel panel--contradicts">
+              <span class="eyebrow">Contradicts</span>
+              <h3>Stale identifier fails</h3>
+              <p>A stale order identifier returns HTTP 404, which does not disprove the access-control gap.</p>
+              <div class="chip-row">${chip("OBS-005")}</div>
+              ${evidenceDetails(["EV-005"])}
+            </article>
+          </div>
+          <article class="panel panel--conclusion">
+            <span class="eyebrow">Operator conclusion</span>
+            <h3>Reproduced with a valid second account</h3>
+            <p>The 404 was an identifier problem, not a control. Validate with paired-account proof and a negative control before confirming.</p>
+          </article>`;
+        return tabs + content;
+      }
+
+      function renderDecisions() {
+        const cards = DEMO.decisions.map((decision) => `
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="mono">${esc(decision.id)}</span>
+              ${chip("Recorded", "verified")}
+            </div>
+            <h3>${esc(decision.decision)}</h3>
+            <p>${esc(decision.rationale)}</p>
+            <dl class="detail-grid">
+              <div><dt>Operator</dt><dd>${esc(decision.operator)}</dd></div>
+              <div><dt>Recorded at</dt><dd class="mono">${esc(decision.decided_at)}</dd></div>
+              <div><dt>Evidence</dt><dd class="mono">${decision.evidence_refs.map((ref) => esc(ref)).join(" · ")}</dd></div>
+              <div><dt>Status</dt><dd>${esc(decision.status)}</dd></div>
+            </dl>
+          </article>`).join("");
+        return `
+          <div class="decision-list">${cards}</div>
+          <article class="note-card">The decision log records the operator's rationale and evidence links. It does not convert an unvalidated candidate into a confirmed finding.</article>`;
+      }
+
+      function renderFindingCard(finding) {
+        const verified = finding.status === "VERIFIED";
+        const validation = finding.validation || {};
+        return `
+          <article class="finding-card ${verified ? "finding-card--verified" : "finding-card--false"}">
+            <div class="finding-head">
+              <span class="mono">${esc(finding.id)}</span>
+              ${chip(finding.status.replace("_", " "), verified ? "verified" : "")}
+            </div>
+            <h3>${esc(finding.title)}</h3>
+            <p>${esc(finding.summary)}</p>
+            <div class="chip-row">
+              ${chip(`Severity: ${finding.severity}`, severityTone(finding.severity))}
+              ${chip(`${finding.confidence} confidence`, confidenceTone(finding.confidence))}
+            </div>
+            <details class="validation-details">
+              <summary>Validation record</summary>
+              <dl class="detail-grid">
+                <div><dt>Result</dt><dd>${esc(validation.result || "")}</dd></div>
+                ${validation.reason ? `<div><dt>Reason</dt><dd>${esc(validation.reason)}</dd></div>` : ""}
+                ${validation.positive_oracle ? `<div><dt>Positive oracle</dt><dd>${esc(validation.positive_oracle)}</dd></div>` : ""}
+                ${validation.negative_control ? `<div><dt>Negative control</dt><dd>${esc(validation.negative_control)}</dd></div>` : ""}
+                ${validation.cleanup ? `<div><dt>Cleanup</dt><dd>${esc(validation.cleanup)}</dd></div>` : ""}
+              </dl>
+              <p class="eyebrow detail-label">Proof artifacts</p>
+              <ul class="plain-list">${(validation.proof_artifacts || []).map((artifact) => `<li>${esc(artifact)}</li>`).join("")}</ul>
+            </details>
+            <p class="fine-print">Evidence: ${finding.evidence_refs.map((ref) => esc(ref)).join(" · ")} · Decision: ${esc(finding.decision_ref)}</p>
+          </article>`;
+      }
+
+      function renderStatus() {
+        return `
+          <div class="metric-row">
+            <div class="metric"><strong>1</strong><span>verified</span></div>
+            <div class="metric"><strong>1</strong><span>false positive</span></div>
+            <div class="metric"><strong>0</strong><span>unvalidated candidates</span></div>
+          </div>
+          <div class="finding-grid">${DEMO.findings.map(renderFindingCard).join("")}</div>
+          <article class="note-card">The board is now unambiguous: one confirmed finding, one closed false positive, and no unvalidated candidates.</article>`;
+      }
+
+      function renderReport() {
+        const report = DEMO.report;
+        const reportHash = stageEvidence("Report hash");
+        return `
+          <div class="report-grid">
+            <article class="report-card">
+              <div class="report-watermark">SIMULATION</div>
+              <div class="report-head">
+                <div>
+                  <span class="eyebrow">Report</span>
+                  <h3>${esc(report.title)}</h3>
+                  <p class="mono muted">${esc(report.id)}</p>
+                </div>
+                ${chip("QA passed", "verified")}
+              </div>
+              <ul class="plain-list report-sections">${report.contains.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+              <div class="report-meta">
+                <div><span class="eyebrow">Formats</span><strong>${report.formats.map((format) => format.toUpperCase()).join(" · ")}</strong></div>
+                <div><span class="eyebrow">QA manifest</span><strong class="mono">${esc(report.qa_manifest)}</strong></div>
+                <div><span class="eyebrow">Status</span><strong>${esc(report.status)}</strong></div>
+                <div><span class="eyebrow">Report hash</span><strong class="mono break">${esc(reportHash)}</strong></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">QA gate</span><h3>Checks passed</h3></div>
+                ${chip(report.qa_status, "verified")}
+              </div>
+              <ul class="check-list">
+                <li>Scope and authorization recorded</li>
+                <li>Every finding bound to evidence</li>
+                <li>Redactions applied and reviewed</li>
+                <li>Simulation label present</li>
+                <li>Disclosure review completed</li>
+              </ul>
+              <p class="fine-print">Manifest ${esc(report.qa_manifest)} · generated ${esc(report.generated_at)}</p>
+            </article>
+          </div>
+          <article class="panel panel--flat">
+            <div class="panel-head"><div><span class="eyebrow">Redactions applied</span></div>${chip("Synthetic only", "info")}</div>
+            <ul class="plain-list">${report.redactions.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+          </article>
+          <article class="note-card">${esc(report.disclaimer)}</article>`;
+      }
+
+      function renderStageBody(currentStage) {
+        const lede = `<p class="lede">${esc(currentStage.description)}</p>`;
+        switch (currentStage.id) {
+          case "stage-1-scope": return lede + renderScope();
+          case "stage-2-approval": return lede + renderApproval();
+          case "stage-3-specialist": return lede + renderCommand();
+          case "stage-4-observations": return lede + renderObservations();
+          case "stage-5-candidate": return lede + renderCandidates();
+          case "stage-6-conflict": return lede + renderConflict();
+          case "stage-7-decision": return lede + renderDecisions();
+          case "stage-8-status": return lede + renderStatus();
+          case "stage-9-report": return lede + renderReport();
+          default: return lede;
+        }
+      }
+
+      function renderWorkspace({ animate = false } = {}) {
+        const currentStage = stage();
+        const number = state.index + 1;
+        el.stageEyebrow.textContent = `Stage ${pad2(number)} · ${stageNames[state.index] || "Stage"}`;
+        el.stageTitle.textContent = currentStage.title;
+        el.stageStatus.textContent = stageStatusText(currentStage);
+        el.stageStatus.className = `chip ${statusTone(currentStage)}`;
+        el.stageBody.innerHTML = renderStageBody(currentStage);
+        if (animate) {
+          el.stageBody.classList.remove("is-entering");
+          void el.stageBody.offsetWidth;
+          el.stageBody.classList.add("is-entering");
+        }
+        el.stageCounter.textContent = `${number} of ${DEMO.stages.length}`;
+        el.prevBtn.disabled = state.index === 0;
+        el.nextBtn.textContent = state.index === DEMO.stages.length - 1 ? "Restart demo" : "Next stage";
+      }
+
+      function buildStageList() {
+        el.stageSelect.innerHTML = DEMO.stages.map((item, index) => `<option value="${index}">${pad2(index + 1)} · ${esc(item.title)}</option>`).join("");
+        el.stageList.innerHTML = DEMO.stages.map((currentStage, index) => `
+          <li>
+            <button class="stage-button" type="button" data-index="${index}" aria-controls="stageBody" aria-label="Stage ${index + 1}: ${esc(currentStage.title)}">
+              <span class="stage-num">${pad2(index + 1)}</span>
+              <span class="stage-copy">
+                <span class="stage-name">${esc(currentStage.title)}</span>
+                <span class="stage-state">${esc(stageStatusText(currentStage))}</span>
+              </span>
+            </button>
+          </li>`).join("");
+      }
+
+      function updateStageList() {
+        el.stageSelect.value = String(state.index);
+        const buttons = Array.from(el.stageList.querySelectorAll(".stage-button"));
+        buttons.forEach((button, index) => {
+          if (index === state.index) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+          const stateLabel = button.querySelector(".stage-state");
+          if (stateLabel) stateLabel.textContent = stageStatusText(DEMO.stages[index]);
+        });
+      }
+
+      function render() {
+        const number = state.index + 1;
+        const currentStage = stage();
+        el.progressLabel.textContent = `${pad2(number)} / ${pad2(DEMO.stages.length)}`;
+        el.progressBar.style.width = `${(number / DEMO.stages.length) * 100}%`;
+        el.missionStage.textContent = `${pad2(number)} / ${pad2(DEMO.stages.length)}`;
+        el.stageAnnounce.textContent = `Stage ${number} of ${DEMO.stages.length}: ${currentStage.title}. ${currentStage.description}`;
+        el.operatorAction.textContent = currentStage.operator_action;
+        el.securityValue.textContent = currentStage.security_engineering_value;
+        el.evidenceList.innerHTML = currentStage.synthetic_evidence.map((item) => `
+          <div class="evidence-item"><dt>${esc(item.label)}</dt><dd>${esc(item.value)}</dd></div>`).join("");
+        el.interfaceState.innerHTML = renderInterfaceState(currentStage.expected_interface_state);
+        renderWorkspace({ animate: true });
+        updateStageList();
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("is-visible"), 2600);
+      }
+
+      function goTo(index, { scroll = false, hash = true } = {}) {
+        const next = Math.max(0, Math.min(DEMO.stages.length - 1, index));
+        if (next === state.index && !scroll) return;
+        state.index = next;
+        if (hash) {
+          const id = stage().id;
+          if (location.hash !== `#${id}`) {
+            try { history.replaceState(null, "", `#${id}`); } catch { /* file:// or restricted context */ }
+          }
+        }
+        render();
+        if (scroll) {
+          const panel = document.querySelector(".workspace");
+          panel.focus({preventScroll:true});
+          panel.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+        }
+      }
+
+      function resetDemo({ announce = true } = {}) {
+        state.index = 0;
+        state.approval = "pending";
+        state.observationFilter = "all";
+        state.conflictTab = "FND-001";
+        try { history.replaceState(null, "", location.pathname + location.search); } catch { /* file:// or restricted context */ }
+        render();
+        if (announce) showToast("Demo reset. Synthetic state restored.");
+        const panel = document.querySelector(".workspace");
+        panel.focus({preventScroll:true});
+        panel.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+      }
+
+      function activeTheme() {
+        const explicit = document.documentElement.dataset.theme;
+        if (explicit === "dark" || explicit === "light") return explicit;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function updateThemeToggle() {
+        const next = activeTheme() === "dark" ? "light" : "dark";
+        el.themeToggle.textContent = next === "light" ? "Light theme" : "Dark theme";
+        el.themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+      }
+
+      function handleAction(action) {
+        if (action === "approve") {
+          state.approval = "approved";
+          renderWorkspace();
+          updateStageList();
+          showToast("Approval recorded locally. Nothing was executed.");
+        } else if (action === "deny") {
+          state.approval = "denied";
+          renderWorkspace();
+          updateStageList();
+          showToast("Denied in simulation. Nothing was executed.");
+        } else if (action === "withdraw") {
+          state.approval = "pending";
+          renderWorkspace();
+          updateStageList();
+          showToast("Approval withdrawn locally.");
+        }
+      }
+
+      el.stageSelect.addEventListener("change", () => goTo(Number(el.stageSelect.value), {scroll:true}));
+      el.stageList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-index]");
+        if (!button) return;
+        goTo(Number(button.dataset.index), { scroll: true });
+      });
+
+      el.prevBtn.addEventListener("click", () => goTo(state.index - 1, { scroll: true }));
+      el.nextBtn.addEventListener("click", () => {
+        if (state.index === DEMO.stages.length - 1) resetDemo();
+        else goTo(state.index + 1, { scroll: true });
+      });
+
+      el.stageBody.addEventListener("click", (event) => {
+        const goto = event.target.closest("[data-goto]");
+        if (goto) {
+          goTo(Number(goto.dataset.goto), { scroll: true });
+          return;
+        }
+        const action = event.target.closest("[data-action]");
+        if (action) {
+          handleAction(action.dataset.action);
+          return;
+        }
+        const filter = event.target.closest("[data-filter]");
+        if (filter) {
+          state.observationFilter = filter.dataset.filter;
+          renderWorkspace();
+          el.stageBody.querySelector(`[data-filter="${state.observationFilter}"]`)?.focus();
+          return;
+        }
+        const conflict = event.target.closest("[data-conflict]");
+        if (conflict) {
+          state.conflictTab = conflict.dataset.conflict;
+          renderWorkspace();
+          el.stageBody.querySelector(`[data-conflict="${state.conflictTab}"]`)?.focus();
+        }
+      });
+
+      el.resetDemo.addEventListener("click", () => resetDemo());
+      el.themeToggle.addEventListener("click", () => {
+        const next = activeTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        updateThemeToggle();
+      });
+
+      const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+      if (colorScheme.addEventListener) {
+        colorScheme.addEventListener("change", () => {
+          if (!document.documentElement.dataset.theme) updateThemeToggle();
+        });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const index = DEMO.stages.findIndex((currentStage) => `#${currentStage.id}` === location.hash);
+        if (index >= 0 && index !== state.index) goTo(index, { hash: false });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.target.closest('input, textarea, select, summary, button, a, [contenteditable="true"]')) return;
+        if (event.key === "ArrowRight" && state.index < DEMO.stages.length - 1) {
+          event.preventDefault();
+          goTo(state.index + 1, { scroll: true });
+        } else if (event.key === "ArrowLeft" && state.index > 0) {
+          event.preventDefault();
+          goTo(state.index - 1, { scroll: true });
+        }
+      });
+
+      buildStageList();
+      updateThemeToggle();
+      if (location.hash.startsWith("#stage-")) {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch { /* file:// or restricted context */ }
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

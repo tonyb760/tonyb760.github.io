@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b0d" />
-  <meta name="description" content="Bhavesh Manhar — Red Team Operator, Offensive Security Engineer and AI Security Builder." />
+  <meta name="description" content="Bhavesh Manhar — Offensive security, enterprise identity, AI security research and engineering." />
   <link rel="canonical" href="https://tonyb760.github.io/" />
-  <meta property="og:title" content="Bhavesh Manhar // Red Team Operator" />
+  <meta property="og:title" content="Bhavesh Manhar | Offensive Security & AI Security Engineering" />
   <meta property="og:description" content="I document the path, not just the proof. Offensive security, identity attack paths and operator-controlled AI security R&D." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tonyb760.github.io/" />
@@ -14,15 +16,16 @@
   <meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp" />
   <meta property="og:image:alt" content="Portrait of Bhavesh Manhar" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Bhavesh Manhar // Red Team Operator" />
+  <meta name="twitter:title" content="Bhavesh Manhar | Offensive Security & AI Security Engineering" />
   <meta name="twitter:description" content="Offensive security, identity attack paths and operator-controlled AI security R&D." />
   <meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp" />
   <meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
-  <title>Bhavesh Manhar // Red Team Operator</title>
+  <title>Bhavesh Manhar | Offensive Security &amp; AI Security Engineering</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css?v=20261001-6" />
+  <link rel="stylesheet" href="./portfolio-v2.css?v=4" />
   <noscript><style>
     .menu-button, .desktop-nav, .site-footer button { display: none; }
     .site-header { position: relative; }
@@ -75,8 +78,10 @@
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a href="#selected-operations">Operations</a>
       <a href="#surface">Capabilities</a>
-      <a href="#field-notes">Research</a>
-      <a href="#operations">Experience</a>
+      <a href="#blackmagic">BlackMagic</a>
+      <a href="./ai-security.html">AI Lab</a>
+      <a href="./research.html">Research</a>
+      <a href="./experience.html">Experience</a>
       <a href="#operator">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -94,10 +99,11 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
       <a href="#selected-operations">Operations</a>
       <a href="#surface">Capabilities</a>
-      <a href="#field-notes">Research</a>
+      <a href="./ai-security.html">AI Lab</a>
+      <a href="./research.html">Research</a>
       <a href="#blackmagic">BlackMagic</a>
       <a href="#methodology">Methodology</a>
-      <a href="#operations">Experience &amp; Credentials</a>
+      <a href="./experience.html">Experience &amp; Credentials</a>
       <a href="#operator">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -125,20 +131,19 @@
 
         <p class="hero-statement">I document the path,<br />not just the proof.</p>
         <p class="hero-intro">
-          I trace trust boundaries, model attack paths and turn offensive security
-          findings into evidence defenders can act on.
+          Enterprise red teaming, identity security and AI security research, backed by more than a decade in technology and infrastructure. I build systems and turn security findings into evidence defenders can act on.
         </p>
 
+        <p class="v2-hero-focus">OFFENSIVE SECURITY · AI SECURITY · ENGINEERING</p>
+        <div class="v2-hero-metrics" aria-label="Experience at a glance"><div><strong>12+</strong><span>years in technology &amp; security</span></div><div><strong>500+</strong><span>identity paths triaged</span></div><div><strong>3</strong><span>country environments</span></div><div><strong>1.8k+</strong><span>endpoints in NAC assessment scope</span></div></div>
         <div class="hero-actions">
           <a class="button button-primary" href="#selected-operations">
             <span>View Operations</span><span aria-hidden="true">↘</span>
           </a>
-          <a class="button button-ghost" href="https://github.com/tonyb760" target="_blank" rel="noopener noreferrer">
-            <span>GitHub</span><span aria-hidden="true">↗</span>
-          </a>
+          <a class="button button-ghost" href="./cv.html"><span>View CV</span><span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="hero-footnote">
+        <div class="hero-footnote"><a class="v2-link" href="https://github.com/tonyb760" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span aria-hidden="true"> / </span>
           <span>CTRL + `</span>
           <span>opens operator console</span>
         </div>
@@ -180,6 +185,7 @@
 
     </section>
 
+    
     <section class="marquee-band" aria-label="Focus areas">
       <span class="sr-only">Adversary simulation, Active Directory, web and API security, mobile security, and AI security research and development.</span>
       <div class="marquee-track" aria-hidden="true">
@@ -223,6 +229,7 @@
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>Active Directory · ADCS · Kerberos · Group Policy · Service Accounts · ACLs · Hybrid Identity</p></section><section><h4>Observation</h4><p>Multiple identity relationships individually appeared low risk but became significant when chained together. Several paths shared the same underlying root causes:</p><ul><li>Excessive delegated permissions</li><li>Long-lived service-account privileges</li><li>Nested group relationships</li><li>Weak ownership of privileged objects</li><li>Certificate-service configuration exposure</li></ul></section><section><h4>Hypothesis</h4><p>An attacker beginning with ordinary domain-user access could potentially move through existing trust relationships without requiring exploitation of a software vulnerability.</p></section><section><h4>Validation</h4><p>Where authorised, representative paths were safely validated to establish practical escalation routes. Candidate paths were manually reviewed and prioritised according to:</p><ul><li>Exploitability</li><li>Privilege gained</li><li>Number of prerequisite conditions</li><li>Blast radius</li><li>Accessibility from a realistic initial foothold</li></ul></section><section><h4>Evidence</h4><p>Evidence collected included:</p><ul><li>Identity relationship graphs</li><li>Object ACLs</li><li>Group membership relationships</li><li>Certificate configuration</li><li>Service-account privilege relationships</li><li>Affected asset inventory</li><li>Reproducible attack-path documentation</li></ul></section><section><h4>Result</h4><p>500+ high-risk identity paths triaged and prioritised. Findings were consolidated around the underlying control failures responsible for generating the paths, rather than reporting each path as a separate issue.</p></section><section><h4>Detection opportunities</h4><p>The assessment identified opportunities for defenders to monitor:</p><ul><li>Unusual privileged-group modifications</li><li>Certificate enrolment activity</li><li>Abnormal authentication patterns</li><li>Service-account use outside expected systems</li><li>Enumeration of privileged directory objects</li></ul></section></div>
 <div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>Active Directory</span><span>ADCS</span><span>Kerberos</span><span>BloodHound</span><span>ACL Analysis</span><span>Attack-Path Modelling</span><span>Identity Security</span></div></div>
         </details>
+        <p><a class="v2-link" href="./identity-assessment.html">Read standalone case study ↗</a></p>
       </article>
 
       <article class="operation-case" id="operation-02" data-reveal>
@@ -357,6 +364,7 @@
           <span>BOLA/IDOR</span><span>Business Logic</span><span>Burp Suite</span><span>Manual Validation</span>
         </div></div>
         </details>
+        <p><a class="v2-link" href="./application-assessment.html">Read standalone case study ↗</a></p>
       </article>
       <article class="operation-case" id="operation-03" data-reveal>
         <div class="record-topline"><span>OPERATION 03 // AI SECURITY R&amp;D</span><span class="live-label"><i></i> CONTROLLED LAB / R&amp;D</span></div>
@@ -376,6 +384,7 @@
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>LLM Agent · MCP / Tool Interfaces · RAG · Memory · Prompt Boundaries · Human Approval · External Content</p></section><section><h4>Observation</h4><p>The higher-impact scenario was whether attacker-controlled content could influence a model with tools, credentials, stored context, access to external data and permission to perform actions.</p></section><section><h4>Hypothesis</h4><p>If trusted and untrusted instructions were insufficiently separated, attacker-controlled content could influence tool use or cause the agent to operate beyond the user&#x27;s original intent.</p></section><section><h4>Validation</h4><p>Tests were executed in a controlled laboratory environment using non-production accounts and synthetic data. The evaluation harness tested:</p><ul><li>Direct prompt injection</li><li>Indirect prompt injection</li><li>Retrieval poisoning</li><li>Malicious tool output</li><li>Memory contamination</li><li>Tool misuse</li><li>Excessive agent authority</li><li>Sensitive-data exposure</li><li>Approval bypass</li><li>Cross-step instruction persistence</li></ul></section><section><h4>Evidence</h4><p>For every successful or partially successful test, the harness recorded the following to create an auditable chain of the security-sensitive decision:</p><ul><li>Attacker-controlled input</li><li>Retrieved context</li><li>Model decision</li><li>Requested tool call</li><li>Approval state</li><li>Tool result</li><li>Resulting security impact</li></ul></section><section><h4>Defensive controls evaluated</h4><p>Controls included:</p><ul><li>Least-privilege tool permissions</li><li>Allow-listed operations</li><li>Structured tool interfaces</li><li>Separation of trusted and untrusted content</li><li>Human approval for sensitive actions</li><li>Short-lived credentials</li><li>Tool-output validation</li><li>Logging and replay</li><li>Memory isolation</li></ul></section><section><h4>Defender outcome</h4><p>The exercise shifted the security model from preventing every malicious prompt to limiting the authority available when manipulation succeeds.</p><blockquote>If manipulation succeeds, what is the maximum authority the agent can exercise?</blockquote></section><section><h4>Research value</h4><p>Offensive-security testing beyond traditional infrastructure and applications, applying the same core methodology: model the trust boundary → form a hypothesis → validate the attack → preserve evidence → reduce attacker capability.</p></section></div>
 <div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>AI Security</span><span>Prompt Injection</span><span>MCP</span><span>RAG</span><span>Agent Security</span><span>Tool Abuse</span><span>Least Privilege</span><span>Human-in-the-Loop</span></div></div>
         </details>
+        <p><a class="v2-link" href="./ai-assessment.html">Read standalone case study ↗</a></p>
       </article>
 
     </section>
@@ -404,6 +413,7 @@
             </tbody>
           </table>
         </div>
+<div class="v2-capability-cards" aria-label="Capabilities demonstrated in selected assessments"><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Identity security</h3><p>Model identity relationships, review ACLs and ADCS configuration, validate representative paths and prioritise root causes.</p><a class="v2-link" href="#operation-01">Operation 01 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Web &amp; API security</h3><p>Test authentication, horizontal and vertical authorisation, BOLA/IDOR and business workflows; manually validate attack chains.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Assessment delivery</h3><p>Preserve reproducible evidence, explain business impact, recommend remediation and document retest status.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">RESEARCHING</p><h3>Agentic AI security</h3><p>Evaluate prompt injection, retrieval and memory contamination, tool misuse and approval boundaries using synthetic data.</p><a class="v2-link" href="#operation-03">Operation 03 · Lab ↗</a></article></div>
       </div>
 
       <div class="surface-console" data-reveal>
@@ -512,6 +522,7 @@
       </div>
     </section>
 
+    <section class="section-shell v2-home-section" id="ai-research"><p class="v2-kicker">AI SECURITY / RESEARCH</p><h2>Test the boundary, not just the model.</h2><p>Controlled agent evaluation, tool authority, data boundaries and defensive research. Planned comparative evaluations are separated from existing evidence.</p><a class="button button-primary" href="./ai-security.html">Explore AI research ↗</a></section>
     <section class="section-shell field-section" id="field-notes">
       <div class="section-heading" data-reveal>
         <span class="section-number">03</span>
@@ -614,20 +625,17 @@
           <div class="blackmagic-copy" data-reveal>
             <span class="project-type">LOCAL-FIRST / HUMAN-CONTROLLED / OFFENSIVE SECURITY R&amp;D</span>
             <p class="blackmagic-lead">
-              BlackMagic is the operating layer I am building to turn fragmented security tools,
-              specialist knowledge and live evidence into one operator-led workflow.
+              BlackMagic is a local-first, operator-led security assessment harness that connects specialist AI analysis to structured evidence, validation, reporting and retest workflows.
             </p>
             <p>
-              It does not replace judgment. It helps an operator move from reconnaissance to
-              validated findings without losing context, provenance or control. The public lab example below shows how saved test results, checkpoints and
-              evidence review support that workflow.
+              The human operator remains the sole execution authority; consultant agents provide recommendations without running assessment tools. This pre-release research project is lab-validated in parts, not an autonomous scanner or a certified product.
             </p>
 
             <div class="classification-table">
-              <div><span>STATUS</span><strong>ACTIVE RESEARCH</strong></div>
+              <div><span>STATUS</span><strong>PRE-RELEASE R&amp;D</strong></div>
               <div><span>EXECUTION</span><strong>LOCAL-FIRST</strong></div>
-              <div><span>AUTHORITY</span><strong>HUMAN CHECKPOINTS</strong></div>
-              <div><span>DISCLOSURE</span><strong>SANITISED LAB EXAMPLE</strong></div>
+              <div><span>AUTHORITY</span><strong>OPERATOR-ONLY EXECUTION</strong></div>
+              <div><span>DISCLOSURE</span><strong>PUBLIC SIMULATION + LAB RECORD</strong></div>
               <div><span>REPOSITORY</span><strong>[ PRIVATE ]</strong></div>
             </div>
           </div>
@@ -696,7 +704,16 @@
           <span><small>03</small>EVIDENCE CORRELATION</span>
           <span><small>04</small>REPOSITORY [ PRIVATE ]</span>
         </div>
-        <article class="blackmagic-demo" data-reveal>
+        <div class="bm-evidence-showcase">
+  <p class="bm-kicker">ENGINEERING SNAPSHOT / DECEMBER 2026</p>
+  <h3>Built around evidence, not autonomy.</h3>
+  <div class="bm-metrics"><div><strong>59</strong><span>Executable MCP backends</span></div><div><strong>865</strong><span>Registered tool contracts</span></div><div><strong>30</strong><span>Consultant definitions · 28 routed</span></div><div><strong>8</strong><span>Verification contracts</span></div></div>
+  <p class="bm-fineprint">Registry snapshot: 16 November 2026. Consultant and verification-contract counts: 7 December 2026. Internal engineering review; registered does not mean individually tested or validated. Two consultant definitions are not in the dispatch roster.</p>
+  <div class="bm-pillars"><article><span>01</span><h4>Operator authority</h4><p>Specialists advise; the human operator retains execution authority. Approval checkpoints support judgement but do not replace scope authorisation.</p></article><article><span>02</span><h4>Evidence provenance</h4><p>Append-only, hash-referenced records connect observations and findings to supporting artifacts. Adoption across historical records is partial.</p></article><article><span>03</span><h4>Validation and QA</h4><p>Verification contracts distinguish proof from hypotheses using positive and negative controls. Final reporting requires a matching quality manifest; adoption is uneven.</p></article><article><span>04</span><h4>Durable engagement state</h4><p>Transactional storage, checkpoints and last-known-good recovery support continuity. Local state tests passed; independent disaster-recovery assurance is not established.</p></article><article><span>05</span><h4>Unified orchestration</h4><p>A single MCP dispatcher connects specialist recommendations, assessment tools and evidence workflows. Registered tools are not equivalent to individually validated tools.</p></article></div>
+  <div class="bm-limitations"><h4>Engineering maturity</h4><p>Pre-release; a dashboard regression remains and evidence-ledger/verification-contract adoption is uneven. No independent audit or certification, measured speed gain, false-positive reduction, or production-readiness claim. Replay results are not correctness measurements.</p></div>
+  <article class="bm-launch"><div><p class="bm-kicker">INTERACTIVE / SYNTHETIC WALKTHROUGH</p><h3>Experience the operator workflow.</h3><p>Explore nine stages, six synthetic observations, two candidate findings and six evidence records. Compare conflicting evidence, review a simulated human decision and inspect a QA-gated report preview.</p><p class="bm-fineprint">Simulation only. No live targets or assessment traffic; no tool execution. Stages are explorable and do not enforce real approval policy.</p></div><a class="button button-primary" href="./blackmagic-operator-demo.html"><span>Launch operator demo</span><span aria-hidden="true">↗</span></a></article>
+</div>
+<article class="blackmagic-demo" data-reveal>
           <div>
             <span class="project-type">PUBLIC EXAMPLE // DVWA CONTROL VALIDATION</span>
             <h3>When the evidence changes the finding.</h3>
@@ -838,30 +855,45 @@
       <div class="credentials" id="credentials" data-reveal>
         <div class="credentials-heading">
           <span>CREDENTIALS + TRAINING / SELECTED</span>
-          <p>Earned credentials and training are listed separately from current study paths.</p>
+          <p>Professional credentials, completed training and current study paths are listed separately. Certificate on file means a supplied certificate was reviewed. Issuer verification links are transcribed from certificates and have not been independently checked. Other entries are self-reported.</p>
         </div>
         <div class="credential-groups">
-          <section class="credential-group" aria-labelledby="credentials-earned">
+                    <section class="credential-group" aria-labelledby="credentials-earned">
             <h3 id="credentials-earned">Earned credentials</h3>
             <div class="credential-list">
-              <div><span>AD-RTS</span><strong>ACTIVE DIRECTORY RED TEAM SPECIALIST</strong><small>CYBERWARFARE LABS // EARNED</small></div>
-              <div><span>CAPT</span><strong>CERTIFIED ASSOCIATE PENETRATION TESTER</strong><small>HACKVISER // EARNED</small></div>
-              <div><span>M-GC</span><strong>CREATIVE RED TEAMING + WINDOWS ENTERPRISE IR</strong><small>MANDIANT / GOOGLE CLOUD // EARNED</small></div>
+              <div class="credential-documented"><span><img class="credential-art" src="./assets/credentials/ad-rts.webp" width="72" height="72" alt="" loading="lazy" decoding="async">AD-RTS</span><strong>CERTIFIED AD RED TEAM SPECIALIST</strong><small>CYBERWARFARE LABS // 27 JANUARY 2026<br><span class="credential-source">CERTIFICATE ON FILE</span></small></div>
+              <div class="credential-documented"><span><img class="credential-art" src="./assets/credentials/mcrta.webp" width="72" height="72" alt="" loading="lazy" decoding="async">MCRTA</span><strong>CERTIFIED MULTI-CLOUD RED TEAM ANALYST</strong><small>CYBERWARFARE LABS // 18 NOVEMBER 2026<br><span class="credential-source">CERTIFICATE ON FILE</span></small></div>
+              <div class="credential-documented"><span>CAPT</span><strong>CERTIFIED ASSOCIATE PENETRATION TESTER</strong><small>HACKVISER // 10 SEPTEMBER 2025<br><span class="credential-source">CERTIFICATE ON FILE</span><br><a class="v2-link credential-verify" href="https://hackviser.com/verify?id=HV-CAPT-JAPX07HR" target="_blank" rel="noopener noreferrer">Issuer verification ↗</a></small></div>
+              <div class="credential-documented"><span><img class="credential-art" src="./assets/credentials/lrpa.webp" width="72" height="72" alt="" loading="lazy" decoding="async">LRPA</span><strong>LOGRHYTHM PLATFORM ADMINISTRATOR</strong><small>LOGRHYTHM // 2025<br><span class="credential-source">CERTIFICATE ON FILE</span><br>Certificate date printed as 07/08/2025; day/month order not specified.</small></div>
+              <div class="credential-documented"><span>ITIL</span><strong>ITIL FOUNDATION CERTIFICATE IN IT SERVICE MANAGEMENT</strong><small>PEOPLECERT // 23 FEBRUARY 2025<br><span class="credential-source">CERTIFICATE ON FILE</span><br>Renew by 23 February 2028</small></div>
+              <div><span>CC</span><strong>CERTIFIED IN CYBERSECURITY</strong><small>ISC2 // AUGUST 2024</small></div>
+              <div class="credential-documented"><span>ZTCA</span><strong>ZSCALER ZERO TRUST ASSOCIATE</strong><small>ZSCALER ACADEMY // 24 JANUARY 2024<br><span class="credential-source">CERTIFICATE ON FILE</span><br>Certificate valid through 24 January 2027 · 6 CPE credits<br><a class="v2-link credential-verify" href="https://verify.skilljar.com/c/zdiq4iasejpd" target="_blank" rel="noopener noreferrer">Issuer verification ↗</a></small></div>
+            </div>
+          </section>
+          <section class="credential-group" aria-labelledby="credentials-training">
+            <h3 id="credentials-training">Completed training &amp; course credentials</h3>
+            <div class="credential-list">
+              <div class="credential-documented"><span>IR</span><strong>WINDOWS ENTERPRISE INCIDENT RESPONSE</strong><small>MANDIANT ACADEMY / GOOGLE CLOUD SECURITY // 24–27 NOVEMBER 2025<br><span class="credential-source">CERTIFICATE ON FILE</span><br>24 hours · certificate of completion</small></div>
+              <div><span>AI</span><strong>AI SECURITY &amp; GOVERNANCE</strong><small>SECURITI AI // OCTOBER 2025</small></div>
+              <div class="credential-documented"><span>RT</span><strong>CREATIVE RED TEAMING</strong><small>MANDIANT ACADEMY / GOOGLE CLOUD SECURITY // 22–26 SEPTEMBER 2025<br><span class="credential-source">CERTIFICATE ON FILE</span><br>32 hours · certificate of completion</small></div>
+              <div><span>WI-FI</span><strong>HACKING WEP/WPA/WPA2 WI-FI NETWORKS USING KALI LINUX 2.0</strong><small>EC-COUNCIL // JUNE 2022</small></div>
             </div>
           </section>
           <section class="credential-group" aria-labelledby="credentials-pursuing">
             <h3 id="credentials-pursuing">Currently pursuing</h3>
             <div class="credential-list">
               <div><span>COAE</span><strong>OFFENSIVE AI EXPERT</strong><small>HACK THE BOX // IN PROGRESS</small></div>
-              <div><span>CRTP</span><strong>CERTIFIED RED TEAM PROFESSIONAL PATH</strong><small>ALTERED SECURITY // EXAM PATH</small></div>
+              <div><span>CRTP</span><strong>CERTIFIED RED TEAM PROFESSIONAL PATH</strong><small>ALTERED SECURITY // AWARD STATUS TO CONFIRM</small></div>
             </div>
           </section>
         </div>
       </div>
 
+      <section class="v2-home-achievements" aria-labelledby="competitive-results"><h3 id="competitive-results">Competitive security achievements</h3><div class="v2-achievements"><article class="v2-achievement"><strong>3rd</strong><h3>Kaspersky{CTF}</h3><p>Middle East/Africa regional standings · 2026</p></article><article class="v2-achievement"><strong>2nd</strong><h3>SpectorOps CTF</h3><p>Team placement · October 2026</p></article><article class="v2-achievement v2-achievement-htb"><div class="v2-htb-top"><strong>#945</strong><a class="v2-htb-badge" href="https://labs.hackthebox.com/achievement/season/1641097/15" target="_blank" rel="noopener noreferrer" aria-label="View Hack The Box Season 11 achievement"><img src="./assets/credentials/htb-season11-halo.webp" width="96" height="95" alt="Hack The Box Halo-Tier achievement badge" loading="lazy" decoding="async"></a></div><h3>Hack The Box Season 11</h3><p>Global rank · Halo-Tier finish</p><a class="v2-link" href="https://labs.hackthebox.com/achievement/season/1641097/15" target="_blank" rel="noopener noreferrer">View achievement ↗</a></article></div><p class="v2-proof-note">Reported competition results. Hack The Box achievement link supplied by the portfolio owner; other competition result links are not published.</p></section>
+      <p><a class="v2-link" href="https://www.linkedin.com/in/bhavesh-patel760/details/certifications/" target="_blank" rel="noopener noreferrer">View licences and certifications on LinkedIn ↗</a></p>
       <div class="education-strip" data-reveal>
-        <div><span>MSC</span><strong>CYBER SECURITY</strong><small>UNIVERSITY OF LIVERPOOL</small></div>
-        <div><span>BSC (HONS)</span><strong>COMPUTING</strong><small>UNIVERSITY OF GREENWICH</small></div>
+        <div><span>MSC · ENROLLED</span><strong>CYBER SECURITY</strong><small>UNIVERSITY OF LIVERPOOL</small></div>
+        <div><span>BSC (HONS) · COMPLETED</span><strong>COMPUTING</strong><small>UNIVERSITY OF GREENWICH</small></div>
       </div>
       </div>
     </section>
@@ -923,6 +955,7 @@
       </div>
     </section>
 
+    <section class="section-shell v2-home-section" id="consulting"><p class="v2-kicker">CONSULTING / ENQUIRIES</p><h2>Have a difficult security question?</h2><p>Discuss authorised security assessments, AI security evaluations or infrastructure reviews. Engagements are subject to availability, scope and applicable obligations.</p><a class="button button-primary" href="./services.html">Explore consulting services ↗</a></section>
     <section class="contact-section" id="contact">
       <div class="section-shell contact-shell" data-reveal>
         <span class="contact-kicker">08 / CONTACT // SECURE CHANNELS</span>

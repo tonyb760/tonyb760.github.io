@@ -1,40 +1,36 @@
-# 0xTonyb // Red Team Portfolio
+# 0xTonyb // Portfolio V2
 
-The personal portfolio of **Bhavesh Manhar (0xTonyb)**, a Red Team Operator focused on offensive security, adversary simulation, identity attack paths, and AI security.
+Static GitHub Pages portfolio for Bhavesh Manhar. Original operator aesthetic, interactive console and anonymised case studies retained.
 
-The site presents:
-
-- Red team operations and areas of focus
-- Offensive security capabilities
-- An evidence-driven testing methodology
-- A public overview of BlackMagic security R&D
-- Field notes and security research
-- Contact and professional profile links
-
-Visit the portfolio at [tonyb760.github.io](https://tonyb760.github.io/).
-
-## Terminal Easter egg
-
-Open the hidden operator console by pressing:
-
-```text
-Ctrl + `
+## Run locally
+```sh
+python -m http.server 8000
 ```
+Open http://localhost:8000/. No build step or external runtime dependency.
 
-You can also type `blackmagic` anywhere while the page is focused.
+## Content
+- Homepage and standalone operations
+- Flagship BlackMagic R&D and its sanitised lab record; WebVerse Pro in research
+- AI research: existing evidence and explicitly planned evaluations
+- Experience, credentials, printable profile and text download
+- Research and conditional consulting enquiries
 
-### Commands
-
-```text
-help          Show available commands
-whoami        Display the operator profile
-operations    Show the current offensive focus
-skills        Display the capability map
-methodology   Show the decision loop
-blackmagic    Display the public R&D overview
-fieldnotes    List public research
-github        Open the GitHub profile
-contact       Show contact channels
-clear         Clear the console
-exit          Close the console
+## Quality checks
+```sh
+python scripts/check_site.py
+node --check script.js
 ```
+The check validates local link targets, fragments, duplicate IDs, basic metadata and simple secret patterns. It is not a comprehensive security scanner or accessibility audit.
+
+## Publishing boundary
+No private implementation, employer details beyond existing public material, or unverified competition rankings. Confirm education, credentials, chronology, additional metrics and employer disclosure before publication. Other personal projects are omitted until substantial public evidence is available. Model evaluations marked planned have no published results.
+
+## Operator console
+Ctrl + backtick, or type blackmagic on the homepage. Commands: help, whoami, operations, skills, methodology, blackmagic, fieldnotes, github, contact, clear, exit.
+
+BlackMagic public operator demo: `blackmagic-operator-demo.html` is a static synthetic walkthrough with no assessment network access. The public overview uses dated internal review counts and limitations. Raw assessment records and owner-approval-only case summaries are not included.
+
+## Release acceptance
+The Release acceptance workflow checks four viewport sizes, every HTML page, all nine BlackMagic stages, interactive controls, browser errors, image decoding, unintended network requests and WCAG A/AA axe rules. Lighthouse runs on the homepage and demo in desktop/mobile modes and is advisory. Artifacts contain full diagnostics; a passing automated audit is not a manual accessibility certification. GitHub Pages does not allow arbitrary HTTP response headers from this static repository; CSP and referrer policy are delivered via HTML meta tags, not an HTTP security-header guarantee. Verify public credential links and GitHub Pages deployment after merge. No private source or assessment artifacts are included in the demo. Rollback branch: backup/portfolio-v1-2026-12-07. Do not merge while release gates fail.
+
+Release accessibility coverage includes both BlackMagic themes. PDF CV deferred by owner; the existing printable profile and text download remain available.

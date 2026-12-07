@@ -1,0 +1,58 @@
+BHAVESH MANHAR | 0xTonyb
+Offensive security, enterprise identity and AI security research
+Nairobi, Kenya
+tonyb760@gmail.com | https://www.linkedin.com/in/bhavesh-patel760/
+Portfolio: https://tonyb760.github.io/
+
+SUMMARY
+12+ years across technology, infrastructure, leadership and security. Focus on enterprise adversary simulation, identity attack paths, application security, evidence validation and controlled AI security research.
+
+SELECTED OUTCOMES
+- 500+ high-risk identity paths triaged and prioritised by root cause and impact.
+- Regional red team operations across three country environments.
+- 1,800+ endpoints within an enterprise NAC security evaluation scope.
+
+CAREER PROGRESSION
+2025-present: Red team operations
+2023-present: Financial-services infrastructure and security
+2015-2023: IT leadership
+2010-2015: Technical operations
+
+EDUCATION
+BSc (Hons) Computing, University of Greenwich
+MSc Cyber Security, University of Liverpool (enrolled)
+
+EARNED CREDENTIALS
+- Certified AD Red Team Specialist (AD-RTS) — CyberWarFare Labs, 27 January 2026. Certificate on file.
+- Certified Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs, 18 November 2026. Certificate on file.
+- Certified Associate Penetration Tester (CAPT) — Hackviser, 10 September 2025. Certificate on file. Issuer verification: https://hackviser.com/verify?id=HV-CAPT-JAPX07HR
+- LogRhythm Platform Administrator (LRPA) — LogRhythm, 2025. Certificate on file. Certificate date printed as 07/08/2025; day/month order not specified..
+- ITIL Foundation Certificate in IT Service Management (ITIL) — PeopleCert, 23 February 2025. Certificate on file. Renew by 23 February 2028.
+- Certified in Cybersecurity (CC) — ISC2, August 2024
+- Zscaler Zero Trust Associate (ZTCA) — Zscaler Academy, 24 January 2024. Certificate on file. Certificate valid through 24 January 2027 · 6 CPE credits. Issuer verification: https://verify.skilljar.com/c/zdiq4iasejpd
+
+COMPLETED TRAINING AND COURSE CREDENTIALS
+- Windows Enterprise Incident Response — Mandiant Academy / Google Cloud Security, 24–27 November 2025. Certificate on file. 24 hours · certificate of completion.
+- AI Security & Governance (AI) — Securiti AI, October 2025
+- Creative Red Teaming — Mandiant Academy / Google Cloud Security, 22–26 September 2025. Certificate on file. 32 hours · certificate of completion.
+- Hacking WEP/WPA/WPA2 Wi-Fi Networks Using Kali Linux 2.0 (WI-FI) — EC-Council, June 2022
+
+CURRENT STUDY PATHS
+- COAE — Hack The Box, in progress.
+- CRTP — Altered Security, award status to confirm.
+Certificate on file indicates a supplied certificate was reviewed. Issuer links were transcribed from supplied documents and have not been independently checked.
+
+COMPETITIVE SECURITY ACHIEVEMENTS
+- Kaspersky{CTF} — 3rd place, Middle East/Africa regional standings (2026).
+- SpectorOps CTF — 2nd place (team), October 2026.
+- Hack The Box Season 11 — global rank #945, Halo-Tier finish.
+  Achievement: https://labs.hackthebox.com/achievement/season/1641097/15
+Reported results; Hack The Box achievement link supplied by the portfolio owner.
+
+PUBLIC WORK
+https://tonyb760.github.io/identity-assessment.html
+https://tonyb760.github.io/application-assessment.html
+https://tonyb760.github.io/ai-assessment.html
+https://tonyb760.github.io/blackmagic-lab.html
+
+Public professional profile; not a complete employment-history CV.
