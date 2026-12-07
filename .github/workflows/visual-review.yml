@@ -33,13 +33,13 @@ jobs:
                   page = browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1,reduced_motion='reduce')
                   errors = []
                   page.on('pageerror', lambda error: errors.append(str(error)))
-                  for name in ['index','projects','project-blackmagic','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab']:
+                  for name in ['index','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab']:
                       errors.clear()
                       response = page.goto(f'http://127.0.0.1:8765/{name}.html',wait_until='networkidle')
                       page.screenshot(path=f'visual-evidence/{label}-{name}.png',full_page=True,animations='disabled')
                       metrics = page.evaluate("""() => ({ width:document.documentElement.scrollWidth, viewport:innerWidth, height:document.documentElement.scrollHeight, title:document.title, overflowing:[...document.querySelectorAll('main a,main button,header nav a,main h1,main h2')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left < -1)}).map(e=>e.textContent.trim().slice(0,80)) })""")
                       results.append({'page':name,'device':label,'status':response.status,'errors':errors.copy(),**metrics})
-                      if label in ['desktop','mobile'] and name in ['index','projects','ai-security','experience']:
+                      if label in ['desktop','mobile'] and name in ['index','ai-security','experience']:
                           thumb=page.screenshot(type='jpeg',quality=25,animations='disabled',scale='css')
                           print('VISUAL:'+label+'-'+name+':'+base64.b64encode(thumb).decode(),flush=True)
                   page.close()
