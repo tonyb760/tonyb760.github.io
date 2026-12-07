@@ -50,6 +50,8 @@ def run_axe(page, label):
       return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))};
     }""")
     results["accessibility"].append({"page":label,**report})
+    for v in report["violations"]:
+        print("A11Y_FINDING:"+json.dumps({"page":label,**v}),flush=True)
     gate(not any(v["impact"] in ("critical","serious") for v in report["violations"]),label+": serious/critical accessibility violation")
 def pick(page,i):
     if page.locator("#stageSelect").is_visible():
@@ -66,7 +68,10 @@ def demo_tests(page, device):
             results["demo_stages"].append({"device":device,"stage":i+1,**m})
             check_layout(m,device+" demo stage "+str(i+1))
             if device in ("mobile","desktop"):
-                run_axe(page,device+" demo stage "+str(i+1))
+                run_axe(page,device+" light demo stage "+str(i+1))
+                page.locator("#themeToggle").click()
+                run_axe(page,device+" dark demo stage "+str(i+1))
+                page.locator("#themeToggle").click()
         pick(page,1)
         page.locator('[data-action="deny"]').click()
         assert "denied" in page.locator(".approval-card").inner_text().lower()
@@ -132,7 +137,7 @@ def homepage_tests(page,device):
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for device,width,height in [("narrow",320,740),("mobile",390,844),("tablet",768,1024),("desktop",1440,900)]:
-        context=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+        context=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce",color_scheme="light")
         page=context.new_page()
         errors=[]; network=[]; csp=[]
         page.on("pageerror",lambda e:errors.append(str(e)))

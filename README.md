@@ -32,3 +32,5 @@ BlackMagic public operator demo: `blackmagic-operator-demo.html` is a static syn
 
 ## Release acceptance
 The Release acceptance workflow checks four viewport sizes, every HTML page, all nine BlackMagic stages, interactive controls, browser errors, image decoding, unintended network requests and WCAG A/AA axe rules. Lighthouse runs on the homepage and demo in desktop/mobile modes and is advisory. Artifacts contain full diagnostics; a passing automated audit is not a manual accessibility certification. GitHub Pages does not allow arbitrary HTTP response headers from this static repository; CSP and referrer policy are delivered via HTML meta tags, not an HTTP security-header guarantee. Verify public credential links and GitHub Pages deployment after merge. No private source or assessment artifacts are included in the demo. Rollback branch: backup/portfolio-v1-2026-12-07. Do not merge while release gates fail.
+
+Release accessibility coverage includes both BlackMagic themes. PDF CV deferred by owner; the existing printable profile and text download remain available.
