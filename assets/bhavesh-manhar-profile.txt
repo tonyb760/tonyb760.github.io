@@ -24,6 +24,7 @@ MSc Cyber Security, University of Liverpool (enrolled)
 
 EARNED CREDENTIALS
 - Active Directory Red Team Specialist (AD-RTS) — CyberWarFare Labs, January 2026
+- Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs.
 - Certified Associate Penetration Tester (CAPT) — Hackviser, September 2025
 - LogRhythm Platform Administrator (LRPA) — Exabeam, July 2025
 - ITIL 4 Foundation (ITIL 4) — PeopleCert, February 2025
