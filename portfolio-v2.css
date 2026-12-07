@@ -114,3 +114,7 @@
 .bm-launch .button { flex-shrink:0; }
 @media(max-width:860px){.bm-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.bm-launch{align-items:flex-start;flex-direction:column;}.bm-launch .button{min-width:0;max-width:100%;}}
 @media(max-width:580px){.bm-pillars{grid-template-columns:1fr;}.bm-metrics>div{padding:12px;}.bm-launch{padding:18px;}}
+
+/* Explicit visual emphasis for BlackMagic's creator attribution. */
+.blackmagic-lead { font-weight: 500; }
+.blackmagic-lead strong { font-weight: 800; color: #87251e; }
