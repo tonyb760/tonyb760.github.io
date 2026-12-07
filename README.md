@@ -27,3 +27,5 @@ No private implementation, employer details beyond existing public material, or 
 
 ## Operator console
 Ctrl + backtick, or type blackmagic on the homepage. Commands: help, whoami, operations, skills, methodology, blackmagic, fieldnotes, github, contact, clear, exit.
+
+BlackMagic public operator demo: `blackmagic-operator-demo.html` is a static synthetic walkthrough with no assessment network access. The public overview uses dated internal review counts and limitations. Raw assessment records and owner-approval-only case summaries are not included.

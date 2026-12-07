@@ -623,20 +623,17 @@
           <div class="blackmagic-copy" data-reveal>
             <span class="project-type">LOCAL-FIRST / HUMAN-CONTROLLED / OFFENSIVE SECURITY R&amp;D</span>
             <p class="blackmagic-lead">
-              BlackMagic is the operating layer I am building to turn fragmented security tools,
-              specialist knowledge and live evidence into one operator-led workflow.
+              BlackMagic is a local-first, operator-led security assessment harness that connects specialist AI analysis to structured evidence, validation, reporting and retest workflows.
             </p>
             <p>
-              It does not replace judgment. It helps an operator move from reconnaissance to
-              validated findings without losing context, provenance or control. The public lab example below shows how saved test results, checkpoints and
-              evidence review support that workflow.
+              The human operator remains the sole execution authority; consultant agents provide recommendations without running assessment tools. This pre-release research project is lab-validated in parts, not an autonomous scanner or a certified product.
             </p>
 
             <div class="classification-table">
-              <div><span>STATUS</span><strong>ACTIVE RESEARCH</strong></div>
+              <div><span>STATUS</span><strong>PRE-RELEASE R&amp;D</strong></div>
               <div><span>EXECUTION</span><strong>LOCAL-FIRST</strong></div>
-              <div><span>AUTHORITY</span><strong>HUMAN CHECKPOINTS</strong></div>
-              <div><span>DISCLOSURE</span><strong>SANITISED LAB EXAMPLE</strong></div>
+              <div><span>AUTHORITY</span><strong>OPERATOR-ONLY EXECUTION</strong></div>
+              <div><span>DISCLOSURE</span><strong>PUBLIC SIMULATION + LAB RECORD</strong></div>
               <div><span>REPOSITORY</span><strong>[ PRIVATE ]</strong></div>
             </div>
           </div>
@@ -705,7 +702,16 @@
           <span><small>03</small>EVIDENCE CORRELATION</span>
           <span><small>04</small>REPOSITORY [ PRIVATE ]</span>
         </div>
-        <article class="blackmagic-demo" data-reveal>
+        <div class="bm-evidence-showcase">
+  <p class="bm-kicker">ENGINEERING SNAPSHOT / DECEMBER 2026</p>
+  <h3>Built around evidence, not autonomy.</h3>
+  <div class="bm-metrics"><div><strong>59</strong><span>Executable MCP backends</span></div><div><strong>865</strong><span>Registered tool contracts</span></div><div><strong>30</strong><span>Consultant definitions · 28 routed</span></div><div><strong>8</strong><span>Verification contracts</span></div></div>
+  <p class="bm-fineprint">Registry snapshot: 16 November 2026. Consultant and verification-contract counts: 7 December 2026. Internal engineering review; registered does not mean individually tested or validated. Two consultant definitions are not in the dispatch roster.</p>
+  <div class="bm-pillars"><article><span>01</span><h4>Operator authority</h4><p>Specialists advise; the human operator retains execution authority. Approval checkpoints support judgement but do not replace scope authorisation.</p></article><article><span>02</span><h4>Evidence provenance</h4><p>Append-only, hash-referenced records connect observations and findings to supporting artifacts. Adoption across historical records is partial.</p></article><article><span>03</span><h4>Validation and QA</h4><p>Verification contracts distinguish proof from hypotheses using positive and negative controls. Final reporting requires a matching quality manifest; adoption is uneven.</p></article><article><span>04</span><h4>Durable engagement state</h4><p>Transactional storage, checkpoints and last-known-good recovery support continuity. Local state tests passed; independent disaster-recovery assurance is not established.</p></article><article><span>05</span><h4>Unified orchestration</h4><p>A single MCP dispatcher connects specialist recommendations, assessment tools and evidence workflows. Registered tools are not equivalent to individually validated tools.</p></article></div>
+  <div class="bm-limitations"><h4>Engineering maturity</h4><p>Pre-release; a dashboard regression remains and evidence-ledger/verification-contract adoption is uneven. No independent audit or certification, measured speed gain, false-positive reduction, or production-readiness claim. Replay results are not correctness measurements.</p></div>
+  <article class="bm-launch"><div><p class="bm-kicker">INTERACTIVE / SYNTHETIC WALKTHROUGH</p><h3>Experience the operator workflow.</h3><p>Explore nine stages, six synthetic observations, two candidate findings and six evidence records. Compare conflicting evidence, review a simulated human decision and inspect a QA-gated report preview.</p><p class="bm-fineprint">Simulation only. No live targets or assessment traffic; no tool execution. Stages are explorable and do not enforce real approval policy.</p></div><a class="button button-primary" href="./blackmagic-operator-demo.html"><span>Launch operator demo</span><span aria-hidden="true">↗</span></a></article>
+</div>
+<article class="blackmagic-demo" data-reveal>
           <div>
             <span class="project-type">PUBLIC EXAMPLE // DVWA CONTROL VALIDATION</span>
             <h3>When the evidence changes the finding.</h3>

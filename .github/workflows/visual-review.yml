@@ -33,7 +33,7 @@ jobs:
                   page = browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1,reduced_motion='reduce')
                   errors = []
                   page.on('pageerror', lambda error: errors.append(str(error)))
-                  for name in ['index','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab','research']:
+                  for name in ['index','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab','research','blackmagic-operator-demo']:
                       errors.clear()
                       response = page.goto(f'http://127.0.0.1:8765/{name}.html',wait_until='networkidle')
                       page.screenshot(path=f'visual-evidence/{label}-{name}.png',full_page=True,animations='disabled')
