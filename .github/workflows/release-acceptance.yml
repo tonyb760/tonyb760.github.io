@@ -1,0 +1,57 @@
+name: Release acceptance
+on:
+  push:
+    branches: [feature/portfolio-v2, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated QA dependencies
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/portfolio-audit" --no-save --package-lock=false axe-core@4.10.3 lighthouse@12.6.0
+      - name: Browser functionality, accessibility and local resource audit
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-release-http.log 2>&1 &
+          export AXE_JS="$RUNNER_TEMP/portfolio-audit/node_modules/axe-core/axe.min.js"
+          python scripts/release_audit.py
+      - name: Lighthouse desktop and mobile (advisory)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p release-evidence
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-lighthouse-http.log 2>&1 &
+          LH="$RUNNER_TEMP/portfolio-audit/node_modules/.bin/lighthouse"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          for page in index blackmagic-operator-demo; do
+            for device in mobile desktop; do
+              opts=()
+              if [ "$device" = desktop ]; then opts+=(--preset=desktop); fi
+              "$LH" "http://127.0.0.1:8765/$page.html" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet --output=json --output-path="release-evidence/lighthouse-$device-$page.json" "${opts[@]}" || echo "Lighthouse unavailable for $device/$page"
+            done
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("release-evidence").glob("lighthouse-*.json"):
+              r=json.loads(p.read_text())
+              print("LIGHTHOUSE:"+json.dumps({"file":p.name,"scores":{k:v.get("score") for k,v in r.get("categories",{}).items()},"runtimeError":r.get("runtimeError")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-acceptance-evidence
+          path: release-evidence/
+          retention-days: 14

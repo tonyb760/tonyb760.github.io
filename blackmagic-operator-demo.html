@@ -514,7 +514,7 @@
       cursor: pointer;
     }
     .filter-button:hover, .tab:hover { border-color: var(--accent); color: var(--accent); }
-    .filter-button[aria-pressed="true"], .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .filter-button[aria-pressed="true"], .tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
     .observation-list { display: grid; gap: 8px; }
     .observation { min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
@@ -1795,12 +1795,12 @@
       function renderConflict() {
         const isOne = state.conflictTab === "FND-001";
         const tabs = `
-          <div class="tab-row" role="tablist" aria-label="Conflict review candidate">
-            <button class="tab" type="button" role="tab" aria-selected="${isOne}" aria-controls="conflictPanel" data-conflict="FND-001">FND-001 · client-side role</button>
-            <button class="tab" type="button" role="tab" aria-selected="${!isOne}" aria-controls="conflictPanel" data-conflict="FND-002">FND-002 · order retrieval</button>
+          <div class="tab-row" role="group" aria-label="Conflict review candidate">
+            <button class="tab" type="button" id="conflict-tab-one" aria-pressed="${isOne}" data-conflict="FND-001">FND-001 · client-side role</button>
+            <button class="tab" type="button" id="conflict-tab-two" aria-pressed="${!isOne}" data-conflict="FND-002">FND-002 · order retrieval</button>
           </div>`;
         const content = isOne ? `
-          <div class="conflict-grid" id="conflictPanel" role="tabpanel">
+          <div class="conflict-grid" id="conflictPanel" role="region" aria-labelledby="${isOne ? "conflict-tab-one" : "conflict-tab-two"}">
             <article class="panel panel--supports">
               <span class="eyebrow">Supports</span>
               <h3>Admin menu appears</h3>
@@ -1821,7 +1821,7 @@
             <h3>The server-side boundary holds</h3>
             <p>The visible menu is a client-side signal, not server-side authority. Close as a false positive unless a separate server-side path is found.</p>
           </article>` : `
-          <div class="conflict-grid" id="conflictPanel" role="tabpanel">
+          <div class="conflict-grid" id="conflictPanel" role="region" aria-labelledby="${isOne ? "conflict-tab-one" : "conflict-tab-two"}">
             <article class="panel panel--supports">
               <span class="eyebrow">Supports</span>
               <h3>Cross-account order returned</h3>
