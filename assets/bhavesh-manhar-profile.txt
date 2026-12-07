@@ -42,6 +42,12 @@ CURRENT STUDY PATHS
 - CRTP — Altered Security, award status to confirm.
 Dates reflect recorded award or completion, not independent verification of current validity.
 
+COMPETITIVE SECURITY ACHIEVEMENTS
+- Kaspersky CTF — 3rd place, Middle East regional standings (2026).
+- Invitation-only CTF — 2nd place (team), October 2026.
+- Hack The Box Season 11 — global rank #945, Halo status.
+Reported results; independent verification links not yet published.
+
 PUBLIC WORK
 https://tonyb760.github.io/identity-assessment.html
 https://tonyb760.github.io/application-assessment.html

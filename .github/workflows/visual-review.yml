@@ -33,7 +33,7 @@ jobs:
                   page = browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1,reduced_motion='reduce')
                   errors = []
                   page.on('pageerror', lambda error: errors.append(str(error)))
-                  for name in ['index','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab']:
+                  for name in ['index','ai-security','experience','services','cv','identity-assessment','application-assessment','ai-assessment','blackmagic-lab','research']:
                       errors.clear()
                       response = page.goto(f'http://127.0.0.1:8765/{name}.html',wait_until='networkidle')
                       page.screenshot(path=f'visual-evidence/{label}-{name}.png',full_page=True,animations='disabled')
@@ -46,7 +46,7 @@ jobs:
               browser.close()
           Path('visual-evidence/results.json').write_text(json.dumps(results,indent=2))
           print('METRICS:'+json.dumps(results),flush=True)
-          assert all(x['status']==200 and not x['errors'] and x['width']<=x['viewport']+1 for x in results), 'Browser or horizontal overflow check failed'
+          assert all(x['status']==200 and not x['errors'] and x['width']<=x['viewport']+1 and not x['overflowing'] for x in results), 'Browser or horizontal overflow check failed'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
