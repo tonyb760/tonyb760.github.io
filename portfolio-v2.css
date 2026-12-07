@@ -84,3 +84,11 @@
 .credential-verify { display:inline-block; margin-top:6px; font-size:13px; line-height:1.4; }
 .credential-list .credential-verify { font-size:11px; overflow-wrap:anywhere; }
 @media print{.credential-art{display:none!important;}.credential-source{color:black!important;}}
+
+/* Hack The Box: linked, supplied Halo-Tier artwork. */
+.v2-htb-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.v2-htb-top>strong { font-size:clamp(30px,4vw,48px); line-height:1.1; color:var(--text); }
+.v2-htb-badge { display:block; flex:0 0 72px; }
+.v2-htb-badge img { display:block; width:72px; height:auto; object-fit:contain; border-radius:4px; }
+.v2-achievement-htb .v2-link { display:inline-block; margin-top:4px; font-size:13px; }
+@media print { .v2-htb-top>strong {color:black!important;} .v2-htb-badge{display:none!important;} }
