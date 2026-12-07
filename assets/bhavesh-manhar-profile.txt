@@ -22,9 +22,24 @@ EDUCATION
 BSc (Hons) Computing, University of Greenwich
 MSc Cyber Security, University of Liverpool (enrolled)
 
-SELECTED CREDENTIALS AND TRAINING
-AD-RTS; CAPT; Mandiant Creative Red Teaming and Windows Enterprise IR; Securiti AI Security & Governance; ITIL.
-COAE and CRTP are listed as study/exam paths pending confirmation.
+EARNED CREDENTIALS
+- Active Directory Red Team Specialist (AD-RTS) — CyberWarFare Labs, January 2026
+- Certified Associate Penetration Tester (CAPT) — Hackviser, September 2025
+- LogRhythm Platform Administrator (LRPA) — Exabeam, July 2025
+- ITIL 4 Foundation (ITIL 4) — PeopleCert, February 2025
+- Certified in Cybersecurity (CC) — ISC2, August 2024
+- Zero Trust Certified Associate (ZTCA) — Zscaler, January 2024
+
+COMPLETED TRAINING AND COURSE CREDENTIALS
+- Windows Enterprise Incident Response (IR) — Mandiant / Google Cloud, November 2025
+- AI Security & Governance (AI) — Securiti AI, October 2025
+- Creative Red Teaming (RT) — Mandiant / Google Cloud, September 2025
+- Hacking WEP/WPA/WPA2 Wi-Fi Networks Using Kali Linux 2.0 (WI-FI) — EC-Council, June 2022
+
+CURRENT STUDY PATHS
+- COAE — Hack The Box, in progress.
+- CRTP — Altered Security, award status to confirm.
+Dates reflect recorded award or completion, not independent verification of current validity.
 
 PUBLIC WORK
 https://tonyb760.github.io/identity-assessment.html
