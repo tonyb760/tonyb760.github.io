@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tonyb760.github.io/sitemap.xml

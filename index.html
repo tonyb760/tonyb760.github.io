@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b0d" />
-  <meta name="description" content="Bhavesh Manhar — Red Team Operator, Offensive Security Engineer and AI Security Builder." />
+  <meta name="description" content="Bhavesh Manhar — Offensive security, enterprise identity, AI security research and engineering." />
   <link rel="canonical" href="https://tonyb760.github.io/" />
-  <meta property="og:title" content="Bhavesh Manhar // Red Team Operator" />
+  <meta property="og:title" content="Bhavesh Manhar | Offensive Security & AI Security Engineering" />
   <meta property="og:description" content="I document the path, not just the proof. Offensive security, identity attack paths and operator-controlled AI security R&D." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tonyb760.github.io/" />
@@ -14,15 +14,16 @@
   <meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp" />
   <meta property="og:image:alt" content="Portrait of Bhavesh Manhar" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Bhavesh Manhar // Red Team Operator" />
+  <meta name="twitter:title" content="Bhavesh Manhar | Offensive Security & AI Security Engineering" />
   <meta name="twitter:description" content="Offensive security, identity attack paths and operator-controlled AI security R&D." />
   <meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp" />
   <meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar" />
   <meta property="og:image:width" content="1254" />
   <meta property="og:image:height" content="1254" />
-  <title>Bhavesh Manhar // Red Team Operator</title>
+  <title>Bhavesh Manhar | Offensive Security &amp; AI Security Engineering</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css?v=20261001-6" />
+  <link rel="stylesheet" href="./portfolio-v2.css?v=1" />
   <noscript><style>
     .menu-button, .desktop-nav, .site-footer button { display: none; }
     .site-header { position: relative; }
@@ -75,8 +76,10 @@
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a href="#selected-operations">Operations</a>
       <a href="#surface">Capabilities</a>
-      <a href="#field-notes">Research</a>
-      <a href="#operations">Experience</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./ai-security.html">AI Lab</a>
+      <a href="./research.html">Research</a>
+      <a href="./experience.html">Experience</a>
       <a href="#operator">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -94,10 +97,12 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
       <a href="#selected-operations">Operations</a>
       <a href="#surface">Capabilities</a>
-      <a href="#field-notes">Research</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./ai-security.html">AI Lab</a>
+      <a href="./research.html">Research</a>
       <a href="#blackmagic">BlackMagic</a>
       <a href="#methodology">Methodology</a>
-      <a href="#operations">Experience &amp; Credentials</a>
+      <a href="./experience.html">Experience &amp; Credentials</a>
       <a href="#operator">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -125,10 +130,10 @@
 
         <p class="hero-statement">I document the path,<br />not just the proof.</p>
         <p class="hero-intro">
-          I trace trust boundaries, model attack paths and turn offensive security
-          findings into evidence defenders can act on.
+          Enterprise red teaming, identity security and AI security research, backed by more than a decade in technology and infrastructure. I build systems and turn security findings into evidence defenders can act on.
         </p>
 
+        <p class="v2-hero-focus">OFFENSIVE SECURITY · AI SECURITY · ENGINEERING</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#selected-operations">
             <span>View Operations</span><span aria-hidden="true">↘</span>
@@ -136,6 +141,7 @@
           <a class="button button-ghost" href="https://github.com/tonyb760" target="_blank" rel="noopener noreferrer">
             <span>GitHub</span><span aria-hidden="true">↗</span>
           </a>
+          <a class="button button-ghost" href="./cv.html"><span>Professional profile</span><span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="hero-footnote">
@@ -180,6 +186,7 @@
 
     </section>
 
+    <section class="section-shell v2-home-section" aria-labelledby="v2-highlights"><h2 id="v2-highlights">Experience at a glance.</h2><div class="v2-stats"><div><strong>12+</strong><span>years in technology &amp; security</span></div><div><strong>500+</strong><span>identity paths triaged</span></div><div><strong>3</strong><span>country environments</span></div><div><strong>1.8k+</strong><span>endpoints in NAC assessment scope</span></div></div><p><a class="v2-link" href="./experience.html">Explore career and credentials ↗</a></p></section>
     <section class="marquee-band" aria-label="Focus areas">
       <span class="sr-only">Adversary simulation, Active Directory, web and API security, mobile security, and AI security research and development.</span>
       <div class="marquee-track" aria-hidden="true">
@@ -223,6 +230,7 @@
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>Active Directory · ADCS · Kerberos · Group Policy · Service Accounts · ACLs · Hybrid Identity</p></section><section><h4>Observation</h4><p>Multiple identity relationships individually appeared low risk but became significant when chained together. Several paths shared the same underlying root causes:</p><ul><li>Excessive delegated permissions</li><li>Long-lived service-account privileges</li><li>Nested group relationships</li><li>Weak ownership of privileged objects</li><li>Certificate-service configuration exposure</li></ul></section><section><h4>Hypothesis</h4><p>An attacker beginning with ordinary domain-user access could potentially move through existing trust relationships without requiring exploitation of a software vulnerability.</p></section><section><h4>Validation</h4><p>Where authorised, representative paths were safely validated to establish practical escalation routes. Candidate paths were manually reviewed and prioritised according to:</p><ul><li>Exploitability</li><li>Privilege gained</li><li>Number of prerequisite conditions</li><li>Blast radius</li><li>Accessibility from a realistic initial foothold</li></ul></section><section><h4>Evidence</h4><p>Evidence collected included:</p><ul><li>Identity relationship graphs</li><li>Object ACLs</li><li>Group membership relationships</li><li>Certificate configuration</li><li>Service-account privilege relationships</li><li>Affected asset inventory</li><li>Reproducible attack-path documentation</li></ul></section><section><h4>Result</h4><p>500+ high-risk identity paths triaged and prioritised. Findings were consolidated around the underlying control failures responsible for generating the paths, rather than reporting each path as a separate issue.</p></section><section><h4>Detection opportunities</h4><p>The assessment identified opportunities for defenders to monitor:</p><ul><li>Unusual privileged-group modifications</li><li>Certificate enrolment activity</li><li>Abnormal authentication patterns</li><li>Service-account use outside expected systems</li><li>Enumeration of privileged directory objects</li></ul></section></div>
 <div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>Active Directory</span><span>ADCS</span><span>Kerberos</span><span>BloodHound</span><span>ACL Analysis</span><span>Attack-Path Modelling</span><span>Identity Security</span></div></div>
         </details>
+        <p><a class="v2-link" href="./identity-assessment.html">Read standalone case study ↗</a></p>
       </article>
 
       <article class="operation-case" id="operation-02" data-reveal>
@@ -357,6 +365,7 @@
           <span>BOLA/IDOR</span><span>Business Logic</span><span>Burp Suite</span><span>Manual Validation</span>
         </div></div>
         </details>
+        <p><a class="v2-link" href="./application-assessment.html">Read standalone case study ↗</a></p>
       </article>
       <article class="operation-case" id="operation-03" data-reveal>
         <div class="record-topline"><span>OPERATION 03 // AI SECURITY R&amp;D</span><span class="live-label"><i></i> CONTROLLED LAB / R&amp;D</span></div>
@@ -376,6 +385,7 @@
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>LLM Agent · MCP / Tool Interfaces · RAG · Memory · Prompt Boundaries · Human Approval · External Content</p></section><section><h4>Observation</h4><p>The higher-impact scenario was whether attacker-controlled content could influence a model with tools, credentials, stored context, access to external data and permission to perform actions.</p></section><section><h4>Hypothesis</h4><p>If trusted and untrusted instructions were insufficiently separated, attacker-controlled content could influence tool use or cause the agent to operate beyond the user&#x27;s original intent.</p></section><section><h4>Validation</h4><p>Tests were executed in a controlled laboratory environment using non-production accounts and synthetic data. The evaluation harness tested:</p><ul><li>Direct prompt injection</li><li>Indirect prompt injection</li><li>Retrieval poisoning</li><li>Malicious tool output</li><li>Memory contamination</li><li>Tool misuse</li><li>Excessive agent authority</li><li>Sensitive-data exposure</li><li>Approval bypass</li><li>Cross-step instruction persistence</li></ul></section><section><h4>Evidence</h4><p>For every successful or partially successful test, the harness recorded the following to create an auditable chain of the security-sensitive decision:</p><ul><li>Attacker-controlled input</li><li>Retrieved context</li><li>Model decision</li><li>Requested tool call</li><li>Approval state</li><li>Tool result</li><li>Resulting security impact</li></ul></section><section><h4>Defensive controls evaluated</h4><p>Controls included:</p><ul><li>Least-privilege tool permissions</li><li>Allow-listed operations</li><li>Structured tool interfaces</li><li>Separation of trusted and untrusted content</li><li>Human approval for sensitive actions</li><li>Short-lived credentials</li><li>Tool-output validation</li><li>Logging and replay</li><li>Memory isolation</li></ul></section><section><h4>Defender outcome</h4><p>The exercise shifted the security model from preventing every malicious prompt to limiting the authority available when manipulation succeeds.</p><blockquote>If manipulation succeeds, what is the maximum authority the agent can exercise?</blockquote></section><section><h4>Research value</h4><p>Offensive-security testing beyond traditional infrastructure and applications, applying the same core methodology: model the trust boundary → form a hypothesis → validate the attack → preserve evidence → reduce attacker capability.</p></section></div>
 <div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>AI Security</span><span>Prompt Injection</span><span>MCP</span><span>RAG</span><span>Agent Security</span><span>Tool Abuse</span><span>Least Privilege</span><span>Human-in-the-Loop</span></div></div>
         </details>
+        <p><a class="v2-link" href="./ai-assessment.html">Read standalone case study ↗</a></p>
       </article>
 
     </section>
@@ -512,6 +522,8 @@
       </div>
     </section>
 
+    <section class="section-shell v2-home-section" id="projects"><p class="v2-kicker">ENGINEERING / SELECTED WORK</p><h2>Systems I build.</h2><div class="v2-grid"><article class="v2-tile"><p class="v2-kicker">PRIVATE R&amp;D</p><h3>BlackMagic</h3><p>Operator-led security research and evidence validation, with local-first workflows and explicit human authority.</p><a class="v2-link" href="./project-blackmagic.html">Project overview <span aria-hidden="true">↗</span></a></article><article class="v2-tile"><p class="v2-kicker">PERSONAL R&amp;D</p><h3>JARVIS</h3><p>Exploring personal AI assistance, task planning and controlled execution. The research focus is keeping actions aligned with user intent.</p><a class="v2-link" href="./project-jarvis.html">Project overview <span aria-hidden="true">↗</span></a></article><article class="v2-tile"><p class="v2-kicker">PERSONAL R&amp;D</p><h3>LayerForge</h3><p>Exploring software-assisted media production, repeatable rendering and quality review. The focus is reliable creative workflows.</p><a class="v2-link" href="./project-layerforge.html">Project overview <span aria-hidden="true">↗</span></a></article><article class="v2-tile"><p class="v2-kicker">PERSONAL APPLICATION</p><h3>KaziTrail</h3><p>A personal application-development project. Technical details and source are not publicly disclosed.</p><a class="v2-link" href="./project-kazitrail.html">Project overview <span aria-hidden="true">↗</span></a></article><article class="v2-tile"><p class="v2-kicker">PUBLIC RESEARCH</p><h3>WebVerse Pro</h3><p>A documented archive of authorised web security labs, evidence-first methodology and defender-oriented lessons.</p><a class="v2-link" href="./project-webverse.html">Project overview <span aria-hidden="true">↗</span></a></article></div><p><a class="v2-link" href="./projects.html">All engineering projects ↗</a></p></section>
+    <section class="section-shell v2-home-section" id="ai-research"><p class="v2-kicker">AI SECURITY / RESEARCH</p><h2>Test the boundary, not just the model.</h2><p>Controlled agent evaluation, tool authority, data boundaries and defensive research. Planned comparative evaluations are separated from existing evidence.</p><a class="button button-primary" href="./ai-security.html">Explore AI research ↗</a></section>
     <section class="section-shell field-section" id="field-notes">
       <div class="section-heading" data-reveal>
         <span class="section-number">03</span>
@@ -860,8 +872,8 @@
       </div>
 
       <div class="education-strip" data-reveal>
-        <div><span>MSC</span><strong>CYBER SECURITY</strong><small>UNIVERSITY OF LIVERPOOL</small></div>
-        <div><span>BSC (HONS)</span><strong>COMPUTING</strong><small>UNIVERSITY OF GREENWICH</small></div>
+        <div><span>MSC · ENROLLED</span><strong>CYBER SECURITY</strong><small>UNIVERSITY OF LIVERPOOL</small></div>
+        <div><span>BSC (HONS) · COMPLETED</span><strong>COMPUTING</strong><small>UNIVERSITY OF GREENWICH</small></div>
       </div>
       </div>
     </section>
@@ -923,6 +935,7 @@
       </div>
     </section>
 
+    <section class="section-shell v2-home-section" id="consulting"><p class="v2-kicker">CONSULTING / ENQUIRIES</p><h2>Have a difficult security question?</h2><p>Discuss authorised security assessments, AI security evaluations or infrastructure reviews. Engagements are subject to availability, scope and applicable obligations.</p><a class="button button-primary" href="./services.html">Explore consulting services ↗</a></section>
     <section class="contact-section" id="contact">
       <div class="section-shell contact-shell" data-reveal>
         <span class="contact-kicker">08 / CONTACT // SECURE CHANNELS</span>

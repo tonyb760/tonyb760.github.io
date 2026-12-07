@@ -1,0 +1,35 @@
+BHAVESH MANHAR | 0xTonyb
+Offensive security, enterprise identity and AI security research
+Nairobi, Kenya
+tonyb760@gmail.com | https://www.linkedin.com/in/bhavesh-patel760/
+Portfolio: https://tonyb760.github.io/
+
+SUMMARY
+12+ years across technology, infrastructure, leadership and security. Focus on enterprise adversary simulation, identity attack paths, application security, evidence validation and controlled AI security research.
+
+SELECTED OUTCOMES
+- 500+ high-risk identity paths triaged and prioritised by root cause and impact.
+- Regional red team operations across three country environments.
+- 1,800+ endpoints within an enterprise NAC security evaluation scope.
+
+CAREER PROGRESSION
+2025-present: Red team operations
+2023-present: Financial-services infrastructure and security
+2015-2023: IT leadership
+2010-2015: Technical operations
+
+EDUCATION
+BSc (Hons) Computing, University of Greenwich
+MSc Cyber Security, University of Liverpool (enrolled)
+
+SELECTED CREDENTIALS AND TRAINING
+AD-RTS; CAPT; Mandiant Creative Red Teaming and Windows Enterprise IR; Securiti AI Security & Governance; ITIL.
+COAE and CRTP are listed as study/exam paths pending confirmation.
+
+PUBLIC WORK
+https://tonyb760.github.io/identity-assessment.html
+https://tonyb760.github.io/application-assessment.html
+https://tonyb760.github.io/ai-assessment.html
+https://tonyb760.github.io/projects.html
+
+Public professional profile; not a complete employment-history CV.
