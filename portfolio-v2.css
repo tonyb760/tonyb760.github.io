@@ -76,3 +76,11 @@
   .v2-content { padding-top:32px; }
 }
 @media print{.v2-achievement{background:white!important;color:black!important;border:1px solid #aaa;break-inside:avoid;}.v2-achievement>strong,.v2-achievement p{color:black!important;}}
+
+/* Document-backed credentials: cropped certificate emblems, not reconstructed badges. */
+.credential-art { display:block; width:72px; height:72px; object-fit:contain; border-radius:4px; margin:0 0 12px; }
+.credential-list .credential-art { width:46px; height:46px; margin:0 0 6px; }
+.credential-list .credential-source,.v2-tile .credential-source { color:var(--status); font-size:11px; line-height:1.4; }
+.credential-verify { display:inline-block; margin-top:6px; font-size:13px; line-height:1.4; }
+.credential-list .credential-verify { font-size:11px; overflow-wrap:anywhere; }
+@media print{.credential-art{display:none!important;}.credential-source{color:black!important;}}

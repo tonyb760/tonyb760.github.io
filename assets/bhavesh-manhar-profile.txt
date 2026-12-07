@@ -23,24 +23,24 @@ BSc (Hons) Computing, University of Greenwich
 MSc Cyber Security, University of Liverpool (enrolled)
 
 EARNED CREDENTIALS
-- Active Directory Red Team Specialist (AD-RTS) — CyberWarFare Labs, January 2026
-- Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs, November 2026.
-- Certified Associate Penetration Tester (CAPT) — Hackviser, September 2025
-- LogRhythm Platform Administrator (LRPA) — Exabeam, July 2025
-- ITIL 4 Foundation (ITIL 4) — PeopleCert, February 2025
+- Certified AD Red Team Specialist (AD-RTS) — CyberWarFare Labs, 27 January 2026. Certificate on file.
+- Certified Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs, 18 November 2026. Certificate on file.
+- Certified Associate Penetration Tester (CAPT) — Hackviser, 10 September 2025. Certificate on file. Issuer verification: https://hackviser.com/verify?id=HV-CAPT-JAPX07HR
+- LogRhythm Platform Administrator (LRPA) — LogRhythm, 2025. Certificate on file. Certificate date printed as 07/08/2025; day/month order not specified..
+- ITIL Foundation Certificate in IT Service Management (ITIL) — PeopleCert, 23 February 2025. Certificate on file. Renew by 23 February 2028.
 - Certified in Cybersecurity (CC) — ISC2, August 2024
-- Zero Trust Certified Associate (ZTCA) — Zscaler, January 2024
+- Zscaler Zero Trust Associate (ZTCA) — Zscaler Academy, 24 January 2024. Certificate on file. Certificate valid through 24 January 2027 · 6 CPE credits. Issuer verification: https://verify.skilljar.com/c/zdiq4iasejpd
 
 COMPLETED TRAINING AND COURSE CREDENTIALS
-- Windows Enterprise Incident Response (IR) — Mandiant / Google Cloud, November 2025
+- Windows Enterprise Incident Response — Mandiant Academy / Google Cloud Security, 24–27 November 2025. Certificate on file. 24 hours · certificate of completion.
 - AI Security & Governance (AI) — Securiti AI, October 2025
-- Creative Red Teaming (RT) — Mandiant / Google Cloud, September 2025
+- Creative Red Teaming — Mandiant Academy / Google Cloud Security, 22–26 September 2025. Certificate on file. 32 hours · certificate of completion.
 - Hacking WEP/WPA/WPA2 Wi-Fi Networks Using Kali Linux 2.0 (WI-FI) — EC-Council, June 2022
 
 CURRENT STUDY PATHS
 - COAE — Hack The Box, in progress.
 - CRTP — Altered Security, award status to confirm.
-Dates reflect recorded award or completion, not independent verification of current validity.
+Certificate on file indicates a supplied certificate was reviewed. Issuer links were transcribed from supplied documents and have not been independently checked.
 
 COMPETITIVE SECURITY ACHIEVEMENTS
 - Kaspersky CTF — 3rd place, Middle East regional standings (2026).
