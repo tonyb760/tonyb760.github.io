@@ -367,7 +367,7 @@
       "[+] Active Directory and hybrid identity attack paths",
       "[+] Web and API security",
       "[+] Mobile static and runtime testing",
-      "[+] Operator-controlled AI security R&D"
+      "[+] Operator-accountable AI security R&D"
     ].join("\n"),
     skills: [
       "CAPABILITY MAP",
@@ -388,17 +388,14 @@
     ].join("\n"),
     blackmagic: [
       "PROJECT        BLACKMAGIC",
-      "TYPE           PRIVATE OFFENSIVE SECURITY R&D",
-      "EXECUTION      LOCAL-FIRST",
-      "AUTHORITY      HUMAN CHECKPOINTS",
-      "PUBLIC LAYERS  RECON / WEB + API / IDENTITY",
-      "",
-      "ORCHESTRATION  [ PARTIALLY DECLASSIFIED ]",
-      "DECISION LOGIC [ WITHHELD ]",
-      "OUTPUT         TRACEABLE EVIDENCE",
+      "TYPE           PRIVATE SECURITY ENGINEERING R&D",
+      "APPROACH       LOCAL-FIRST / AI-ASSISTED",
+      "PRINCIPLE      OPERATOR ACCOUNTABILITY",
+      "FOCUS          EVIDENCE / CONTINUITY / VALIDATION",
+      "PUBLICATION    BM-E001 / ENGINEERING CASE STUDY",
       "REPOSITORY     PRIVATE",
       "",
-      "THE INTERFACE IS VISIBLE. THE MACHINERY IS NOT."
+      "DESIGN INTENT IS NOT A UNIVERSAL ENFORCEMENT GUARANTEE."
     ].join("\n"),
     fieldnotes: [
       "PUBLIC FIELD NOTES",

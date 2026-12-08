@@ -18,6 +18,7 @@ class Page(HTMLParser):
         self.description = False
         self.viewport = False
         self.canonical = None
+        self.noindex = False
         self.csp = False
         self.h1 = 0
         self.og = set()
@@ -32,6 +33,7 @@ class Page(HTMLParser):
         if tag == 'h1':
             self.h1 += 1
         if tag == 'meta':
+            self.noindex |= a.get('name') == 'robots' and 'noindex' in a.get('content','').lower()
             self.description |= a.get('name') == 'description' and bool(a.get('content'))
             self.viewport |= a.get('name') == 'viewport' and bool(a.get('content'))
             self.csp |= a.get('http-equiv','').lower() == 'content-security-policy' and bool(a.get('content'))
@@ -89,7 +91,7 @@ for path in ROOT.rglob('*'):
 import xml.etree.ElementTree as ET
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = {n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
-expected_urls = {'https://tonyb760.github.io/' + ('' if p.name == 'index.html' else p.name) for p in pages}
+expected_urls = {'https://tonyb760.github.io/' + ('' if p.name == 'index.html' else p.name) for p in pages if not pages[p].noindex}
 if urls != expected_urls:
     errors.append('sitemap mismatch: ' + str(urls ^ expected_urls))
 if 'Sitemap: https://tonyb760.github.io/sitemap.xml' not in (ROOT / 'robots.txt').read_text():

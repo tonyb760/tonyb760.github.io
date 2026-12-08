@@ -1,7 +1,7 @@
 name: Release acceptance
 on:
   push:
-    branches: [feature/portfolio-v2, main]
+    branches: [feature/portfolio-v2, release/bm-e001, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-lighthouse-http.log 2>&1 &
           LH="$RUNNER_TEMP/portfolio-audit/node_modules/.bin/lighthouse"
           export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
-          for page in index blackmagic-operator-demo; do
+          for page in index blackmagic-operator-demo bm-e001; do
             for device in mobile desktop; do
               opts=()
               if [ "$device" = desktop ]; then opts+=(--preset=desktop); fi

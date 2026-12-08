@@ -44,6 +44,7 @@ def check_layout(m,label):
     gate(not m["visibleOutside"],label+": controls outside viewport "+str(m["visibleOutside"]))
 def run_axe(page, label):
     # DevTools evaluation injects only the local axe engine; production CSP remains active.
+    page.evaluate("""async () => { await document.fonts.ready; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); delete window.axe; }""")
     page.evaluate(axe)
     report=page.evaluate("""async () => {
       const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
@@ -124,8 +125,9 @@ def homepage_tests(page,device):
         assert page.locator("#tab-operations").get_attribute("aria-selected")=="true"
         page.locator('[data-method-step="validate"]').click()
         assert page.locator('[data-method-step="validate"]').get_attribute("aria-pressed")=="true"
-        page.locator(".arch-orchestration").click()
-        assert page.locator(".arch-orchestration").get_attribute("aria-expanded")=="true"
+        assert page.locator("#blackmagic a[href='./bm-e001.html']").is_visible()
+        assert page.locator("#blackmagic figure figcaption").count()==1
+        assert not page.locator("#blackmagic .arch-orchestration").count()
         page.locator("#console-launch").click()
         assert page.locator("#terminal-overlay").is_visible()
         page.locator("#terminal-input").fill("help")
@@ -133,7 +135,7 @@ def homepage_tests(page,device):
         assert "whoami" in page.locator("#terminal-output").inner_text()
         page.keyboard.press("Escape")
         assert not page.locator("#terminal-overlay").is_visible()
-    test(device+" homepage menu, tabs, methodology, architecture and console",interaction)
+    test(device+" homepage menu, tabs, methodology, publication and console",interaction)
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for device,width,height in [("narrow",320,740),("mobile",390,844),("tablet",768,1024),("desktop",1440,900)]:
@@ -165,6 +167,14 @@ with sync_playwright() as p:
                 page.screenshot(path=str(OUT/f"{device}-demo.png"),full_page=True)
             if name=="index.html":
                 homepage_tests(page,device)
+            if name=="bm-e001.html":
+                assert page.locator("figure img").count()==3
+                assert page.locator("figcaption").count()==3
+                assert page.locator("a[download]").count()==1
+                with page.expect_download() as download:
+                    page.locator("a[download]").click()
+                assert Path(download.value.path()).read_bytes().startswith(b"%PDF-")
+                assert download.value.suggested_filename=="BM-E001.pdf"
             gate(not errors,label+": interaction JS errors "+str(errors))
             gate(not network,label+": interaction network attempts "+str(network))
             gate(not csp,label+": interaction CSP errors "+str(csp))

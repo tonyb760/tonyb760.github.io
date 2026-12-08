@@ -641,11 +641,11 @@
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: 0s !important;
       }
     }
   </style>
-<meta property="og:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta property="og:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta property="og:type" content="website"><meta property="og:url" content="https://tonyb760.github.io/blackmagic-operator-demo.html"><meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta property="og:image:alt" content="Portrait of Bhavesh Manhar"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta name="twitter:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar"></head>
+<meta property="og:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta property="og:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta property="og:type" content="website"><meta property="og:url" content="https://tonyb760.github.io/blackmagic-operator-demo.html"><meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta property="og:image:alt" content="Portrait of Bhavesh Manhar"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta name="twitter:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar"><meta name="robots" content="noindex,nofollow"></head>
 <body>
   <a class="skip-link" href="#workspace">Skip to assessment workspace</a>
 
@@ -700,7 +700,7 @@
         <div class="stage-picker"><label for="stageSelect">Jump to assessment stage</label><select id="stageSelect" aria-controls="stageBody"><option value="0">01 · Scope established</option></select></div>
         <ol class="stage-list" id="stageList"></ol>
         <noscript><p>JavaScript is required for the interactive simulation. <a href="./index.html#blackmagic">Read the BlackMagic overview</a> instead.</p></noscript>
-        <p class="rail-note">Operator-only execution. Consultants recommend; they do not run tools.</p>
+        <p class="rail-note">This simulation illustrates operator accountability; it is not proof of enforced approval.</p>
       </nav>
 
       <section class="workspace" aria-labelledby="stageTitle" tabindex="-1">
@@ -804,7 +804,7 @@
     "rules_of_engagement": [
       "No live target traffic; all evidence is pre-generated synthetic data.",
       "No real credentials, tokens, personal data, or production identifiers.",
-      "Operator approval is required before any simulated active-testing stage.",
+      "The illustrative scenario depicts an operator decision; stages remain freely explorable.",
       "The demonstration is static, read-only, and resettable by reloading the page."
     ]
   },
@@ -915,7 +915,7 @@
         "disabled_actions": ["Run test"],
         "visual_notes": "Approval card shows the exact scope and the fact that approval is a checkpoint, not an authorization boundary."
       },
-      "security_engineering_value": "Makes human authority visible and auditable before any action that resembles testing.",
+      "security_engineering_value": "Illustrates operator accountability in a fictional assessment.",
       "transition": {
         "next": "stage-3-specialist",
         "condition": "Approval is recorded with a valid scope binding."
@@ -925,8 +925,8 @@
       "id": "stage-3-specialist",
       "order": 3,
       "title": "Specialist analysis requested",
-      "description": "Two read-only consultant roles analyse the synthetic scope and return recommended actions without executing them.",
-      "operator_action": "Requests web-attacker and api-expert analysis, passing only the approved scope and synthetic observations.",
+      "description": "Illustrative advisory roles consider synthetic observations and suggest directions.",
+      "operator_action": "Reviews fictional analytical recommendations.",
       "consultants": ["web-attacker", "api-expert"],
       "synthetic_evidence": [
         {
@@ -950,7 +950,7 @@
         "disabled_actions": ["Execute recommended call"],
         "visual_notes": "Recommended calls are displayed as read-only cards with an 'Operator must execute' label."
       },
-      "security_engineering_value": "Combines specialist reasoning with a hard separation between advice and execution authority.",
+      "security_engineering_value": "Illustrates the conceptual distinction between advice and operational responsibility.",
       "transition": {
         "next": "stage-4-observations",
         "condition": "Operator selects a bounded test plan from the consultant recommendations."
@@ -997,7 +997,7 @@
         "disabled_actions": ["Mark verified"],
         "visual_notes": "Each row shows source, captured time, asset, evidence reference, and a confidence label."
       },
-      "security_engineering_value": "Keeps raw observations distinct from interpreted findings and preserves provenance for later review.",
+      "security_engineering_value": "Illustrates the distinction between recorded observations and interpretations.",
       "transition": {
         "next": "stage-5-candidate",
         "condition": "Operator promotes the cross-account retrieval and client-side role anomalies for structured review."
@@ -1036,7 +1036,7 @@
         "disabled_actions": ["Publish finding"],
         "visual_notes": "Candidate cards use a distinct dashed border and a 'Hypothesis' label. Severity is marked provisional."
       },
-      "security_engineering_value": "Makes hypotheses explicit and prevents interesting observations from being presented as confirmed vulnerabilities.",
+      "security_engineering_value": "Illustrates why hypotheses are not confirmed vulnerabilities.",
       "transition": {
         "next": "stage-6-conflict",
         "condition": "Operator opens both candidates for evidence review."
@@ -1112,7 +1112,7 @@
         "status_chips": ["2 decisions recorded", "Operator authority", "Audit trail"],
         "available_actions": ["View decision", "Attach evidence", "Continue to status update"],
         "disabled_actions": ["Edit signed decision"],
-        "visual_notes": "Decision rows include operator, timestamp, linked evidence, rationale, and an immutable-record indicator."
+        "visual_notes": "Decision rows include operator, timestamp, linked evidence, rationale, and an illustrative record indicator."
       },
       "security_engineering_value": "Records human judgement and its evidentiary basis, so a later reviewer can distinguish a decision from an automated guess.",
       "transition": {
@@ -1153,7 +1153,7 @@
         "disabled_actions": ["Mark verified without evidence"],
         "visual_notes": "Verified findings use a solid accent border; false positives move to a closed lane with a reason label."
       },
-      "security_engineering_value": "Produces an unambiguous assessment state and prevents a false positive from inflating the confirmed findings count.",
+      "security_engineering_value": "Illustrates a possible assessment outcome and the importance of reviewing false positives.",
       "transition": {
         "next": "stage-9-report",
         "condition": "Operator approves the board for report generation."
@@ -1163,7 +1163,7 @@
       "id": "stage-9-report",
       "order": 9,
       "title": "Sanitised report generated",
-      "description": "A report is generated only after the quality gate confirms evidence binding, synthetic-data labelling, and disclosure checks.",
+      "description": "The simulated report preview includes illustrative readiness checks.",
       "operator_action": "Reviews the QA checklist, confirms the simulation watermark and redactions, and generates HTML and PDF outputs.",
       "consultants": [],
       "synthetic_evidence": [

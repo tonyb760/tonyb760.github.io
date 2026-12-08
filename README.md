@@ -10,7 +10,7 @@ Open http://localhost:8000/. No build step or external runtime dependency.
 
 ## Content
 - Homepage and standalone operations
-- Flagship BlackMagic R&D and its sanitised lab record; WebVerse Pro in research
+- Flagship BlackMagic R&D and BM-E001 engineering publication; WebVerse Pro in research
 - AI research: existing evidence and explicitly planned evaluations
 - Experience, credentials, printable profile and text download
 - Research and conditional consulting enquiries
@@ -28,9 +28,9 @@ No private implementation, employer details beyond existing public material, or 
 ## Operator console
 Ctrl + backtick, or type blackmagic on the homepage. Commands: help, whoami, operations, skills, methodology, blackmagic, fieldnotes, github, contact, clear, exit.
 
-BlackMagic public operator demo: `blackmagic-operator-demo.html` is a static synthetic walkthrough with no assessment network access. The public overview uses dated internal review counts and limitations. Raw assessment records and owner-approval-only case summaries are not included.
+BM-E001 is the featured engineering case study. The detailed demo and lab pages remain direct-access, unpromoted and excluded from the sitemap. The conceptual showcase avoids implementation metrics and universal enforcement claims.
 
 ## Release acceptance
-The Release acceptance workflow checks four viewport sizes, every HTML page, all nine BlackMagic stages, interactive controls, browser errors, image decoding, unintended network requests and WCAG A/AA axe rules. Lighthouse runs on the homepage and demo in desktop/mobile modes and is advisory. Artifacts contain full diagnostics; a passing automated audit is not a manual accessibility certification. GitHub Pages does not allow arbitrary HTTP response headers from this static repository; CSP and referrer policy are delivered via HTML meta tags, not an HTTP security-header guarantee. Verify public credential links and GitHub Pages deployment after merge. No private source or assessment artifacts are included in the demo. Rollback branch: backup/portfolio-v1-2026-12-07. Do not merge while release gates fail.
+The Release acceptance workflow checks four viewport sizes, every HTML page, all nine BlackMagic stages, interactive controls, browser errors, image decoding, unintended network requests and WCAG A/AA axe rules. Lighthouse runs on the homepage, article and demo in desktop/mobile modes and is advisory. Artifacts contain full diagnostics; a passing automated audit is not a manual accessibility certification. GitHub Pages does not allow arbitrary HTTP response headers from this static repository; CSP and referrer policy are delivered via HTML meta tags, not an HTTP security-header guarantee. Verify public credential links and GitHub Pages deployment after merge. No private source or assessment artifacts are included in the demo. Rollback branch: backup/portfolio-v1-2026-12-07. Do not merge while release gates fail.
 
 Release accessibility coverage includes both BlackMagic themes. PDF CV deferred by owner; the existing printable profile and text download remain available.
