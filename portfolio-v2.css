@@ -135,3 +135,21 @@
 @media(max-width:860px) { .bm-publication-actions { width: 100%; max-width: 420px; } .bm-launch .bm-publication-cta { min-height: 70px; } }
 @media(max-width:360px) { .bm-launch .bm-publication-cta { padding: 14px 16px; gap: 8px; } }
 @media(prefers-reduced-motion:reduce) { .bm-launch .bm-publication-cta { transition: none; } .bm-launch .bm-publication-cta:hover, .bm-launch .bm-publication-cta:focus-visible { transform: none; } }
+
+/* Services: focused offensive-security offering and direct email enquiry. */
+.services-content .service-intro-actions { align-items:center; gap:16px 24px; margin-top:0; }
+.services-content .service-contact-cta { min-height:62px; min-width:200px; padding:14px 22px; gap:16px; font-size:14px; font-weight:700; letter-spacing:.03em; text-transform:none; background:#a72720; color:#fff; border:2px solid #a72720; }
+.services-content .service-contact-cta:hover,.services-content .service-contact-cta:focus-visible { background:#87251e; border-color:#87251e; color:#fff; }
+.services-content .service-contact-cta:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
+.services-content .service-email { overflow-wrap:anywhere; }
+.services-content .service-section-lead { margin:0 0 24px; color:var(--muted); }
+.services-content .service-tile { display:flex; flex-direction:column; }
+.services-content .service-tile h3 { overflow-wrap:anywhere; }
+.services-content .service-tile p:last-child { margin-bottom:0; }
+.services-content .service-contact-panel { margin-top:40px; padding:clamp(18px,4vw,36px); border:1px solid var(--line-strong); background:var(--panel); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; }
+.services-content .service-contact-panel > div { flex:1 1 320px; min-width:0; }
+.services-content .service-contact-panel h2 { font-size:clamp(24px,3vw,36px); margin:12px 0; }
+.services-content .service-contact-panel p { color:var(--muted); }
+.services-content .service-contact-panel .v2-kicker { color:var(--status); }
+@media(max-width:580px){.services-content .service-contact-cta { width:100%; min-width:0; }.services-content .service-intro-actions { align-items:flex-start; }}
+@media(prefers-reduced-motion:reduce){.services-content .service-contact-cta { transition:none; }.services-content .service-contact-cta:hover,.services-content .service-contact-cta:focus-visible { transform:none; }}
