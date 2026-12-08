@@ -1,0 +1,34 @@
+name: Build BM-E001 release PDF
+on:
+  push:
+    branches: [release/bm-e001]
+    paths: [bm-e001.html, scripts/build_publication_pdf.py, .github/workflows/publication-pdf.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/release/bm-e001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright==1.51.0 pypdf==5.1.0
+          python -m playwright install --with-deps chromium
+      - run: python scripts/build_publication_pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BM-E001-release-PDF
+          path: assets/publications/BM-E001.pdf
+      - name: Export exact binary for release commit
+        run: |
+          python - <<'PY'
+          import base64, pathlib
+          data=base64.b64encode(pathlib.Path("assets/publications/BM-E001.pdf").read_bytes()).decode()
+          for i in range(0,len(data),4000):
+              print("PUBLICATION_B64:"+data[i:i+4000])
+          PY
