@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import re
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -96,6 +97,33 @@ if urls != expected_urls:
     errors.append('sitemap mismatch: ' + str(urls ^ expected_urls))
 if 'Sitemap: https://tonyb760.github.io/sitemap.xml' not in (ROOT / 'robots.txt').read_text():
     errors.append('robots.txt sitemap declaration missing')
+# Search metadata is tied to the canonical public identity and article.
+def graph_nodes(name):
+    html = (ROOT / name).read_text(encoding='utf-8')
+    nodes = []
+    for block in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', html):
+        try:
+            data = json.loads(block)
+            nodes.extend(data.get('@graph', [data]))
+        except (ValueError, TypeError, AttributeError) as exc:
+            errors.append(f'{name}: invalid JSON-LD: {exc}')
+    return nodes
+
+home_nodes = graph_nodes('index.html')
+person = next((n for n in home_nodes if n.get('@type') == 'Person'), {})
+profile = next((n for n in home_nodes if n.get('@type') == 'ProfilePage'), {})
+if not person.get('@id') or profile.get('mainEntity', {}).get('@id') != person.get('@id'):
+    errors.append('index.html: ProfilePage author identity is inconsistent')
+article = next((n for n in graph_nodes('bm-e001.html') if n.get('@type') == 'Article'), {})
+if not article or article.get('author', {}).get('@id') != person.get('@id'):
+    errors.append('bm-e001.html: Article author does not match profile')
+if article.get('url') != 'https://tonyb760.github.io/bm-e001.html' or article.get('datePublished') != '2026-12-08':
+    errors.append('bm-e001.html: publication URL/date mismatch')
+for value in article.get('image', []):
+    u = urlsplit(value.get('url', '') if isinstance(value, dict) else value)
+    if u.netloc == 'tonyb760.github.io' and not (ROOT / u.path.lstrip('/')).is_file():
+        errors.append('bm-e001.html: structured data image missing')
+
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
