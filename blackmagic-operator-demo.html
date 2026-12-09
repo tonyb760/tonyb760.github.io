@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1014" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow.">
+  <meta name="description" content="A fictional, non-executing security assessment walkthrough illustrating the engineering principles discussed in BM-E001.">
   <title>BlackMagic Operator Demo | Bhavesh Manhar</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://tonyb760.github.io/blackmagic-operator-demo.html">
@@ -645,7 +645,7 @@
       }
     }
   </style>
-<meta property="og:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta property="og:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta property="og:type" content="website"><meta property="og:url" content="https://tonyb760.github.io/blackmagic-operator-demo.html"><meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta property="og:image:alt" content="Portrait of Bhavesh Manhar"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta name="twitter:description" content="A synthetic, non-executing nine-stage walkthrough of BlackMagic's operator-led security assessment workflow."><meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar"><meta name="robots" content="noindex,nofollow"></head>
+<meta property="og:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta property="og:description" content="A fictional, non-executing security assessment walkthrough illustrating the engineering principles discussed in BM-E001."><meta property="og:type" content="website"><meta property="og:url" content="https://tonyb760.github.io/blackmagic-operator-demo.html"><meta property="og:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta property="og:image:alt" content="Portrait of Bhavesh Manhar"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlackMagic Operator Demo | Bhavesh Manhar"><meta name="twitter:description" content="A fictional, non-executing security assessment walkthrough illustrating the engineering principles discussed in BM-E001."><meta name="twitter:image" content="https://tonyb760.github.io/assets/bhavesh-manhar.webp"><meta name="twitter:image:alt" content="Portrait of Bhavesh Manhar"><meta name="robots" content="noindex,nofollow"></head>
 <body>
   <a class="skip-link" href="#workspace">Skip to assessment workspace</a>
 
@@ -666,7 +666,7 @@
           </span>
         </a>
         <div class="topbar-meta">
-          <a class="btn btn--small" href="./index.html#blackmagic">Back to portfolio</a>
+          <a class="btn btn--small" href="./index.html#blackmagic">Back to portfolio</a><a class="btn btn--small" href="./bm-e001.html">Read BM-E001</a>
           <span class="chip chip--info">LAB-DEMO-2026-001</span>
           <span class="chip chip--warning">Synthetic lab</span>
           <button class="btn btn--small" type="button" id="themeToggle">Light theme</button>
@@ -681,7 +681,7 @@
       <div class="mission-copy">
         <span class="eyebrow">Synthetic engagement / nine stages</span>
         <h1>Synthetic Customer Portal Assessment</h1>
-        <p>An explorable walkthrough of scope, approval, specialist analysis, evidence review, validation, and reporting. Stages can be browsed out of order; this is not an enforced execution policy. Every asset, observation, finding, and hash is synthetic.</p>
+        <p>An explorable fictional case study inspired by BlackMagic's design principles. Stages can be browsed out of order. This is not a replica of the private implementation, a proof of technical enforcement or a live assessment. All assets, observations, findings and hashes are synthetic.</p>
       </div>
       <div class="mission-facts">
         <div class="mission-fact"><span>Stage</span><strong id="missionStage">01 / 09</strong></div>
@@ -739,7 +739,7 @@
         </section>
         <section class="brief-card brief-card--quiet">
           <span class="eyebrow">What this demonstrates</span>
-          <p>Scoped engagement setup, operator approval, read-only specialist analysis, observation-to-finding promotion, conflict review, explicit operator decisions, contract-based validation, and a QA-gated report.</p>
+          <p>Conceptual examples of scoping, operator decisions, advisory analysis, evidence interpretation, conflicting observations, bounded validation and reporting. These are fictional examples, not a description of private mechanisms.</p>
         </section>
         <section class="brief-card brief-card--quiet">
           <span class="eyebrow">What this is not</span>
@@ -754,19 +754,19 @@
 
     <footer class="page-footer">
       <span>BlackMagic operator demo · synthetic data only</span>
-      <span>Operator authority · evidence provenance · validation gates</span>
+      <span>Operator accountability · evidence discipline · bounded validation</span>
     </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="application/json" id="demo-data">{
-  "schema": "blackmagic.portfolio.demo_spec.v1",
+  "schema": "public.fictional_assessment_demo.v1",
   "version": "1.0",
   "generated_at": "2026-12-07",
   "simulation": true,
   "simulation_label": "SIMULATION — Synthetic data only. No live systems, tools, or target traffic.",
-  "purpose": "A safe, non-executing interactive demonstration of an operator-led security assessment workflow for a static portfolio page.",
+  "purpose": "Fictional assessment examples for a static portfolio page; not a representation of BlackMagic's private implementation.",
   "engagement": {
     "id": "LAB-DEMO-2026-001",
     "name": "Synthetic Customer Portal Assessment",
@@ -778,13 +778,17 @@
           "asset": "demo-app.lab.invalid",
           "type": "web_application",
           "address": "192.0.2.10",
-          "ports": [443]
+          "ports": [
+            443
+          ]
         },
         {
           "asset": "api.demo-app.lab.invalid",
           "type": "rest_api",
           "address": "192.0.2.11",
-          "ports": [443]
+          "ports": [
+            443
+          ]
         }
       ],
       "out_of_scope": [
@@ -819,17 +823,18 @@
         "Interpret specialist analysis",
         "Record findings decisions",
         "Approve the final report"
-      ]
+      ],
+      "note": "Role in the fictional scenario; not a technical enforcement guarantee."
     },
     "consultants": [
       {
-        "id": "web-attacker",
+        "id": "web-adviser",
         "role": "Web application analysis",
         "execution_authority": false,
         "output": "recommended_actions_only"
       },
       {
-        "id": "api-expert",
+        "id": "api-adviser",
         "role": "API authorization analysis",
         "execution_authority": false,
         "output": "recommended_actions_only"
@@ -871,9 +876,20 @@
       "expected_interface_state": {
         "screen": "mission-home",
         "primary_panel": "Engagement setup card",
-        "status_chips": ["Draft scope", "Synthetic lab", "Simulation"],
-        "available_actions": ["Review scope", "Add asset", "Continue to approval"],
-        "disabled_actions": ["Run test", "Generate report"],
+        "status_chips": [
+          "Draft scope",
+          "Synthetic lab",
+          "Simulation"
+        ],
+        "available_actions": [
+          "Review scope",
+          "Add asset",
+          "Continue to approval"
+        ],
+        "disabled_actions": [
+          "Run test",
+          "Generate report"
+        ],
         "visual_notes": "Persistent simulation banner. Scope completeness and data-classification badges are visible above the fold."
       },
       "security_engineering_value": "Separates authorization and scope definition from testing activity, reducing scope drift and making exclusions explicit.",
@@ -887,7 +903,7 @@
       "order": 2,
       "title": "Operator approval recorded",
       "description": "The operator records an explicit approval decision before the first simulated active-testing stage.",
-      "operator_action": "Reviews the scope hash and risk label, then records approval APR-DEMO-0007 for active web and API testing.",
+      "operator_action": "Reviews the scope reference and risk label, then records approval APR-DEMO-0007 for active web and API testing.",
       "consultants": [],
       "synthetic_evidence": [
         {
@@ -895,7 +911,7 @@
           "value": "APR-DEMO-0007 — approved"
         },
         {
-          "label": "Scope binding",
+          "label": "Scope reference",
           "value": "sha256:<synthetic-scope-hash>"
         },
         {
@@ -904,21 +920,31 @@
         },
         {
           "label": "Audit trail",
-          "value": "Operator identity, timestamp, scope hash, decision rationale"
+          "value": "Operator identity, timestamp, scope reference, decision rationale"
         }
       ],
       "expected_interface_state": {
         "screen": "approvals",
         "primary_panel": "Approval decision card",
-        "status_chips": ["Awaiting operator", "Low operational risk", "Synthetic lab"],
-        "available_actions": ["Approve", "Deny", "View scope"],
-        "disabled_actions": ["Run test"],
+        "status_chips": [
+          "Awaiting operator",
+          "Low operational risk",
+          "Synthetic lab"
+        ],
+        "available_actions": [
+          "Approve",
+          "Deny",
+          "View scope"
+        ],
+        "disabled_actions": [
+          "Run test"
+        ],
         "visual_notes": "Approval card shows the exact scope and the fact that approval is a checkpoint, not an authorization boundary."
       },
       "security_engineering_value": "Illustrates operator accountability in a fictional assessment.",
       "transition": {
         "next": "stage-3-specialist",
-        "condition": "Approval is recorded with a valid scope binding."
+        "condition": "Approval is recorded with a illustrative scope reference."
       }
     },
     {
@@ -927,14 +953,17 @@
       "title": "Specialist analysis requested",
       "description": "Illustrative advisory roles consider synthetic observations and suggest directions.",
       "operator_action": "Reviews fictional analytical recommendations.",
-      "consultants": ["web-attacker", "api-expert"],
+      "consultants": [
+        "web-adviser",
+        "api-adviser"
+      ],
       "synthetic_evidence": [
         {
-          "label": "web-attacker response",
+          "label": "web-adviser response",
           "value": "Review authentication flow and client-side authorization controls; recommend a bounded access-control test."
         },
         {
-          "label": "api-expert response",
+          "label": "api-adviser response",
           "value": "Prioritise object-level authorization checks on /api/v1/orders/{id}; recommend paired-account comparison."
         },
         {
@@ -944,11 +973,21 @@
       ],
       "expected_interface_state": {
         "screen": "command-center",
-        "primary_panel": "Consultant dispatch and analysis panel",
-        "status_chips": ["2 consultants responded", "Analysis only", "0 actions executed"],
-        "available_actions": ["Review recommendations", "Accept recommended test plan", "Dismiss"],
-        "disabled_actions": ["Execute recommended call"],
-        "visual_notes": "Recommended calls are displayed as read-only cards with an 'Operator must execute' label."
+        "primary_panel": "Illustrative advisory analysis panel",
+        "status_chips": [
+          "2 consultants responded",
+          "Analysis only",
+          "0 actions executed"
+        ],
+        "available_actions": [
+          "Review recommendations",
+          "Accept recommended test plan",
+          "Dismiss"
+        ],
+        "disabled_actions": [
+          "Execute recommended call"
+        ],
+        "visual_notes": "Recommended calls are displayed as read-only cards with an 'Advisory only' label."
       },
       "security_engineering_value": "Illustrates the conceptual distinction between advice and operational responsibility.",
       "transition": {
@@ -992,9 +1031,19 @@
       "expected_interface_state": {
         "screen": "evidence-triage",
         "primary_panel": "Observation table with filters",
-        "status_chips": ["6 observations", "Read-only", "Evidence linked"],
-        "available_actions": ["Open observation", "Link evidence", "Promote to candidate"],
-        "disabled_actions": ["Mark verified"],
+        "status_chips": [
+          "6 observations",
+          "Read-only",
+          "Evidence linked"
+        ],
+        "available_actions": [
+          "Open observation",
+          "Link evidence",
+          "Promote to candidate"
+        ],
+        "disabled_actions": [
+          "Mark verified"
+        ],
         "visual_notes": "Each row shows source, captured time, asset, evidence reference, and a confidence label."
       },
       "security_engineering_value": "Illustrates the distinction between recorded observations and interpretations.",
@@ -1009,7 +1058,10 @@
       "title": "Candidate finding identified",
       "description": "Two candidates are created with hypotheses, affected assets, linked observations, and provisional confidence; neither is confirmed.",
       "operator_action": "Creates FND-001 for the client-side role flag and FND-002 for the cross-account order retrieval, both in candidate status.",
-      "consultants": ["web-attacker", "api-expert"],
+      "consultants": [
+        "web-adviser",
+        "api-adviser"
+      ],
       "synthetic_evidence": [
         {
           "label": "FND-001",
@@ -1031,9 +1083,19 @@
       "expected_interface_state": {
         "screen": "findings-board",
         "primary_panel": "Candidate findings column",
-        "status_chips": ["2 candidates", "Needs validation", "No confirmed findings"],
-        "available_actions": ["Open candidate", "Request validation", "Return to evidence"],
-        "disabled_actions": ["Publish finding"],
+        "status_chips": [
+          "2 candidates",
+          "Needs validation",
+          "No confirmed findings"
+        ],
+        "available_actions": [
+          "Open candidate",
+          "Request validation",
+          "Return to evidence"
+        ],
+        "disabled_actions": [
+          "Publish finding"
+        ],
         "visual_notes": "Candidate cards use a distinct dashed border and a 'Hypothesis' label. Severity is marked provisional."
       },
       "security_engineering_value": "Illustrates why hypotheses are not confirmed vulnerabilities.",
@@ -1048,7 +1110,10 @@
       "title": "Conflicting evidence reviewed",
       "description": "The operator compares evidence that supports and contradicts each candidate, including a misleading client-side signal and a failed reproduction.",
       "operator_action": "Concludes that the admin menu is cosmetic because the server rejects admin API calls, and reproduces the order retrieval with a second valid synthetic account to resolve the 404.",
-      "consultants": ["web-attacker", "api-expert"],
+      "consultants": [
+        "web-adviser",
+        "api-adviser"
+      ],
       "synthetic_evidence": [
         {
           "label": "Conflicting evidence for FND-001",
@@ -1070,9 +1135,19 @@
       "expected_interface_state": {
         "screen": "evidence-triage",
         "primary_panel": "Conflict review split view",
-        "status_chips": ["Conflicting evidence", "1 candidate likely false positive", "1 candidate reproducible"],
-        "available_actions": ["Record resolution", "Open linked evidence", "Request second review"],
-        "disabled_actions": ["Auto-close finding"],
+        "status_chips": [
+          "Conflicting evidence",
+          "1 candidate likely false positive",
+          "1 candidate reproducible"
+        ],
+        "available_actions": [
+          "Record resolution",
+          "Open linked evidence",
+          "Request second review"
+        ],
+        "disabled_actions": [
+          "Auto-close finding"
+        ],
         "visual_notes": "Side-by-side evidence cards show supporting and contradicting artifacts with hashes and redaction labels."
       },
       "security_engineering_value": "Demonstrates evidence-weighted review and a concrete false-positive control rather than validation by assertion.",
@@ -1085,7 +1160,7 @@
       "id": "stage-7-decision",
       "order": 7,
       "title": "Operator decision recorded",
-      "description": "The operator records explicit decisions: FND-001 is a false positive and FND-002 is approved for contract-based validation.",
+      "description": "The operator records explicit decisions: FND-001 is a false positive and FND-002 is approved for evidence review.",
       "operator_action": "Records DEC-003 closing FND-001 as FALSE_POSITIVE and DEC-004 approving FND-002 for verification with proof artifacts.",
       "consultants": [],
       "synthetic_evidence": [
@@ -1109,9 +1184,19 @@
       "expected_interface_state": {
         "screen": "approvals",
         "primary_panel": "Decision log and operator rationale form",
-        "status_chips": ["2 decisions recorded", "Operator authority", "Audit trail"],
-        "available_actions": ["View decision", "Attach evidence", "Continue to status update"],
-        "disabled_actions": ["Edit signed decision"],
+        "status_chips": [
+          "2 decisions recorded",
+          "Operator authority",
+          "Audit trail"
+        ],
+        "available_actions": [
+          "View decision",
+          "Attach evidence",
+          "Continue to status update"
+        ],
+        "disabled_actions": [
+          "Revise recorded decision"
+        ],
         "visual_notes": "Decision rows include operator, timestamp, linked evidence, rationale, and an illustrative record indicator."
       },
       "security_engineering_value": "Records human judgement and its evidentiary basis, so a later reviewer can distinguish a decision from an automated guess.",
@@ -1138,7 +1223,7 @@
         },
         {
           "label": "Validation result",
-          "value": "Positive oracle reproduced; negative control rejected; cleanup not required for read-only requests"
+          "value": "Supporting observation reproduced; negative control rejected; cleanup not required for read-only requests"
         },
         {
           "label": "Board summary",
@@ -1148,9 +1233,19 @@
       "expected_interface_state": {
         "screen": "findings-board",
         "primary_panel": "Confirmed findings and closed candidates",
-        "status_chips": ["1 verified", "1 false positive", "0 candidates"],
-        "available_actions": ["Open verified finding", "View validation record", "Generate report"],
-        "disabled_actions": ["Mark verified without evidence"],
+        "status_chips": [
+          "1 verified",
+          "1 false positive",
+          "0 candidates"
+        ],
+        "available_actions": [
+          "Open verified finding",
+          "View validation record",
+          "Generate report"
+        ],
+        "disabled_actions": [
+          "Mark verified without evidence"
+        ],
         "visual_notes": "Verified findings use a solid accent border; false positives move to a closed lane with a reason label."
       },
       "security_engineering_value": "Illustrates a possible assessment outcome and the importance of reviewing false positives.",
@@ -1164,7 +1259,7 @@
       "order": 9,
       "title": "Sanitised report generated",
       "description": "The simulated report preview includes illustrative readiness checks.",
-      "operator_action": "Reviews the QA checklist, confirms the simulation watermark and redactions, and generates HTML and PDF outputs.",
+      "operator_action": "Reviews a fictional report checklist and the illustrative report preview. No report generation or export is executed.",
       "consultants": [],
       "synthetic_evidence": [
         {
@@ -1172,7 +1267,7 @@
           "value": "RPT-DEMO-001 — Synthetic Customer Portal Assessment"
         },
         {
-          "label": "QA manifest",
+          "label": "Example checklist",
           "value": "QA-DEMO-001 — passed"
         },
         {
@@ -1186,13 +1281,23 @@
       ],
       "expected_interface_state": {
         "screen": "delivery",
-        "primary_panel": "Report preview and QA gate",
-        "status_chips": ["QA passed", "Evidence bound", "Simulation"],
-        "available_actions": ["Preview HTML", "Export PDF", "View QA manifest"],
-        "disabled_actions": ["Publish external report"],
-        "visual_notes": "Every report page carries a SIMULATION watermark. The QA panel lists evidence-binding, redaction, and scope checks."
+        "primary_panel": "Report preview and example checks",
+        "status_chips": [
+          "QA passed",
+          "Evidence bound",
+          "Simulation"
+        ],
+        "available_actions": [
+          "Review fictional preview",
+          "Review example formats",
+          "View Example checklist"
+        ],
+        "disabled_actions": [
+          "Publish external report"
+        ],
+        "visual_notes": "The illustrative report preview carries a SIMULATION watermark. The checklist displays example evidence, redaction and scope considerations."
       },
-      "security_engineering_value": "Shows that reporting is gated by evidence and disclosure checks, not generated as a free-form narrative.",
+      "security_engineering_value": "Illustrates how evidence and disclosure considerations can inform reporting. It does not demonstrate enforcement or report completeness.",
       "transition": {
         "next": null,
         "condition": "Demonstration complete."
@@ -1262,10 +1367,18 @@
       "status": "FALSE_POSITIVE",
       "severity": "informational",
       "confidence": "high",
-      "affected_assets": ["demo-app.lab.invalid"],
+      "affected_assets": [
+        "demo-app.lab.invalid"
+      ],
       "summary": "A client-side role value changes the visible interface but does not grant server-side administrative authority. Admin API calls returned HTTP 403 and no data was exposed.",
-      "observations": ["OBS-003", "OBS-004"],
-      "evidence_refs": ["EV-003", "EV-004"],
+      "observations": [
+        "OBS-003",
+        "OBS-004"
+      ],
+      "evidence_refs": [
+        "EV-003",
+        "EV-004"
+      ],
       "decision_ref": "DEC-003",
       "validation": {
         "result": "FALSE_POSITIVE",
@@ -1283,10 +1396,19 @@
       "status": "VERIFIED",
       "severity": "high",
       "confidence": "high",
-      "affected_assets": ["api.demo-app.lab.invalid"],
+      "affected_assets": [
+        "api.demo-app.lab.invalid"
+      ],
       "summary": "A synthetic Account A session retrieved an order owned by synthetic Account B by changing the order identifier. The response contained redacted order metadata and demonstrated a missing object-level authorization check.",
-      "observations": ["OBS-002", "OBS-005"],
-      "evidence_refs": ["EV-001", "EV-002", "EV-005"],
+      "observations": [
+        "OBS-002",
+        "OBS-005"
+      ],
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-005"
+      ],
       "decision_ref": "DEC-004",
       "validation": {
         "result": "VERIFIED",
@@ -1383,17 +1505,24 @@
       "rationale": "The client-side menu change did not cross a server-side trust boundary. Administrative API requests returned HTTP 403 and no data was exposed.",
       "operator": "SYNTH-OPERATOR-01",
       "decided_at": "2026-01-15T10:40:00Z",
-      "evidence_refs": ["EV-003", "EV-004"],
+      "evidence_refs": [
+        "EV-003",
+        "EV-004"
+      ],
       "status": "recorded"
     },
     {
       "id": "DEC-004",
       "stage": "stage-7-decision",
-      "decision": "FND-002 approved for contract-based validation",
-      "rationale": "The cross-account retrieval was reproducible with a second synthetic account. Validation requires a positive oracle, a negative control, and paired-account proof.",
+      "decision": "FND-002 approved for evidence review",
+      "rationale": "The cross-account retrieval was reproducible with a second synthetic account. Validation requires a supporting observation, a negative control, and paired-account proof.",
       "operator": "SYNTH-OPERATOR-01",
       "decided_at": "2026-01-15T10:42:00Z",
-      "evidence_refs": ["EV-001", "EV-002", "EV-005"],
+      "evidence_refs": [
+        "EV-001",
+        "EV-002",
+        "EV-005"
+      ],
       "status": "recorded"
     }
   ],
@@ -1401,7 +1530,10 @@
     "id": "RPT-DEMO-001",
     "title": "Synthetic Customer Portal Assessment",
     "status": "final",
-    "formats": ["html", "pdf"],
+    "formats": [
+      "html",
+      "pdf"
+    ],
     "generated_at": "2026-01-15T11:05:00Z",
     "qa_manifest": "QA-DEMO-001",
     "qa_status": "passed",
@@ -1420,7 +1552,7 @@
       "All non-documentation IP addresses removed",
       "All live target identifiers removed"
     ],
-    "disclaimer": "This report is a simulation for portfolio demonstration. It does not describe a real target, real data, or a live assessment."
+    "disclaimer": "This is an illustrative report preview. It does not describe a real target, real data, a live assessment, or a guarantee of BlackMagic's implementation. No report is generated or exported."
   },
   "ui": {
     "type": "static_interactive_demo",
@@ -1430,7 +1562,10 @@
     "persistence": "none",
     "storage": "none",
     "responsive": true,
-    "themes": ["dark", "light"],
+    "themes": [
+      "dark",
+      "light"
+    ],
     "persistent_banner": "SIMULATION — SYNTHETIC DATA ONLY",
     "accessibility": [
       "Keyboard navigation",
@@ -1462,15 +1597,6 @@
       "The demonstration depicts a security assessment workflow but does not perform one.",
       "No command, payload, token, or exploit is provided for reuse.",
       "The simulation must remain labelled as a simulation wherever it is embedded."
-    ]
-  },
-  "publication": {
-    "classification": "SAFE FOR PUBLICATION",
-    "conditions": [
-      "Keep the simulation label visible at all times.",
-      "Do not replace synthetic assets or evidence with live data.",
-      "Obtain owner review before publishing screenshots or derived visuals.",
-      "Do not add real tool output, credentials, target identifiers, or client names."
     ]
   }
 }</script>
@@ -1696,7 +1822,7 @@
             </div>
             <dl class="detail-grid">
               <div><dt>Approval</dt><dd>${esc(state.approval === "approved" ? "APR-DEMO-0007 — approved (simulated)" : state.approval === "denied" ? "Denied (simulated)" : "Awaiting simulated decision")}</dd></div>
-              <div><dt>Scope binding</dt><dd class="mono">${esc(stageEvidence("Scope binding"))}</dd></div>
+              <div><dt>Scope reference</dt><dd class="mono">${esc(stageEvidence("Scope reference"))}</dd></div>
               <div><dt>Risk label</dt><dd>${esc(stageEvidence("Risk label"))}</dd></div>
               <div><dt>Audit trail</dt><dd>${esc(stageEvidence("Audit trail"))}</dd></div>
             </dl>
@@ -1709,9 +1835,9 @@
       function renderCommand() {
         const responses = Object.fromEntries(stage().synthetic_evidence.map((item) => [item.label, item.value]));
         const consultants = DEMO.actors.consultants.map((consultant) => {
-          const response = consultant.id === "web-attacker"
-            ? responses["web-attacker response"]
-            : responses["api-expert response"];
+          const response = consultant.id === "web-adviser"
+            ? responses["web-adviser response"]
+            : responses["api-adviser response"];
           return `
             <article class="consultant-card">
               <div class="panel-head">
@@ -1721,7 +1847,7 @@
               <p class="consultant-output">${esc(response || "No recommendation returned.")}</p>
               <div class="chip-row">
                 ${chip("Analysis only")}
-                ${chip("Operator must execute", "warning")}
+                ${chip("Advisory only", "warning")}
               </div>
             </article>`;
         }).join("");
@@ -1732,7 +1858,7 @@
             <div class="metric"><strong>1</strong><span>operator decision next</span></div>
           </div>
           <div class="consultant-grid">${consultants}</div>
-          <article class="note-card">Specialist analysis is advisory. The operator selects the bounded test plan and remains the only execution authority.</article>`;
+          <article class="note-card">In this fictional example, the operator considers recommendations and remains accountable for scope and conclusions. This does not establish a universal execution restriction.</article>`;
       }
 
       function renderObservations() {
@@ -1886,7 +2012,7 @@
               <dl class="detail-grid">
                 <div><dt>Result</dt><dd>${esc(validation.result || "")}</dd></div>
                 ${validation.reason ? `<div><dt>Reason</dt><dd>${esc(validation.reason)}</dd></div>` : ""}
-                ${validation.positive_oracle ? `<div><dt>Positive oracle</dt><dd>${esc(validation.positive_oracle)}</dd></div>` : ""}
+                ${validation.positive_oracle ? `<div><dt>Supporting observation</dt><dd>${esc(validation.positive_oracle)}</dd></div>` : ""}
                 ${validation.negative_control ? `<div><dt>Negative control</dt><dd>${esc(validation.negative_control)}</dd></div>` : ""}
                 ${validation.cleanup ? `<div><dt>Cleanup</dt><dd>${esc(validation.cleanup)}</dd></div>` : ""}
               </dl>
@@ -1926,14 +2052,14 @@
               <ul class="plain-list report-sections">${report.contains.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
               <div class="report-meta">
                 <div><span class="eyebrow">Formats</span><strong>${report.formats.map((format) => format.toUpperCase()).join(" · ")}</strong></div>
-                <div><span class="eyebrow">QA manifest</span><strong class="mono">${esc(report.qa_manifest)}</strong></div>
+                <div><span class="eyebrow">Example checklist</span><strong class="mono">${esc(report.qa_manifest)}</strong></div>
                 <div><span class="eyebrow">Status</span><strong>${esc(report.status)}</strong></div>
                 <div><span class="eyebrow">Report hash</span><strong class="mono break">${esc(reportHash)}</strong></div>
               </div>
             </article>
             <article class="panel">
               <div class="panel-head">
-                <div><span class="eyebrow">QA gate</span><h3>Checks passed</h3></div>
+                <div><span class="eyebrow">Illustrative checklist</span><h3>Illustrative checks</h3></div>
                 ${chip(report.qa_status, "verified")}
               </div>
               <ul class="check-list">

@@ -126,6 +126,8 @@ def homepage_tests(page,device):
         page.locator('[data-method-step="validate"]').click()
         assert page.locator('[data-method-step="validate"]').get_attribute("aria-pressed")=="true"
         assert page.locator("#blackmagic a[href='./bm-e001.html']").is_visible()
+        assert page.locator("#blackmagic a[href='./blackmagic-operator-demo.html']").is_visible()
+        assert page.locator("#blackmagic a[href='./blackmagic-lab.html']").count()==0
         assert page.locator("#blackmagic figure figcaption").count()==1
         assert not page.locator("#blackmagic .arch-orchestration").count()
         page.locator("#console-launch").click()

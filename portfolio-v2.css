@@ -153,3 +153,12 @@
 .services-content .service-contact-panel .v2-kicker { color:var(--status); }
 @media(max-width:580px){.services-content .service-contact-cta { width:100%; min-width:0; }.services-content .service-intro-actions { align-items:flex-start; }}
 @media(prefers-reduced-motion:reduce){.services-content .service-contact-cta { transition:none; }.services-content .service-contact-cta:hover,.services-content .service-contact-cta:focus-visible { transform:none; }}
+
+/* Public fictional walkthrough: secondary to the research publication. */
+.bm-launch .bm-demo-cta { width:100%; min-width:0; min-height:64px; padding:14px 22px; gap:12px; font-size:14px; font-weight:750; letter-spacing:.02em; line-height:1.35; text-transform:none; border:2px solid #87251e; color:#87251e; background:#fffaf6; }
+.bm-launch .bm-demo-cta span:last-child { font-size:19px; flex-shrink:0; }
+.bm-launch .bm-demo-cta:hover,.bm-launch .bm-demo-cta:focus-visible { background:#f3dfd8; border-color:#6f211b; color:#6f211b; }
+.bm-launch .bm-demo-cta:focus-visible { outline:3px solid #191b1e; outline-offset:4px; }
+.bm-publication-actions .bm-demo-note { font-size:12px; line-height:1.5; color:#4d4f50; margin:-5px 0 2px; }
+@media(max-width:360px){.bm-launch .bm-demo-cta { padding:12px 14px; gap:8px; }}
+@media(prefers-reduced-motion:reduce){.bm-launch .bm-demo-cta{transition:none}.bm-launch .bm-demo-cta:hover,.bm-launch .bm-demo-cta:focus-visible{transform:none}}
