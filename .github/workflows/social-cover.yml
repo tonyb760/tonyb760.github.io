@@ -1,0 +1,23 @@
+name: Generate BM-E001 social cover
+on:
+  push:
+    branches: [release/seo-social-cover]
+    paths: [scripts/build_social_cover.py, .github/workflows/social-cover.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - run: python scripts/build_social_cover.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BM-E001-social-cover
+          path: assets/publications/bm-e001-social.jpg
