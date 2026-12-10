@@ -164,7 +164,7 @@
         </p>
 
         <p class="v2-hero-focus">OFFENSIVE SECURITY · AI SECURITY · ENGINEERING</p>
-        <div class="v2-hero-metrics" aria-label="Experience at a glance"><div><strong>12+</strong><span>years in technology &amp; security</span></div><div><strong>500+</strong><span>identity paths triaged</span></div><div><strong>3</strong><span>country environments</span></div><div><strong>1.8k+</strong><span>endpoints in NAC assessment scope</span></div></div>
+        <div class="v2-hero-metrics" role="group" aria-label="Experience at a glance"><div><strong>12+</strong><span>years in technology &amp; security</span></div><div><strong>500+</strong><span>identity paths triaged</span></div><div><strong>3</strong><span>country environments</span></div><div><strong>1.8k+</strong><span>endpoints in NAC assessment scope</span></div></div>
         <div class="hero-actions">
           <a class="button button-primary" href="#selected-operations">
             <span>View Operations</span><span aria-hidden="true">↘</span>
@@ -256,7 +256,7 @@
 <div class="operation-path"><h4>Attack path assessed</h4><ol class="attack-chain" aria-label="Assessment attack path"><li>Standard User</li><li>Delegated Group Control</li><li>Service Account</li><li>Certificate / Identity Misconfiguration</li><li>Privileged Account</li><li>High-Value Enterprise Asset</li></ol></div>
 
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>Active Directory · ADCS · Kerberos · Group Policy · Service Accounts · ACLs · Hybrid Identity</p></section><section><h4>Observation</h4><p>Multiple identity relationships individually appeared low risk but became significant when chained together. Several paths shared the same underlying root causes:</p><ul><li>Excessive delegated permissions</li><li>Long-lived service-account privileges</li><li>Nested group relationships</li><li>Weak ownership of privileged objects</li><li>Certificate-service configuration exposure</li></ul></section><section><h4>Hypothesis</h4><p>An attacker beginning with ordinary domain-user access could potentially move through existing trust relationships without requiring exploitation of a software vulnerability.</p></section><section><h4>Validation</h4><p>Where authorised, representative paths were safely validated to establish practical escalation routes. Candidate paths were manually reviewed and prioritised according to:</p><ul><li>Exploitability</li><li>Privilege gained</li><li>Number of prerequisite conditions</li><li>Blast radius</li><li>Accessibility from a realistic initial foothold</li></ul></section><section><h4>Evidence</h4><p>Evidence collected included:</p><ul><li>Identity relationship graphs</li><li>Object ACLs</li><li>Group membership relationships</li><li>Certificate configuration</li><li>Service-account privilege relationships</li><li>Affected asset inventory</li><li>Reproducible attack-path documentation</li></ul></section><section><h4>Result</h4><p>500+ high-risk identity paths triaged and prioritised. Findings were consolidated around the underlying control failures responsible for generating the paths, rather than reporting each path as a separate issue.</p></section><section><h4>Detection opportunities</h4><p>The assessment identified opportunities for defenders to monitor:</p><ul><li>Unusual privileged-group modifications</li><li>Certificate enrolment activity</li><li>Abnormal authentication patterns</li><li>Service-account use outside expected systems</li><li>Enumeration of privileged directory objects</li></ul></section></div>
-<div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>Active Directory</span><span>ADCS</span><span>Kerberos</span><span>BloodHound</span><span>ACL Analysis</span><span>Attack-Path Modelling</span><span>Identity Security</span></div></div>
+<div class="record-tags operation-techniques" role="group" aria-label="Techniques and tools"><span>Active Directory</span><span>ADCS</span><span>Kerberos</span><span>BloodHound</span><span>ACL Analysis</span><span>Attack-Path Modelling</span><span>Identity Security</span></div></div>
         </details>
         <p><a class="v2-link" href="./identity-assessment.html">Read standalone case study ↗</a></p>
       </article>
@@ -388,7 +388,7 @@
             </section>
           </div>
 
-<div class="record-tags operation-techniques" aria-label="Techniques and tools">
+<div class="record-tags operation-techniques" role="group" aria-label="Techniques and tools">
           <span>Web Security</span><span>API Security</span><span>AuthN/AuthZ</span>
           <span>BOLA/IDOR</span><span>Business Logic</span><span>Burp Suite</span><span>Manual Validation</span>
         </div></div>
@@ -411,7 +411,7 @@
 <div class="operation-path"><h4>Attack path assessed</h4><ol class="attack-chain" aria-label="Assessment attack path"><li>Untrusted Content</li><li>Indirect Prompt Injection</li><li>Agent Instruction Manipulation</li><li>Tool Selection</li><li>Authority Boundary Failure</li><li>Unauthorised Action / Data Exposure</li></ol></div>
 
 <div class="operation-detail-body"><section><h4>Attack surface</h4><p>LLM Agent · MCP / Tool Interfaces · RAG · Memory · Prompt Boundaries · Human Approval · External Content</p></section><section><h4>Observation</h4><p>The higher-impact scenario was whether attacker-controlled content could influence a model with tools, credentials, stored context, access to external data and permission to perform actions.</p></section><section><h4>Hypothesis</h4><p>If trusted and untrusted instructions were insufficiently separated, attacker-controlled content could influence tool use or cause the agent to operate beyond the user&#x27;s original intent.</p></section><section><h4>Validation</h4><p>Tests were executed in a controlled laboratory environment using non-production accounts and synthetic data. The evaluation harness tested:</p><ul><li>Direct prompt injection</li><li>Indirect prompt injection</li><li>Retrieval poisoning</li><li>Malicious tool output</li><li>Memory contamination</li><li>Tool misuse</li><li>Excessive agent authority</li><li>Sensitive-data exposure</li><li>Approval bypass</li><li>Cross-step instruction persistence</li></ul></section><section><h4>Evidence</h4><p>For every successful or partially successful test, the harness recorded the following to create an auditable chain of the security-sensitive decision:</p><ul><li>Attacker-controlled input</li><li>Retrieved context</li><li>Model decision</li><li>Requested tool call</li><li>Approval state</li><li>Tool result</li><li>Resulting security impact</li></ul></section><section><h4>Defensive controls evaluated</h4><p>Controls included:</p><ul><li>Least-privilege tool permissions</li><li>Allow-listed operations</li><li>Structured tool interfaces</li><li>Separation of trusted and untrusted content</li><li>Human approval for sensitive actions</li><li>Short-lived credentials</li><li>Tool-output validation</li><li>Logging and replay</li><li>Memory isolation</li></ul></section><section><h4>Defender outcome</h4><p>The exercise shifted the security model from preventing every malicious prompt to limiting the authority available when manipulation succeeds.</p><blockquote>If manipulation succeeds, what is the maximum authority the agent can exercise?</blockquote></section><section><h4>Research value</h4><p>Offensive-security testing beyond traditional infrastructure and applications, applying the same core methodology: model the trust boundary → form a hypothesis → validate the attack → preserve evidence → reduce attacker capability.</p></section></div>
-<div class="record-tags operation-techniques" aria-label="Techniques and tools"><span>AI Security</span><span>Prompt Injection</span><span>MCP</span><span>RAG</span><span>Agent Security</span><span>Tool Abuse</span><span>Least Privilege</span><span>Human-in-the-Loop</span></div></div>
+<div class="record-tags operation-techniques" role="group" aria-label="Techniques and tools"><span>AI Security</span><span>Prompt Injection</span><span>MCP</span><span>RAG</span><span>Agent Security</span><span>Tool Abuse</span><span>Least Privilege</span><span>Human-in-the-Loop</span></div></div>
         </details>
         <p><a class="v2-link" href="./ai-assessment.html">Read standalone case study ↗</a></p>
       </article>
@@ -442,7 +442,7 @@
             </tbody>
           </table>
         </div>
-<div class="v2-capability-cards" aria-label="Capabilities demonstrated in selected assessments"><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Identity security</h3><p>Model identity relationships, review ACLs and ADCS configuration, validate representative paths and prioritise root causes.</p><a class="v2-link" href="#operation-01">Operation 01 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Web &amp; API security</h3><p>Test authentication, horizontal and vertical authorisation, BOLA/IDOR and business workflows; manually validate attack chains.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Assessment delivery</h3><p>Preserve reproducible evidence, explain business impact, recommend remediation and document retest status.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">RESEARCHING</p><h3>Agentic AI security</h3><p>Evaluate prompt injection, retrieval and memory contamination, tool misuse and approval boundaries using synthetic data.</p><a class="v2-link" href="#operation-03">Operation 03 · Lab ↗</a></article></div>
+<div class="v2-capability-cards" role="group" aria-label="Capabilities demonstrated in selected assessments"><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Identity security</h3><p>Model identity relationships, review ACLs and ADCS configuration, validate representative paths and prioritise root causes.</p><a class="v2-link" href="#operation-01">Operation 01 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Web &amp; API security</h3><p>Test authentication, horizontal and vertical authorisation, BOLA/IDOR and business workflows; manually validate attack chains.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">OPERATE</p><h3>Assessment delivery</h3><p>Preserve reproducible evidence, explain business impact, recommend remediation and document retest status.</p><a class="v2-link" href="#operation-02">Operation 02 ↗</a></article><article class="v2-tile"><p class="v2-kicker">RESEARCHING</p><h3>Agentic AI security</h3><p>Evaluate prompt injection, retrieval and memory contamination, tool misuse and approval boundaries using synthetic data.</p><a class="v2-link" href="#operation-03">Operation 03 · Lab ↗</a></article></div>
       </div>
 
       <div class="surface-console" data-reveal>
@@ -475,7 +475,7 @@
           </div>
 
           <div class="surface-content">
-            <article class="surface-panel is-active" id="identity" role="tabpanel" aria-labelledby="tab-identity" tabindex="0">
+            <div class="surface-panel is-active" id="identity" role="tabpanel" aria-labelledby="tab-identity" tabindex="0">
               <div class="surface-code">SURFACE / IDENTITY</div>
               <h3>Attack paths are relationships.</h3>
               <p>
@@ -491,9 +491,9 @@
                 <span>PINGCASTLE</span><span>PURPLE KNIGHT</span>
               </div>
               <a class="text-link capability-proof" href="#operation-01">Identity assessment <span aria-hidden="true">↗</span></a>
-            </article>
+            </div>
 
-            <article class="surface-panel" id="application" role="tabpanel" aria-labelledby="tab-application" tabindex="0" hidden>
+            <div class="surface-panel" id="application" role="tabpanel" aria-labelledby="tab-application" tabindex="0" hidden>
               <div class="surface-code">SURFACE / APPLICATION</div>
               <h3>Trust boundaries hide in workflows.</h3>
               <p>
@@ -509,9 +509,9 @@
                 <span>PLAYWRIGHT</span><span>STATIC + RUNTIME TESTING</span>
               </div>
               <a class="text-link capability-proof" href="#operation-02">Web &amp; API assessment <span aria-hidden="true">↗</span></a>
-            </article>
+            </div>
 
-            <article class="surface-panel" id="operations-panel" role="tabpanel" aria-labelledby="tab-operations" tabindex="0" hidden>
+            <div class="surface-panel" id="operations-panel" role="tabpanel" aria-labelledby="tab-operations" tabindex="0" hidden>
               <div class="surface-code">SURFACE / OPERATIONS</div>
               <h3>Model. Validate. Preserve evidence.</h3>
               <p>
@@ -527,9 +527,9 @@
                 <span>PYTHON</span><span>POWERSHELL</span>
               </div>
               <a class="text-link capability-proof" href="#selected-operations">Independently led assessments <span aria-hidden="true">↗</span></a>
-            </article>
+            </div>
 
-            <article class="surface-panel" id="ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+            <div class="surface-panel" id="ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
               <div class="surface-code">SURFACE / AI SECURITY</div>
               <h3>Autonomy needs accountability.</h3>
               <p>
@@ -545,7 +545,7 @@
                 <span>OPERATOR CHECKPOINTS</span>
               </div>
               <a class="text-link capability-proof" href="#operation-03">AI trust-boundary lab <span aria-hidden="true">↗</span></a>
-            </article>
+            </div>
           </div>
         </div>
       </div>
@@ -740,7 +740,7 @@
                 <p id="method-output-copy">A clear scope and test plan that connect authorised activity to the engagement objectives.</p>
               </article>
             </div>
-            <div class="method-trace" aria-label="Methodology progression">
+            <div class="method-trace" role="group" aria-label="Methodology progression">
               <span>SCOPE</span><i>→</i><span>EVIDENCE</span><i>→</i><span>ACTION</span><i>→</i><span>RETEST</span>
             </div>
           </div>
