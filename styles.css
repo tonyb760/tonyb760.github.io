@@ -3234,3 +3234,73 @@ main > section[id], #main, #arsenal { scroll-margin-top: 100px; }
 
 .blackmagic-section :focus-visible, .method-section :focus-visible { outline-color: var(--ink-signal); }
 .architecture-panel :focus-visible { outline-color: var(--signal); }
+
+/* Switch to the mobile menu before the desktop navigation has room to wrap (~861-945px). */
+@media (max-width: 960px) {
+  .site-header {
+    grid-template-columns: auto 1fr auto;
+    min-height: 70px;
+  }
+
+  .desktop-nav,
+  .header-status {
+    display: none;
+  }
+
+  .menu-button {
+    justify-self: end;
+    display: grid;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 12px 0 12px 12px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    align-content: center;
+  }
+
+  .menu-button span:not(.sr-only) {
+    display: block;
+    width: 27px;
+    height: 1px;
+    background: var(--text);
+    transition: transform .2s ease;
+  }
+
+  .menu-button[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-button[aria-expanded="true"] span:nth-child(2) {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 70px 0 auto 0;
+    padding: 30px var(--side) 44px;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid var(--line);
+    background: rgba(9,11,13,.98);
+    backdrop-filter: blur(20px);
+  }
+
+  .mobile-nav.is-open {
+    display: flex;
+  }
+
+  .mobile-nav a {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .1em;
+  }
+}

@@ -21,7 +21,7 @@ jobs:
         run: |
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
-          npm install --prefix "$RUNNER_TEMP/portfolio-audit" --no-save --package-lock=false axe-core@4.10.3 lighthouse@12.6.0
+          npm install --prefix "$RUNNER_TEMP/portfolio-audit" --no-save --package-lock=false axe-core@4.14.1 lighthouse@12.6.0
       - name: Browser functionality, accessibility and local resource audit
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-release-http.log 2>&1 &

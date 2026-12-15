@@ -76,7 +76,7 @@
     link.addEventListener("click", closeMenu);
   });
 
-  window.matchMedia("(min-width: 861px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
 

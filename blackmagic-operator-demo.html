@@ -4,7 +4,6 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="claude:viewport-fit-sides" content="cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#f2efe8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1014" media="(prefers-color-scheme: dark)">
@@ -658,12 +657,13 @@
         <span>No live systems or tool execution</span>
       </div>
       <div class="topbar">
-        <a class="brand" href="#workspace" aria-label="BlackMagic Lite Edition demo home">
-          <span class="brand-mark" aria-hidden="true">BM</span>
+        <a class="brand" href="#workspace">
+          <span class="brand-mark">BM</span>
           <span>
             <span class="brand-name">BlackMagic</span>
             <span class="brand-sub">Lite Edition</span>
           </span>
+          <span class="sr-only">— demo home</span>
         </a>
         <div class="topbar-meta">
           <a class="btn btn--small" href="./index.html#blackmagic">Back to portfolio</a><a class="btn btn--small" href="./bm-e001.html">Read BM-E001</a>
@@ -2118,7 +2118,8 @@
         el.stageSelect.innerHTML = DEMO.stages.map((item, index) => `<option value="${index}">${pad2(index + 1)} · ${esc(item.title)}</option>`).join("");
         el.stageList.innerHTML = DEMO.stages.map((currentStage, index) => `
           <li>
-            <button class="stage-button" type="button" data-index="${index}" aria-controls="stageBody" aria-label="Stage ${index + 1}: ${esc(currentStage.title)}">
+            <button class="stage-button" type="button" data-index="${index}" aria-controls="stageBody">
+              <span class="sr-only">Stage </span>
               <span class="stage-num">${pad2(index + 1)}</span>
               <span class="stage-copy">
                 <span class="stage-name">${esc(currentStage.title)}</span>

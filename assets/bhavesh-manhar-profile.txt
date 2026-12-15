@@ -26,7 +26,7 @@ EARNED CREDENTIALS
 - Certified AD Red Team Specialist (AD-RTS) — CyberWarFare Labs, 27 January 2026. Certificate on file.
 - Certified Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs, 18 November 2026. Certificate on file.
 - Certified Associate Penetration Tester (CAPT) — Hackviser, 10 September 2025. Certificate on file. Issuer verification: https://hackviser.com/verify?id=HV-CAPT-JAPX07HR
-- LogRhythm Platform Administrator (LRPA) — LogRhythm, 2025. Certificate on file. Certificate date printed as 07/08/2025; day/month order not specified..
+- LogRhythm Platform Administrator (LRPA) — LogRhythm, 2025. Certificate on file. Certificate date printed as 07/08/2025; day/month order not specified.
 - ITIL Foundation Certificate in IT Service Management (ITIL) — PeopleCert, 23 February 2025. Certificate on file. Renew by 23 February 2028.
 - Certified in Cybersecurity (CC) — ISC2, August 2024
 - Zscaler Zero Trust Associate (ZTCA) — Zscaler Academy, 24 January 2024. Certificate on file. Certificate valid through 24 January 2027 · 6 CPE credits. Issuer verification: https://verify.skilljar.com/c/zdiq4iasejpd
