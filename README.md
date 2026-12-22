@@ -11,6 +11,7 @@ Open http://localhost:8000/. No build step or external runtime dependency.
 ## Content
 - Homepage and standalone operations
 - Flagship BlackMagic R&D and BM-E001 engineering publication; WebVerse Pro in research
+- Igris open-source Windows assistant showcase, with source, release, build evidence and attribution
 - AI research: existing evidence and explicitly planned evaluations
 - Experience, credentials, printable profile and text download
 - Research and conditional consulting enquiries

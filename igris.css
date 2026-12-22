@@ -1,0 +1,25 @@
+/* Scoped Igris showcase: keep the portfolio's existing theme and layout intact. */
+.igris-showcase { padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px); }
+.igris-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(18px,3vw,38px); align-items:center; padding:clamp(20px,3.4vw,42px); border:1px solid #31535d; border-radius:12px; background:linear-gradient(130deg,#111b22 0%,#111827 55%,#0d2024 100%); box-shadow:0 14px 44px #0003; color:#eef8fa; }
+.igris-kicker { color:#7de4dd!important; }
+.igris-card h2 { font-size:clamp(32px,6vw,64px); margin:10px 0 18px; letter-spacing:-.04em; line-height:1.04; }
+.igris-card h2 span { display:block; margin-top:12px; font-size:clamp(20px,3vw,33px); color:#cbe2e5; letter-spacing:-.025em; }
+.igris-card p { color:#c2d2d9; line-height:1.6; }
+.igris-card .igris-credit { color:#e4eef1; }
+.igris-actions { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 12px; }
+.igris-actions .button { max-width:100%; min-height:44px; white-space:normal; text-align:center; }
+.igris-actions .igris-primary { color:#081418; background:#8de8df; border-color:#8de8df; }
+.igris-actions .igris-primary:hover { color:#081418; background:#c1fff5; }
+.igris-actions .button-ghost { color:#e5f3f5; border-color:#64878f; }
+.igris-actions .button:focus-visible,.igris-page a:focus-visible { outline:2px solid #9af5e7; outline-offset:4px; }
+.igris-fine { font-size:14px; line-height:1.55; color:var(--muted); }
+.igris-card .igris-fine { color:#afc5cb; }
+.igris-visual { margin:0; min-width:0; }
+.igris-visual img,.igris-video video { display:block; width:100%; height:auto; border:1px solid #35535c; border-radius:8px; background:#0f1926; }
+.igris-visual figcaption { color:#b0c5cc; font-size:13px; margin-top:10px; line-height:1.5; }
+.igris-page .igris-visual figcaption { color:var(--muted); }
+.igris-card .igris-visual figcaption { color:#b0c5cc; }
+.igris-video { max-width:960px; margin:0 auto; }
+.igris-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:26px; }
+@media(max-width:850px) { .igris-card,.igris-gallery { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:420px) { .igris-actions { flex-direction:column; } .igris-actions .button { width:100%; } .igris-card { padding:18px; } }

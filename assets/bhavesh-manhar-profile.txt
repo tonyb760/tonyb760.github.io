@@ -18,6 +18,9 @@ CAREER PROGRESSION
 2015-2023: IT leadership
 2010-2015: Technical operations
 
+SELECTED OPEN-SOURCE WORK
+- Igris | Maintainer and developer: Windows AI assistant derived from Open Ultron/OpenJarvis; Talon desktop mode, provider integration, voice reliability and release engineering. https://tonyb760.github.io/igris.html
+
 EDUCATION
 BSc (Hons) Computing, University of Greenwich
 MSc Cyber Security, University of Liverpool (enrolled)
