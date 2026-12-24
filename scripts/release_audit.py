@@ -119,6 +119,10 @@ def homepage_tests(page,device):
             assert page.locator(".menu-button").get_attribute("aria-expanded")=="true"
             page.keyboard.press("Escape")
             assert page.locator(".menu-button").get_attribute("aria-expanded")=="false"
+        page.locator(".v3-filters button",has_text="Cloud").click()
+        assert page.locator(".credential-list [data-topic]:visible").count()==1
+        page.locator(".v3-filters button",has_text="All credentials").click()
+        assert page.locator(".credential-list [data-topic]:visible").count()==8
         page.locator("#tab-ai").click()
         assert page.locator("#tab-ai").get_attribute("aria-selected")=="true"
         page.locator("#tab-ai").press("ArrowLeft")
@@ -167,6 +171,11 @@ with sync_playwright() as p:
             if name=="blackmagic-operator-demo.html":
                 demo_tests(page,device)
                 page.screenshot(path=str(OUT/f"{device}-demo.png"),full_page=True)
+            if name=="research.html":
+                page.locator(".v3-filters button",has_text="Desktop AI").click()
+                assert page.locator(".journal-entry:visible").count()==1
+                page.locator(".v3-filters button",has_text="All work").click()
+                assert page.locator(".journal-entry:visible").count()==3
             if name=="index.html":
                 homepage_tests(page,device)
             if name=="bm-e001.html":

@@ -344,6 +344,7 @@
       "  skills       capability map",
       "  methodology  decision loop",
       "  blackmagic   public R&D overview",
+      "  projects | igris | research | credentials | publications | experience",
       "  fieldnotes   public research",
       "  github       open GitHub profile",
       "  contact      contact channels",
@@ -474,6 +475,12 @@
       return;
     }
 
+    const destinations = {projects:"#engineering-projects",igris:"./igris.html",research:"./research.html",credentials:"#credentials",publications:"./research.html#published",experience:"./experience.html"};
+    if (Object.hasOwn(destinations, command)) {
+      closeTerminal();
+      location.href = destinations[command];
+      return;
+    }
     if (commands[command]) {
       appendTerminal(
         commands[command],
