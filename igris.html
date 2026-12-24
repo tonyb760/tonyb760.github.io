@@ -5,58 +5,83 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Igris is a local-first Windows AI assistant developed and maintained by Bhavesh Manhar, based on Open Ultron and OpenJarvis. Explore the interface, engineering contributions and public release evidence.">
+<meta name="description" content="Igris is an open-source voice-first AI desktop assistant for Windows, maintained and developed by Bhavesh Manhar. Explore Talon desktop automation, local knowledge search, research agents, coding and v1.0.6 benchmarks.">
 <meta name="theme-color" content="#090b0d">
 <title>Igris | Open-source AI engineering | Bhavesh Manhar</title>
 <link rel="canonical" href="https://tonyb760.github.io/igris.html">
 <meta property="og:title" content="Igris | Open-source AI engineering | Bhavesh Manhar">
-<meta property="og:description" content="Igris is a local-first Windows AI assistant developed and maintained by Bhavesh Manhar, based on Open Ultron and OpenJarvis. Explore the interface, engineering contributions and public release evidence.">
+<meta property="og:description" content="Igris is an open-source voice-first AI desktop assistant for Windows, maintained and developed by Bhavesh Manhar. Explore Talon desktop automation, local knowledge search, research agents, coding and v1.0.6 benchmarks.">
 <meta property="og:url" content="https://tonyb760.github.io/igris.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tonyb760.github.io/assets/igris/hud-talon.webp">
 <meta property="og:image:alt" content="Igris Aurora HUD with the Talon ready status">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Igris | Open-source AI engineering | Bhavesh Manhar">
-<meta name="twitter:description" content="Igris is a local-first Windows AI assistant developed and maintained by Bhavesh Manhar, based on Open Ultron and OpenJarvis. Explore the interface, engineering contributions and public release evidence.">
+<meta name="twitter:description" content="Igris is an open-source voice-first AI desktop assistant for Windows, maintained and developed by Bhavesh Manhar. Explore Talon desktop automation, local knowledge search, research agents, coding and v1.0.6 benchmarks.">
 <meta name="twitter:image" content="https://tonyb760.github.io/assets/igris/hud-talon.webp">
 <meta name="twitter:image:alt" content="Igris Aurora HUD with the Talon ready status">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css?v=20261215-1">
 <link rel="stylesheet" href="./portfolio-v2.css?v=10">
-<link rel="stylesheet" href="./igris.css?v=1">
+<link rel="stylesheet" href="./igris.css?v=2">
 </head>
 <body class="v2-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="v2-header"><a class="v2-brand" href="./index.html">BM // 0xTONYB</a><nav aria-label="Primary navigation"><a href="./index.html">Home</a><a href="./index.html#blackmagic">BlackMagic</a><a href="./research.html">Research</a><a href="./cv.html">Professional profile</a><a href="./index.html#contact">Contact</a></nav></header>
+<header class="v2-header"><a class="v2-brand" href="./index.html">BM // 0xTONYB</a><nav aria-label="Primary navigation"><a href="./index.html">Home</a><a href="./index.html#blackmagic">BlackMagic</a><a href="./igris.html" aria-current="page">Igris</a><a href="./research.html">Research</a><a href="./cv.html">Professional profile</a><a href="./index.html#contact">Contact</a></nav></header>
 <main class="v2-content igris-page" id="main" tabindex="-1">
-<p class="v2-kicker igris-kicker">OPEN SOURCE / AI ENGINEERING / 2026</p>
+<p class="v2-kicker igris-kicker">OPEN SOURCE / AGENTIC AI ENGINEERING / 2026</p>
 <h1>IGRIS</h1>
 <p class="v2-lead">Your AI. Your PC. Your Rules.</p>
 <div class="igris-card igris-detail-hero">
-<div class="igris-copy"><p>Voice-first personal AI for Windows. The project combines a desktop interface, local speech recognition, configurable model providers and opt-in UI automation.</p>
-<p><strong>My role: maintainer and developer.</strong> I adapted and extended the open-source assistant for Igris, focusing on provider compatibility, Talon integration, voice experience and Windows releases.</p>
-<p class="igris-fine">Apache-2.0 · Windows 10/11 · v1.0.4 was released 22 December 2026.</p>
-<div class="igris-actions"><a class="button button-primary igris-primary" href="https://github.com/tonyb760/Igris">View source ↗</a><a class="button button-ghost" href="https://github.com/tonyb760/Igris/releases/latest">Download for Windows ↗</a></div>
-<p class="igris-fine">The installer is unsigned; verify the checksum in the release notes. Source installation is also documented.</p></div>
-<figure class="igris-visual"><img src="./assets/igris/hud-talon.webp" width="1440" height="900" alt="Igris desktop interface with a luminous blue Aurora orb and Talon ready status"><figcaption>Screenshot from the public Igris repository. UI appearance may evolve.</figcaption></figure>
+  <div class="igris-copy">
+    <p class="igris-lead">An AI assistant that can work with your PC, not just talk about it.</p>
+    <p>Igris brings voice-first assistance and actionable workflows into Windows: desktop automation, personal knowledge retrieval, multi-agent research, coding, scheduling and meeting support. Use local Ollama or configurable cloud model providers; choose permissions for tools that act on your behalf.</p>
+    <p><strong>My role: maintainer and developer.</strong> I build on Open Ultron and OpenJarvis, extending the Windows experience, provider compatibility, voice reliability, Talon integration and release engineering.</p>
+    <ul class="igris-specs" aria-label="Project details"><li>Windows 10/11</li><li>Apache 2.0</li><li>v1.0.6</li><li>42 voice presets / 6 languages</li></ul>
+    <div class="igris-actions"><a class="button button-primary igris-primary" href="https://github.com/tonyb760/Igris">View source ↗</a><a class="button button-ghost" href="https://github.com/tonyb760/Igris/releases/latest">Download for Windows ↗</a></div>
+    <p class="igris-fine">The installer is unsigned. Compare its SHA-256 with the release notes; a matching hash does not authenticate the publisher. Source installation is also documented.</p>
+  </div>
+  <figure class="igris-visual igris-hero-visual"><img src="./assets/igris/hud-talon.webp" width="1440" height="900" alt="Igris desktop interface with a luminous blue Aurora orb and Talon ready status"><figcaption>Igris interface · v1.0.4-era project screenshot</figcaption></figure>
 </div>
-<section aria-labelledby="igris-preview"><h2 id="igris-preview">See the interface</h2>
-<div class="igris-video"><video controls playsinline preload="none" poster="./assets/igris/demo-poster.webp" width="960" height="540" aria-label="Silent Igris product overview"><source src="./assets/igris/demo.mp4" type="video/mp4"><p><a href="https://github.com/tonyb760/Igris/blob/main/assets/launch/igris-demo-short.mp4">Watch the original product overview on GitHub</a>.</p></video></div>
-<p class="igris-fine">Silent, web-optimised copy of the public 15-second motion-graphics overview. It introduces offline wake-word use, local speech recognition, 42 voices across six languages in v1.0.4, cloud/local model choice and Talon PC control. It is a promotional overview, not a live test. <a class="v2-link" href="https://github.com/tonyb760/Igris/blob/main/assets/launch/igris-demo-short.mp4">Original video on GitHub ↗</a></p>
-<div class="igris-gallery"><figure class="igris-visual"><img src="./assets/igris/hud-code.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Coding cockpit showing an example coding job awaiting review, with proposed changes"><figcaption>Coding cockpit: review a proposed diff before applying changes. Example data.</figcaption></figure><figure class="igris-visual"><img src="./assets/igris/hud-permissions.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Permission Center showing Allow, Ask and Deny controls for individual tools"><figcaption>Permission Center: configure individual tool permissions. Example data.</figcaption></figure></div>
+<section aria-labelledby="igris-preview" class="igris-detail-section">
+  <h2 id="igris-preview">See Igris in action.</h2>
+  <a class="igris-cinema" href="https://github.com/tonyb760/Igris/releases/download/v1.0.6/Igris-v1.0.6-Flagship-Master-1440p.mp4">
+    <img src="./assets/igris/hud-talon.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <div class="igris-cinema-overlay"><span class="igris-play igris-play-large" aria-hidden="true">▶</span><div><span class="igris-film-kicker">FLAGSHIP FILM / v1.0.6</span><strong>From voice to action.</strong><span>Watch the 1:54 film · MP4 on GitHub ↗</span></div></div>
+  </a>
+  <p>Follow a fictional project through local document search, parallel analysis, coding review, a sourced research report and model and permission controls. The film uses actual installed-app footage and covers Native Talon’s controlled benchmark results.</p>
+  <p class="igris-fine"><a class="v2-link" href="https://github.com/tonyb760/Igris/releases/download/v1.0.6/Igris-v1.0.6-Flagship-Captions.srt">Download captions (SRT) ↗</a> · <a class="v2-link" href="https://github.com/tonyb760/Igris#demo">More demonstrations ↗</a>. The full video is served from the public GitHub release to keep this portfolio lightweight. Interface stills are from the existing v1.0.4-era showcase.</p>
 </section>
-<section aria-labelledby="igris-engineering"><h2 id="igris-engineering">Engineering contributions</h2><div class="v2-grid">
-<article class="v2-tile"><p class="v2-kicker igris-kicker">MODEL INTEGRATION</p><h3>Provider flexibility</h3><p>Extended custom-provider compatibility and improved direct-provider startup and fallback behavior, including OpenCode Go.</p></article>
-<article class="v2-tile"><p class="v2-kicker igris-kicker">HUMAN CONTROL</p><h3>Talon desktop mode</h3><p>Adapted the upstream desktop automation mode with Igris branding, voice and HUD controls, provider-aware selection and integration with the Permission Center.</p></article>
-<article class="v2-tile"><p class="v2-kicker igris-kicker">VOICE RELIABILITY</p><h3>Speech and preferences</h3><p>v1.0.4 improves language-aware voices and previews, wake-word handling, desktop speech recognition and startup sequencing.</p></article>
-<article class="v2-tile"><p class="v2-kicker igris-kicker">RELEASE ENGINEERING</p><h3>Windows distribution</h3><p>Maintained GitHub releases, build workflows, installation documentation and dependency checks for the Windows application.</p></article>
+<section aria-labelledby="igris-workflows" class="igris-detail-section">
+  <h2 id="igris-workflows">What can Igris do?</h2>
+  <div class="igris-feature-grid"><article class="igris-feature"><div><h3>Talon desktop control</h3><p>Operate Windows applications by voice or text, with emergency stop and mouse takeover.</p></div></article><article class="igris-feature"><div><h3>Second Brain</h3><p>Search local documents and notes, and inspect the passages behind AI answers.</p></div></article><article class="igris-feature"><div><h3>Research & agents</h3><p>Delegate parallel analysis, compare sources and produce cited research reports.</p></div></article><article class="igris-feature"><div><h3>Coding cockpit</h3><p>Work on Git projects, run tests and review proposed changes before applying them.</p></div></article><article class="igris-feature"><div><h3>Everyday assistance</h3><p>Manage tasks, routines, recurring briefings and meeting notes.</p></div></article><article class="igris-feature"><div><h3>Model & tool control</h3><p>Choose local Ollama or cloud models and configure per-tool Allow, Ask or Deny permissions.</p></div></article></div>
+  <div class="igris-gallery">
+    <figure class="igris-visual"><img src="./assets/igris/hud-code.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Coding cockpit showing an example coding job awaiting review, with proposed changes"><figcaption>Coding cockpit: inspect a proposed diff and test results before applying changes. Example data.</figcaption></figure>
+    <figure class="igris-visual"><img src="./assets/igris/hud-permissions.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Permission Center showing Allow, Ask and Deny controls for individual tools"><figcaption>Permission Center: configure individual tool permissions. Example data.</figcaption></figure>
+  </div>
+</section>
+<section aria-labelledby="igris-engineering" class="igris-detail-section"><h2 id="igris-engineering">My engineering contributions</h2><div class="v2-grid">
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">MODEL INTEGRATION</p><h3>Provider flexibility</h3><p>Extended custom-provider compatibility, direct-provider startup and fallback behaviour, including OpenCode Go and configurable local/cloud models.</p></article>
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">HUMAN CONTROL</p><h3>Native Talon</h3><p>Extended desktop automation with Igris voice and interface controls, permission integration, a physical double-Esc stop and mouse takeover during cursor movement.</p></article>
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">VOICE RELIABILITY</p><h3>Speech and preferences</h3><p>Improved language-aware voice selection, previews, wake-word handling and startup sequencing; verified Unicode text entry in v1.0.6.</p></article>
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">RELEASE ENGINEERING</p><h3>Windows distribution</h3><p>Maintained GitHub releases, installer build workflows, documentation and dependency checks for the Windows application.</p></article>
 </div></section>
-<section aria-labelledby="igris-evidence"><h2 id="igris-evidence">Inspect the evidence</h2><div class="v2-grid">
-<article class="v2-tile"><p class="v2-kicker igris-kicker">VERSIONED RELEASE</p><h3>v1.0.4</h3><p>Public release notes, installer and published SHA-256.</p><a class="v2-link" href="https://github.com/tonyb760/Igris/releases/tag/v1.0.4">Read release notes ↗</a></article>
-<article class="v2-tile"><p class="v2-kicker igris-kicker">BUILD VERIFICATION</p><h3>Successful Windows workflows</h3><p>GitHub Actions recorded successful CI and installer builds for v1.0.4 commit 60869ab.</p><div class="v2-actions"><a class="v2-link" href="https://github.com/tonyb760/Igris/actions/runs/51002566747">Windows CI ↗</a><a class="v2-link" href="https://github.com/tonyb760/Igris/actions/runs/51003590816">Installer build ↗</a></div></article>
+<section aria-labelledby="igris-performance" class="igris-detail-section">
+  <h2 id="igris-performance">Performance you can inspect.</h2>
+  <div class="igris-release-strip igris-detail-bench">
+    <div class="igris-release-title"><p class="v2-kicker igris-kicker">CONTROLLED WINDOWS BENCHMARK</p><h3>Native Talon v1.0.6</h3></div>
+    <div class="igris-metrics"><div><strong>21<span>%</span></strong><span>Lower workload completion time</span></div><div><strong>58<span>%</span></strong><span>Lower observation time</span></div><div><strong>23<span>%</span></strong><span>Lower click execution time</span></div></div>
+    <div class="igris-table-wrap"><table class="igris-bench-table"><caption>Same controlled workload, before and after the v1.0.6 changes</caption><thead><tr><th scope="col">Measurement</th><th scope="col">v1.0.5</th><th scope="col">v1.0.6</th><th scope="col">Reduction</th></tr></thead><tbody><tr><th scope="row">Workload completion</th><td>73.88 s</td><td>58.39 s</td><td>21%</td></tr><tr><th scope="row">Mean desktop observation</th><td>211.46 ms</td><td>89.06 ms</td><td>58%</td></tr><tr><th scope="row">Mean click execution</th><td>614.25 ms</td><td>474.75 ms</td><td>23%</td></tr></tbody></table></div>
+    <p class="igris-fine">Native Talon v1.0.6 vs v1.0.5 · controlled Windows workload; all 18 tasks and 90 actions completed. Results vary by workload and hardware. <a href="https://github.com/tonyb760/Igris/releases/tag/v1.0.6">Release evidence ↗</a></p>
+    <div class="igris-actions"><a class="button button-primary igris-primary" href="https://github.com/tonyb760/Igris/releases/tag/v1.0.6">Release notes and installer ↗</a><a class="button button-ghost" href="https://github.com/tonyb760/Igris/blob/main/CHANGELOG.md">Changelog ↗</a></div>
+  </div>
+</section>
+<section aria-labelledby="igris-evidence" class="igris-detail-section"><h2 id="igris-evidence">Inspect the evidence</h2><div class="v2-grid">
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">VERSIONED RELEASE</p><h3>v1.0.6</h3><p>Public release notes, installer, benchmark results and published checksum.</p><a class="v2-link" href="https://github.com/tonyb760/Igris/releases/tag/v1.0.6">Read release notes ↗</a></article>
+  <article class="v2-tile"><p class="v2-kicker igris-kicker">BUILD VERIFICATION</p><h3>Windows workflows</h3><p>Historical v1.0.4 build evidence: GitHub Actions recorded successful CI and installer builds for commit 60869ab.</p><div class="v2-actions"><a class="v2-link" href="https://github.com/tonyb760/Igris/actions/runs/51002566747">Windows CI ↗</a><a class="v2-link" href="https://github.com/tonyb760/Igris/actions/runs/51003590816">Installer build ↗</a></div></article>
 </div>
-<div class="v2-note"><h3>Scope and limitations</h3><p>Windows 10/11 is the supported v1 platform. Linux and macOS are planned, not supported releases. The codebase documents local processing, permission gates and confirmation controls; these are design features, not an independent security certification or a guarantee against every unsafe action. Installer code signing is planned, not yet enabled.</p></div>
-<p> Igris is an independent derivative of <a class="v2-link" href="https://github.com/codeWithNitish01/OpenUltron">Open Ultron</a>, itself based on <a class="v2-link" href="https://github.com/open-jarvis/OpenJarvis">OpenJarvis</a>. Upstream authors and assets retain their attribution. Igris is not affiliated with or endorsed by those projects. <a class="v2-link" href="https://github.com/tonyb760/Igris/blob/main/NOTICE">Project credits and modifications ↗</a> · <a class="v2-link" href="https://github.com/tonyb760/Igris/blob/main/LICENSE">License ↗</a>.</p>
+<div class="v2-note"><h3>Scope and limitations</h3><p>Windows 10/11 is the supported v1 platform. Linux and macOS are planned, not supported releases. Local processing, permission gates and confirmation controls are design features, not an independent security certification or a guarantee against every unsafe action. Cloud models, online voices, web searches and integrations may send request data over the network. Installer code signing is planned, not yet enabled.</p></div>
+<p>Igris is an independent derivative of <a class="v2-link" href="https://github.com/codeWithNitish01/OpenUltron">Open Ultron</a>, itself based on <a class="v2-link" href="https://github.com/open-jarvis/OpenJarvis">OpenJarvis</a>. Upstream authors and assets retain their attribution. Igris is not affiliated with or endorsed by those projects. <a class="v2-link" href="https://github.com/tonyb760/Igris/blob/main/NOTICE">Project credits and modifications ↗</a> · <a class="v2-link" href="https://github.com/tonyb760/Igris/blob/main/LICENSE">License ↗</a>.</p>
 </section>
 </main>
 <footer class="v2-footer"><a href="./index.html#igris">Portfolio showcase</a><a href="./research.html">Research &amp; field notes</a><span>Evidence before ego.</span></footer>
