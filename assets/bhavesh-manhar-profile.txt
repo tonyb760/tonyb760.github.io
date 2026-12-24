@@ -26,6 +26,7 @@ BSc (Hons) Computing, University of Greenwich
 MSc Cyber Security, University of Liverpool (enrolled)
 
 EARNED CREDENTIALS
+- Certified Cyber Security Engineer (CCSE) — CyberWarFare Labs, 24 December 2026. Certificate on file. Issuer verification: https://labs.cyberwarfare.live/credential/achievement/6b2cc98d190af3bf0ea6ec1c
 - Certified AD Red Team Specialist (AD-RTS) — CyberWarFare Labs, 27 January 2026. Certificate on file.
 - Certified Multi-Cloud Red Team Analyst (MCRTA) — CyberWarFare Labs, 18 November 2026. Certificate on file.
 - Certified Associate Penetration Tester (CAPT) — Hackviser, 10 September 2025. Certificate on file. Issuer verification: https://hackviser.com/verify?id=HV-CAPT-JAPX07HR
@@ -43,7 +44,7 @@ COMPLETED TRAINING AND COURSE CREDENTIALS
 CURRENT STUDY PATHS
 - COAE — Hack The Box, in progress.
 - CRTP — Altered Security, award status to confirm.
-Certificate on file indicates a supplied certificate was reviewed. Issuer links were transcribed from supplied documents and have not been independently checked.
+Certificate on file indicates a supplied certificate was reviewed. Issuer links were supplied by the portfolio owner or transcribed from supplied documents and have not been independently checked.
 
 COMPETITIVE SECURITY ACHIEVEMENTS
 - Kaspersky{CTF} — 3rd place, Middle East/Africa regional standings (2026).
