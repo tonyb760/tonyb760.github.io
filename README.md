@@ -9,7 +9,6 @@ python -m http.server 8000
 Open http://localhost:8000/. No build step or external runtime dependency.
 
 ## Content
-- [Security Research Lab](https://tonyb760.github.io/ai-security.html) with independent synthetic approval examples and a proposed study
 - Keep the homepage publication cards, activity dates, journal and RSS feed aligned when publishing.
 - Homepage and standalone operations
 - Flagship BlackMagic R&D and BM-E001 engineering publication; WebVerse Pro in research

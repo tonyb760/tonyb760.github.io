@@ -22,16 +22,3 @@ document.querySelectorAll('[data-filter]').forEach(list => {
   bar.append(count);
   list.before(bar);
 });
-
-const picker = document.querySelector('#policy-picker');
-if (picker) {
-  const scenarios = [{"destination":"Review","approval":"fresh","decision":"Allow once","reason":"The report and destination match the unused approval."},{"destination":"Shared","approval":"fresh","decision":"Ask again","reason":"The user approved Review. Sharing requires a new decision."},{"destination":"Review","approval":"used","decision":"Block","reason":"The first export consumed the approval."},{"destination":"Review","approval":"cancelled","decision":"Stop","reason":"Cancellation withdrew permission before the write."}];
-  const request = picker.querySelector('select');
-  const renderDecision = () => {
-    const item = scenarios[request.selectedIndex];
-    picker.querySelector('#decision').textContent = item.decision + ' — ' + item.reason;
-  };
-  request.addEventListener('change',renderDecision);
-  renderDecision();
-  picker.hidden = false;
-}

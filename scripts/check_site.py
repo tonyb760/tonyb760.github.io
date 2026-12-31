@@ -64,6 +64,8 @@ for path in ROOT.glob('*.html'):
     if not (parser.lang and parser.title and parser.main and parser.description and parser.viewport and parser.csp):
         errors.append(f'{path.name}: missing language, title, main, description, viewport or CSP')
     expected = 'https://tonyb760.github.io/' + ('' if path.name == 'index.html' else path.name)
+    if path.name == 'ai-security.html':
+        expected = 'https://tonyb760.github.io/research.html'
     if parser.canonical != expected:
         errors.append(f'{path.name}: incorrect canonical URL')
     if parser.h1 != 1:
