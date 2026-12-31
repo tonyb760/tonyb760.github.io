@@ -172,10 +172,7 @@ with sync_playwright() as p:
                 demo_tests(page,device)
                 page.screenshot(path=str(OUT/f"{device}-demo.png"),full_page=True)
             if name=="ai-security.html":
-                fixture = json.loads((ROOT / "assets/approval-scenarios.json").read_text())
-                for i,item in enumerate(fixture["scenarios"]):
-                    page.locator("#request").select_option(index=i)
-                    assert page.locator("#decision").inner_text() == item["decision"]+" — "+item["reason"]
+                page.wait_for_url("**/research.html#published",timeout=5000)
             if name=="research.html":
                 page.locator(".v3-filters button",has_text="Desktop AI").click()
                 assert page.locator(".journal-entry:visible").count()==1

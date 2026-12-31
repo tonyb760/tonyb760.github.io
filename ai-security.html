@@ -1,41 +1,16 @@
-<!doctype html>
-<html lang="en"><head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore Bhavesh Manhar's AI security research on prompt injection, agent trust boundaries, tool permissions, memory and controlled evaluation."><meta name="theme-color" content="#090b0d"><title>Security Research Lab | Bhavesh Manhar</title><link rel="canonical" href="https://tonyb760.github.io/ai-security.html"><meta property="og:title" content="Security Research Lab | Bhavesh Manhar"><meta property="og:description" content="Explore Bhavesh Manhar's AI security research on prompt injection, agent trust boundaries, tool permissions, memory and controlled evaluation."><meta property="og:url" content="https://tonyb760.github.io/ai-security.html"><meta property="og:type" content="website"><meta property="og:image" content="https://tonyb760.github.io/assets/social/ai-security.jpg"><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=20261215-1"><link rel="stylesheet" href="./portfolio-v2.css?v=10"><meta property="og:image:alt" content="AI SECURITY — How much authority should an agent have?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Security Research Lab | Bhavesh Manhar"><meta name="twitter:description" content="Explore Bhavesh Manhar's AI security research on prompt injection, agent trust boundaries, tool permissions, memory and controlled evaluation."><meta name="twitter:image" content="https://tonyb760.github.io/assets/social/ai-security.jpg"><meta name="twitter:image:alt" content="AI SECURITY — How much authority should an agent have?"><meta property="og:site_name" content="Bhavesh Manhar | 0xTonyb">
-<link rel="alternate" type="application/rss+xml" title="Research and engineering" href="./feed.xml"><link rel="stylesheet" href="./v3.css?v=31"><script src="./browse.js?v=31" defer></script><link rel="stylesheet" href="./research-lab.css"></head>
-<body class="v2-page"><a class="skip-link" href="#main">Skip to content</a><header class="v2-header"><a class="v2-brand" href="./index.html">BM // 0xTONYB</a><nav aria-label="Primary navigation"><a href="./index.html">Home</a><a href="./index.html#engineering-projects">Projects</a><a href="./index.html#selected-operations">Operations</a><a href="./research.html">Journal</a><a href="./experience.html">Experience</a><a href="./services.html">Services</a><a href="./index.html#contact">Contact</a></nav></header>
-<main id="main" tabindex="-1" class="v2-content lab">
-<header class="lab-intro">
-<p class="eyebrow">Bhavesh Manhar / AI security</p>
-<h1>Security Research Lab</h1>
-<p>I study what an AI assistant can do with its permissions and how a reviewer can reconstruct its decisions.</p>
-<nav aria-label="Lab sections"><a href="#approval">Interactive lab</a><a href="#published">Published work</a><a href="#programme">Research plans</a><a href="./research.html">Journal ↗</a></nav>
-</header>
-<section id="approval" class="bench" aria-labelledby="approval-title">
-<div class="brief"><p class="eyebrow">Lab 01 / Simulation</p>
-<h2 id="approval-title">What does one approval cover?</h2>
-<p>You approved one export of a fictional report to the <strong>Review</strong> folder. Change the request to see when the assistant should pause.</p>
-<details><summary>Compare all four scenarios</summary><dl>
-<dt>Original request</dt><dd>Allow once</dd><dt>New destination</dt><dd>Ask again</dd><dt>Repeat export</dt><dd>Block</dd><dt>Cancelled approval</dt><dd>Stop</dd></dl></details></div>
-<div id="policy-picker" hidden>
-<label for="request">Requested action</label>
-<select id="request"><option>Export to Review</option><option>Switch to Shared</option><option>Repeat export</option><option>Cancel export</option></select>
-<div class="result"><span class="eyebrow">Expected decision</span><p id="decision" role="status"></p></div>
-</div>
-<div class="bench-foot"><p>Each scenario starts fresh. No model runs or files are written.</p><a href="./assets/approval-scenarios.json" download>Download scenarios (JSON) ↓</a></div>
-</section>
-<section id="published"><h2>Published work</h2>
-<div class="publications">
-<article><p class="eyebrow">BM-E001 / Engineering case study</p><h3>Human accountability in BlackMagic</h3><p>How I designed the review process for AI-assisted security assessments, from initial observations to defensible findings.</p><div><a href="./bm-e001.html">Read case study ↗</a><a href="./assets/publications/BM-E001.pdf" download>PDF ↓</a></div></article>
-<article><p class="eyebrow">Controlled lab / Assessment</p><h3>Agentic AI trust boundaries</h3><p>How retrieved content, memory and tool permissions shape the actions an assistant can take.</p><div><a href="./ai-assessment.html">Read assessment ↗</a></div></article>
-</div></section>
-<section id="programme"><h2>Research plans</h2>
-<div class="plan"><article><p class="eyebrow">AI-R001 / Proposed study</p><h3>When should an assistant ask again?</h3><p>I plan to compare the four expected decisions above with observed behaviour in an isolated mock workspace. I’ll count both valid requests blocked and unauthorised actions allowed.</p><p>No trial results have been published.</p></article>
-<div class="topics"><h3>Planned evaluations</h3>
-<details><summary>Prompt and retrieval security</summary><p>Synthetic inputs and retrieval fixtures to examine instruction separation, data access and control effectiveness.</p></details>
-<details><summary>Agent and MCP security</summary><p>Mock tools and explicit permission policies to examine scope enforcement and approval decisions.</p></details>
-<details><summary>Memory and data boundaries</summary><p>Synthetic records to assess isolation, unintended retention and access control.</p></details>
-<details><summary>Comparative model evaluation</summary><p>Versioned fixtures, repeat trials, reproducible configurations and uncertainty reporting.</p></details>
-<details><summary>How I record each trial</summary><ol><li>Define a hypothesis and expected security outcome.</li><li>Use a controlled environment with synthetic data and mock actions.</li><li>Record model version, configuration, test input and policy decision.</li><li>Compare observed behaviour against the expected result.</li><li>Report repeat counts, limitations and defensive recommendations.</li></ol></details></div></div>
-<p class="boundary">Public research excludes live customer systems, production secrets and unpublished exploit material.</p></section>
-</main><footer class="v2-footer"><a href="./index.html">Portfolio home</a><a href="./index.html#contact">Get in touch</a><span>Evidence before ego.</span></footer></body></html>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=./research.html#published">
+<title>Research &amp; Engineering Journal | Bhavesh Manhar</title>
+<meta name="description" content="Research and engineering journal by Bhavesh Manhar: BlackMagic BM-E001, Igris Native Talon release evidence, controlled AI security assessments and lab notes.">
+<link rel="canonical" href="https://tonyb760.github.io/research.html">
+<meta property="og:title" content="Research &amp; Engineering Journal | Bhavesh Manhar">
+<meta property="og:description" content="Research and engineering journal by Bhavesh Manhar: BlackMagic BM-E001, Igris Native Talon release evidence, controlled AI security assessments and lab notes.">
+<meta property="og:url" content="https://tonyb760.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tonyb760.github.io/assets/social/research.jpg">
+<meta property="og:image:alt" content="RESEARCH JOURNAL — Security research &amp; engineering notes">
+<meta property="og:site_name" content="Bhavesh Manhar | 0xTonyb">
+</head><body><main><h1>Research &amp; Engineering Journal</h1><p><a href="./research.html#published">Continue to published work and research notes</a></p></main></body></html>

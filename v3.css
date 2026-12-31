@@ -37,27 +37,20 @@ figure.featured-visual{margin:0}
 .v2-actions .button{max-width:100%;white-space:normal;text-align:center}
 @media(max-width:540px){.v2-header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}.v2-header nav a{font-size:13px;overflow-wrap:anywhere}.featured-project-actions a,.v2-actions a{overflow-wrap:anywhere}}
 
-.updates,.experiment{margin:48px 0 24px}
+.updates{margin:48px 0 24px}
 .update-head,.activity li{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0}
 .update-head :is(h2,h3){font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;margin:0}
 .papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.papers article,.experiment{padding:clamp(18px,2.2vw,32px);background:#11161b;border:1px solid #39444f;border-radius:10px}
+.papers article{padding:clamp(18px,2.2vw,32px);background:#11161b;border:1px solid #39444f;border-radius:10px}
 .papers article{border-top:3px solid #9cead1}
 .papers article:nth-child(2){border-top-color:#e4b27e}
 .papers article:last-child{border-top-color:#ff8076}
 .papers small,.activity time{font:13px/1.6 var(--mono);color:#b5dcd4}
 .papers h3{font-size:clamp(21px,2vw,27px);line-height:1.23;margin:16px 0}
-.papers p,.experiment p,.experiment li{font-size:16px;line-height:1.65;color:#ced7df}
-.updates a,.experiment summary{text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.papers p{font-size:16px;line-height:1.65;color:#ced7df}
+.updates a{text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .updates a:hover{color:#9cead1}
-.lab-entry{display:inline-block;padding:20px 0}
 .activity{padding:0;list-style:none}
 .activity li{justify-content:flex-start;border-top:1px solid var(--line);line-height:1.5}
 .activity time{min-width:130px}
-.experiment h2{margin:12px 0 16px}
-.experiment select{display:block;width:100%;font:inherit;font-size:16px;min-height:48px;background:#0b0e11;color:white;border:1px solid #93c5b6;border-radius:5px;padding:8px;margin:10px 0}
-.experiment details,.experiment #policy-picker{margin:22px 0}
-.experiment #decision{padding:16px;border-left:3px solid #9cead1;background:#192a29;color:#e2fff4}
-.experiment ul{padding-left:24px}
-.experiment a{overflow-wrap:anywhere}
 @media(max-width:850px){.papers{grid-template-columns:minmax(0,1fr)}.activity li{align-items:start;flex-direction:column;gap:4px}}
