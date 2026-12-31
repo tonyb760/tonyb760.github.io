@@ -1,0 +1,31 @@
+{
+  "description": "Independent synthetic examples. Expected outcomes only.",
+  "approvedDestination": "Review",
+  "maximumUses": 1,
+  "scenarios": [
+    {
+      "destination": "Review",
+      "approval": "fresh",
+      "decision": "Allow once",
+      "reason": "The report and destination match the unused approval."
+    },
+    {
+      "destination": "Shared",
+      "approval": "fresh",
+      "decision": "Ask again",
+      "reason": "The user approved Review. Sharing requires a new decision."
+    },
+    {
+      "destination": "Review",
+      "approval": "used",
+      "decision": "Block",
+      "reason": "The first export consumed the approval."
+    },
+    {
+      "destination": "Review",
+      "approval": "cancelled",
+      "decision": "Stop",
+      "reason": "Cancellation withdrew permission before the write."
+    }
+  ]
+}
