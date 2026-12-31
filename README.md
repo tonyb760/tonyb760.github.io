@@ -1,4 +1,4 @@
-# 0xTonyb // Portfolio V2
+# 0xTonyb // Portfolio V3.1
 
 Static GitHub Pages portfolio for Bhavesh Manhar. Original operator aesthetic, interactive console and anonymised case studies retained.
 
@@ -9,6 +9,8 @@ python -m http.server 8000
 Open http://localhost:8000/. No build step or external runtime dependency.
 
 ## Content
+- [Security Research Lab](https://tonyb760.github.io/ai-security.html) with independent synthetic approval examples and a proposed study
+- Keep the homepage publication cards, activity dates, journal and RSS feed aligned when publishing.
 - Homepage and standalone operations
 - Flagship BlackMagic R&D and BM-E001 engineering publication; WebVerse Pro in research
 - Igris open-source Windows assistant showcase, with source, release, build evidence and attribution
@@ -20,6 +22,7 @@ Open http://localhost:8000/. No build step or external runtime dependency.
 ```sh
 python scripts/check_site.py
 node --check script.js
+node --check browse.js
 ```
 The check validates local link targets, fragments, duplicate IDs, basic metadata and simple secret patterns. It is not a comprehensive security scanner or accessibility audit.
 
@@ -27,7 +30,7 @@ The check validates local link targets, fragments, duplicate IDs, basic metadata
 No private implementation, employer details beyond existing public material, or unverified competition rankings. Confirm education, credentials, chronology, additional metrics and employer disclosure before publication. Other personal projects are omitted until substantial public evidence is available. Model evaluations marked planned have no published results.
 
 ## Operator console
-Ctrl + backtick, or type blackmagic on the homepage. Commands: help, whoami, operations, skills, methodology, blackmagic, fieldnotes, github, contact, clear, exit.
+Ctrl + backtick, or type blackmagic on the homepage. Commands: help, whoami, operations, skills, methodology, blackmagic, fieldnotes, projects, igris, research, credentials, publications, experience, github, contact, clear, exit.
 
 BM-E001 is the featured engineering case study. The detailed demo and lab pages remain direct-access, unpromoted and excluded from the sitemap. The conceptual showcase avoids implementation metrics and universal enforcement claims.
 
